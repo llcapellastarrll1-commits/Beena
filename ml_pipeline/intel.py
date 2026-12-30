@@ -63,6 +63,9 @@ def allocate(required, available, travel, specialists=None, min_staff=MIN_STAFF)
     cost = np.r_[[0.01 * travel[i, j] for i, j in pairs], np.ones(n)]
     res = milp(cost, constraints=cons, integrality=np.r_[np.ones(k), np.zeros(n)],
                bounds=Bounds(low, np.inf), options={"time_limit": 5})
+    if res.x is None:  # خطأ نادر في حلّال HiGHS (status 4): نعيد المحاولة بدون presolve
+        res = milp(cost, constraints=cons, integrality=np.r_[np.ones(k), np.zeros(n)],
+                   bounds=Bounds(low, np.inf), options={"time_limit": 5, "presolve": False})
     if res.x is None:
         raise ValueError("لا يوجد توزيع يحقق القيود")
     y = np.round(res.x[:k])

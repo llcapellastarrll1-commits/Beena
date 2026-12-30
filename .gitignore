@@ -3,3 +3,5 @@ data/
 reports/
 __pycache__/
 *.pyc
+data_fresh/
+data_2028/

@@ -10,7 +10,7 @@ OFFICIAL={  # month totals; some months derived as quarter total minus published
 ZONES=[("V-GN","entry",0,400,60,40,4000,8),("V-GS","entry",0,0,60,40,4000,8),("V-GE","entry",0,200,60,40,3500,8),
  ("V-CN","corridor",180,330,160,50,10000,10),("V-CS","corridor",180,70,160,50,10000,10),
  ("V-MT","ritual_circle",420,200,130,130,28000,45),("V-PR","prayer",420,390,150,90,20000,35),
- ("V-SA","ritual_walk",640,200,60,330,22000,50),("V-EW","exit",820,300,70,40,6000,8),("V-ES","exit",820,100,70,40,6000,8)]
+ ("V-SA","ritual_walk",640,200,60,330,32000,50),("V-EW","exit",820,300,70,40,6000,8),("V-ES","exit",820,100,70,40,6000,8)]
 EDGES=[("V-GN","V-CN",1),("V-GE","V-CN",.5),("V-GE","V-CS",.5),("V-GS","V-CS",1),
  ("V-CN","V-MT",.8),("V-CN","V-PR",.2),("V-CS","V-MT",.85),("V-CS","V-PR",.15),
  ("V-MT","V-SA",.9),("V-MT","V-PR",.1),("V-PR","V-SA",.35),("V-PR","V-EW",.3),("V-PR","V-ES",.35),
@@ -113,7 +113,7 @@ def simulate(seed):
         flow=np.zeros((n,n+1),int); pending=rng.multinomial(arr,[1/SUB]*SUB)
         for s in range(SUB):
             queue+=pending[s]
-            speedf=np.clip(1-.4*(N/ceff),.5,1)
+            speedf=np.clip(1-.25*(N/ceff),.7,1)
             want=rng.binomial(N,1-np.exp(-5*speedf/stay))
             F=np.array([rng.multinomial(want[i],P[i]) for i in range(n)])
             F=np.minimum(F,PATHCAP)
@@ -124,6 +124,10 @@ def simulate(seed):
             out=F.sum(1); inn=F[:,:n].sum(0); N=N-out+inn
             tout+=F[:,:n].sum(1); eout+=F[:,n]; tin+=inn; flow+=F
             g=np.array([0 if z in shut else ENTRY.get(z,0) for z in ids]); g=g/g.sum(); admit=np.floor(np.minimum(np.minimum(queue*g,GATECAP),np.maximum(ceff*1.3-N,0)*(g>0))).astype(int)
+            # ASSUMPTION: تنظيم الدخول = الخارجون الآن + 8% من الفراغ حتى الهدف (85% من سعة الممرات والمطاف والمسعى)
+            core=[ix[z] for z in ("V-CN","V-CS","V-MT","V-SA")]
+            budget=max(0,F[:,n].sum()+.08*(.85*ceff[core].sum()-N[core].sum()))
+            admit=np.floor(admit*min(1,budget/max(admit.sum(),1))).astype(int)
             N+=admit; ein+=admit; queue-=admit.sum()
         sc="+".join(sorted(set(tags))) or ("last_ten" if t.is_last_ten[k] else "ramadan" if t.is_ramadan[k] else "weekend" if t.is_weekend[k] else "normal")
         for i,z in enumerate(ids):

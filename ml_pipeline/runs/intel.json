@@ -1,35 +1,35 @@
 {
  "validation_2025": {
   "isolation_forest": {
-   "precision": 0.085,
-   "recall": 0.417,
-   "f1": 0.141,
-   "false_positive_rate": 0.095,
-   "event_recall": 0.65,
+   "precision": 0.147,
+   "recall": 0.36,
+   "f1": 0.209,
+   "false_positive_rate": 0.044,
+   "event_recall": 0.617,
    "events": 60
   },
   "statistical": {
-   "precision": 0.114,
-   "recall": 0.548,
-   "f1": 0.189,
-   "false_positive_rate": 0.089,
-   "event_recall": 0.75,
+   "precision": 0.154,
+   "recall": 0.36,
+   "f1": 0.216,
+   "false_positive_rate": 0.042,
+   "event_recall": 0.533,
    "events": 60
   }
  },
  "selected": "statistical",
  "test_2026_seed2028": {
-  "precision": 0.145,
-  "recall": 0.567,
-  "f1": 0.231,
-  "false_positive_rate": 0.091,
-  "event_recall": 0.829,
+  "precision": 0.173,
+  "recall": 0.357,
+  "f1": 0.233,
+  "false_positive_rate": 0.046,
+  "event_recall": 0.671,
   "events": 76
  },
  "allocation_2026_seed2028": {
-  "static_deficit": 56537,
-  "optimized_effective_deficit": 48883,
-  "moves": 15624,
+  "static_deficit": 30868,
+  "optimized_effective_deficit": 25944,
+  "moves": 11228,
   "zone_slots_below_minimum": 242,
   "max_travel_min": 10,
   "slots": 17184

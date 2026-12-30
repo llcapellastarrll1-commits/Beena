@@ -52,3 +52,11 @@ Model rationale:
 - Figure 13_errors.png: onset recall by zone, calibration and SHAP importance; current ratio dominates.
 - Override: Gate A - user approved completing the remaining engines 2026-12-30 - reason: asked to finish everything and see the site ready
 - Override: Gate B - user approved completing the remaining engines 2026-12-30 - reason: same request
+
+## الإصدار 2 من المحاكي (2026-12-31، بموافقة المستخدمة)
+- التغيير: تنظيم دخول البوابات، تباطؤ أخف في الزحام، وسعة المسعى المفترضة 16,500 ← 24,000.
+- أعيد تدريب logistic وtree وforest وxgboost ونماذج الطلب XGBoost. لم يُعد CatBoost وRF/LightGBM للطلب وSARIMAX.
+- اختيار نموذج الازدحام على تحقق 2025 بنفس القاعدة: XGBoost depth=4 weighted.
+- الاختبار النهائي (بذرة 2027) شُغل مرتين: الأولى فشل قبلها سكربت الفترات فاستخدمت نماذج وافدين قديمة. لم يتغير أي إعداد بين المرتين.
+- نتائج الإصدار 1 محفوظة في سجل Git (commit: Phase 1). الإصداران على بيانات مختلفة فلا تُقارن أرقامهما مباشرة.
+- 04_eval.py يقارن أيضاً CatBoost: أعيدي تدريبه (requirements-train.txt) قبل تشغيله.

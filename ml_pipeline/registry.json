@@ -5,20 +5,20 @@
   "version": "1.0.0",
   "status": "active",
   "artifact": "runs/xgboost.joblib",
-  "data_version": "73f9776b9403",
+  "data_version": "e183afa3458a",
   "trained_on": "2024",
-  "trained_at": "2026-12-29T21:22:43+00:00",
+  "trained_at": "2026-12-30T22:58:49+00:00",
   "hyperparameters": {
    "n_estimators": 200,
-   "max_depth": 6,
+   "max_depth": 4,
    "learning_rate": 0.08
   },
   "test_2026": {
-   "macro_f1": 0.9409,
-   "recall_high_crit": 0.9836,
-   "precision_high_crit": 0.9756,
-   "onset_recall": 0.8222,
-   "change_acc": 0.8049
+   "macro_f1": 0.9335,
+   "recall_high_crit": 0.9759,
+   "precision_high_crit": 0.9389,
+   "onset_recall": 0.8531,
+   "change_acc": 0.6841
   }
  },
  {
@@ -27,21 +27,21 @@
   "version": "1.0.0",
   "status": "active",
   "artifact": "runs/demand_xgboost_30m.joblib",
-  "data_version": "73f9776b9403",
+  "data_version": "e183afa3458a",
   "trained_on": "2024",
-  "trained_at": "2026-12-29T21:31:38+00:00",
+  "trained_at": "2026-12-30T22:59:02+00:00",
   "hyperparameters": {
    "n_estimators": 300,
    "max_depth": 8,
    "learning_rate": 0.08
   },
   "test_2026": {
-   "mae": 31.92,
-   "rmse": 90.97,
-   "wape": 0.0254,
-   "r2": 0.9988,
-   "last_value_mae": 124.3,
-   "coverage80": 0.802
+   "mae": 30.39,
+   "rmse": 81.31,
+   "wape": 0.0278,
+   "r2": 0.9985,
+   "last_value_mae": 113.25,
+   "coverage80": 0.8
   }
  },
  {
@@ -50,21 +50,21 @@
   "version": "1.0.0",
   "status": "active",
   "artifact": "runs/demand_xgboost_1h.joblib",
-  "data_version": "73f9776b9403",
+  "data_version": "e183afa3458a",
   "trained_on": "2024",
-  "trained_at": "2026-12-29T21:31:54+00:00",
+  "trained_at": "2026-12-30T22:59:08+00:00",
   "hyperparameters": {
    "n_estimators": 300,
    "max_depth": 8,
    "learning_rate": 0.08
   },
   "test_2026": {
-   "mae": 49.43,
-   "rmse": 163.81,
-   "wape": 0.0393,
-   "r2": 0.9962,
-   "last_value_mae": 241.54,
-   "coverage80": 0.799
+   "mae": 47.92,
+   "rmse": 183.53,
+   "wape": 0.0438,
+   "r2": 0.9926,
+   "last_value_mae": 219.47,
+   "coverage80": 0.795
   }
  },
  {
@@ -73,21 +73,21 @@
   "version": "1.0.0",
   "status": "active",
   "artifact": "runs/demand_xgboost_3h.joblib",
-  "data_version": "73f9776b9403",
+  "data_version": "e183afa3458a",
   "trained_on": "2024",
-  "trained_at": "2026-12-29T21:32:11+00:00",
+  "trained_at": "2026-12-30T22:59:13+00:00",
   "hyperparameters": {
    "n_estimators": 300,
    "max_depth": 8,
    "learning_rate": 0.08
   },
   "test_2026": {
-   "mae": 118.3,
-   "rmse": 495.18,
-   "wape": 0.0941,
-   "r2": 0.965,
-   "last_value_mae": 654.81,
-   "coverage80": 0.792
+   "mae": 101.17,
+   "rmse": 449.19,
+   "wape": 0.0925,
+   "r2": 0.9556,
+   "last_value_mae": 589.56,
+   "coverage80": 0.787
   }
  },
  {
@@ -96,20 +96,20 @@
   "version": "1.0.0",
   "status": "active",
   "artifact": "runs/demand_xgboost_24h.joblib",
-  "data_version": "73f9776b9403",
+  "data_version": "e183afa3458a",
   "trained_on": "2024",
-  "trained_at": "2026-12-29T21:32:26+00:00",
+  "trained_at": "2026-12-30T22:59:19+00:00",
   "hyperparameters": {
    "n_estimators": 300,
    "max_depth": 8,
    "learning_rate": 0.08
   },
   "test_2026": {
-   "mae": 190.14,
-   "rmse": 850.39,
-   "wape": 0.1512,
-   "r2": 0.897,
-   "last_value_mae": 252.41,
+   "mae": 143.17,
+   "rmse": 613.61,
+   "wape": 0.1308,
+   "r2": 0.9173,
+   "last_value_mae": 189.28,
    "coverage80": 0.791
   }
  },
@@ -119,21 +119,21 @@
   "version": "1.0.0",
   "status": "active",
   "artifact": "runs/arrivals_xgboost_30m.joblib",
-  "data_version": "73f9776b9403",
+  "data_version": "e183afa3458a",
   "trained_on": "2024",
-  "trained_at": "2026-12-30T01:42:10+00:00",
+  "trained_at": "2026-12-30T23:00:11+00:00",
   "hyperparameters": {
    "n_estimators": 300,
    "max_depth": 8,
    "learning_rate": 0.08
   },
   "test_2026": {
-   "mae": 40.35,
-   "rmse": 101.87,
-   "wape": 0.034,
-   "r2": 0.9925,
-   "last_value_mae": 127.48,
-   "coverage80": 0.8
+   "mae": 41.0,
+   "rmse": 107.07,
+   "wape": 0.0344,
+   "r2": 0.9929,
+   "last_value_mae": 129.06,
+   "coverage80": 0.797
   }
  },
  {
@@ -142,21 +142,21 @@
   "version": "1.0.0",
   "status": "active",
   "artifact": "runs/arrivals_xgboost_1h.joblib",
-  "data_version": "73f9776b9403",
+  "data_version": "e183afa3458a",
   "trained_on": "2024",
-  "trained_at": "2026-12-30T01:42:20+00:00",
+  "trained_at": "2026-12-30T23:00:16+00:00",
   "hyperparameters": {
    "n_estimators": 300,
    "max_depth": 8,
    "learning_rate": 0.08
   },
   "test_2026": {
-   "mae": 61.56,
-   "rmse": 165.2,
-   "wape": 0.0518,
-   "r2": 0.9802,
-   "last_value_mae": 244.94,
-   "coverage80": 0.793
+   "mae": 66.19,
+   "rmse": 191.89,
+   "wape": 0.0555,
+   "r2": 0.9772,
+   "last_value_mae": 248.7,
+   "coverage80": 0.79
   }
  },
  {
@@ -165,20 +165,20 @@
   "version": "1.0.0",
   "status": "active",
   "artifact": "runs/arrivals_xgboost_3h.joblib",
-  "data_version": "73f9776b9403",
+  "data_version": "e183afa3458a",
   "trained_on": "2024",
-  "trained_at": "2026-12-30T01:42:30+00:00",
+  "trained_at": "2026-12-30T23:00:22+00:00",
   "hyperparameters": {
    "n_estimators": 300,
    "max_depth": 8,
    "learning_rate": 0.08
   },
   "test_2026": {
-   "mae": 113.85,
-   "rmse": 311.31,
-   "wape": 0.0958,
-   "r2": 0.9298,
-   "last_value_mae": 643.28,
+   "mae": 117.49,
+   "rmse": 346.68,
+   "wape": 0.0985,
+   "r2": 0.9256,
+   "last_value_mae": 660.21,
    "coverage80": 0.786
   }
  },
@@ -188,21 +188,21 @@
   "version": "1.0.0",
   "status": "active",
   "artifact": "runs/arrivals_xgboost_24h.joblib",
-  "data_version": "73f9776b9403",
+  "data_version": "e183afa3458a",
   "trained_on": "2024",
-  "trained_at": "2026-12-30T01:42:39+00:00",
+  "trained_at": "2026-12-30T23:00:28+00:00",
   "hyperparameters": {
    "n_estimators": 300,
    "max_depth": 8,
    "learning_rate": 0.08
   },
   "test_2026": {
-   "mae": 153.13,
-   "rmse": 393.44,
-   "wape": 0.1289,
-   "r2": 0.888,
-   "last_value_mae": 198.31,
-   "coverage80": 0.787
+   "mae": 156.21,
+   "rmse": 420.21,
+   "wape": 0.1309,
+   "r2": 0.8909,
+   "last_value_mae": 196.85,
+   "coverage80": 0.79
   }
  }
 ]

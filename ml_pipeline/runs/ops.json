@@ -1,47 +1,47 @@
 {
  "anomaly_validation_2025": {
   "isolation_forest": {
-   "precision": 0.094,
-   "recall": 0.287,
-   "f1": 0.141,
-   "false_positive_rate": 0.112
+   "precision": 0.137,
+   "recall": 0.381,
+   "f1": 0.201,
+   "false_positive_rate": 0.097
   },
   "statistical": {
-   "precision": 0.116,
-   "recall": 0.265,
-   "f1": 0.161,
-   "false_positive_rate": 0.082
+   "precision": 0.172,
+   "recall": 0.363,
+   "f1": 0.233,
+   "false_positive_rate": 0.071
   }
  },
  "anomaly_selected": "statistical",
  "anomaly_test_2026": {
-  "precision": 0.163,
-  "recall": 0.349,
-  "f1": 0.223,
-  "false_positive_rate": 0.091
+  "precision": 0.233,
+  "recall": 0.452,
+  "f1": 0.307,
+  "false_positive_rate": 0.076
  },
  "optimizer_validation": {
   "point": {
-   "static_deficit": 50113,
-   "optimized_deficit": 41156,
-   "staff_moves": 9987,
+   "static_deficit": 28295,
+   "optimized_deficit": 23323,
+   "staff_moves": 5792,
    "slots": 17184,
    "over_budget_slots": 0
   },
   "upper": {
-   "static_deficit": 50113,
-   "optimized_deficit": 41200,
-   "staff_moves": 10290,
+   "static_deficit": 28295,
+   "optimized_deficit": 23203,
+   "staff_moves": 6238,
    "slots": 17184,
    "over_budget_slots": 0
   }
  },
  "optimizer_test_2026": {
-  "static_deficit": 48232,
-  "optimized_deficit": 39683,
-  "staff_moves": 9594,
+  "static_deficit": 27731,
+  "optimized_deficit": 22626,
+  "staff_moves": 6231,
   "slots": 17184,
   "over_budget_slots": 0
  },
- "margin": false
+ "margin": true
 }
