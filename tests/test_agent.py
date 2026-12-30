@@ -55,5 +55,16 @@ class SettingsTests(unittest.TestCase):
     def test_env_file_is_not_served(self):
         self.assertEqual(TestClient(app).get("/.env").status_code, 404)
 
+class MapTests(unittest.TestCase):
+    def test_map_state_matches_engines(self):
+        c = TestClient(app)
+        m = c.get("/map/state", params={"at": AT}).json()
+        cap = {z["zone_id"]: z for z in agent.get_zone_capacity(AT)["zones"]}
+        self.assertEqual(len(m["zones"]), 10)
+        self.assertTrue(all(z["occupancy"] == cap[z["id"]]["occupancy"] for z in m["zones"]))
+        self.assertTrue(m["synthetic"] and m["movements"])
+        self.assertEqual(c.get("/map/state", params={"at": "2031-01-01T00:00"}).status_code, 422)
+        self.assertEqual(len(c.get("/agent/tools").json()), len(agent.TOOLS))
+
 if __name__ == "__main__":
     unittest.main()

@@ -52,7 +52,7 @@ a.c:hover{transform:translateY(-8px);box-shadow:0 20px 40px #14251f1f;border-col
 section{display:none}section.on{display:block;animation:up .45s ease}.tw{overflow:auto;max-height:360px}table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
 .r{display:grid;grid-template-columns:170px 1fr 90px;gap:12px;align-items:center;padding:5px 0}.r i{height:18px;border-radius:4px;background:var(--pine);transition:width .6s}
 #bot{position:fixed;left:12px;bottom:12px;background:none;border:0;cursor:pointer;z-index:700}#say{position:fixed;left:12px;bottom:90px;width:220px;background:var(--deep);color:#fff;border-radius:6px 28px;padding:14px;z-index:700}
-nav{display:flex;flex-wrap:wrap}@media(max-width:760px){header .wrap{height:auto;padding-block:8px}header{position:static}.r{grid-template-columns:100px 1fr 70px}}.hero{flex-wrap:wrap}.hero>div{min-width:0;max-width:100%}.grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}#map{height:auto}</style><link rel="stylesheet" href="common.css"></head><body>
+nav{display:flex;flex-wrap:wrap}@media(max-width:760px){header .wrap{height:auto;padding-block:8px}header{position:static}.r{grid-template-columns:100px 1fr 70px}}.hero{flex-wrap:wrap}.hero>div{min-width:0;max-width:100%}.grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}#map{height:auto}</style><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="theme.css"></head><body>
 <header></header><script src="common.js"></script>
 <main class="wrap">
 <section id="home"><div class="hero"><div><h1>أهلاً بك في منصة بَيِّنَة</h1><p class="sub">ذكاءٌ يستند إلى البيّنة. اختر الخدمة لتحليل الطلب على العمرة وتقدير احتياج الموارد.</p></div><div id="tw"></div></div>
@@ -132,4 +132,4 @@ $('#mk2').innerHTML=card('الموجودون الآن',n(sum(f.map(r=>r[0]))))+c
 $('#al').innerHTML='<h3>التنبيهات والتوصيات</h3>'+(bad.length?bad.map(([r,nm])=>`<p><b>${nm}</b>: الآن ${LV[r[2]]}${r.length>3?`، المتوقع ${LV[r[3]]}، الموظفون المقترحون ${r[4]} (المتاحون ${r[5]})`:''}</p>`).join(''):'<p>لا تنبيهات.</p>')+(f[0].length>3?'':'<small>هذا اليوم من فترة التدريب، لذلك لا نعرض له تنبؤات.</small>')}
 $('#md').onchange=$('#mt').oninput=mon;$('#mp').onclick=()=>{play=!play;mon()};mon();
 setInterval(()=>{if(play&&location.hash==='#monitor'&&!document.hidden){$('#mt').value=(+$('#mt').value+1)%48;mon()}},1500);
-</script></body></html>
+</script><script src="twin.js"></script><script src="agent-ui.js"></script><script src="home.js"></script></body></html>
