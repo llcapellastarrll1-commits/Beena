@@ -4,7 +4,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   const num = v => v == null ? 'غير متاح' : Math.round(v).toLocaleString('en');
-  const level = z => z.ratio == null ? null : z.ratio >= 1 ? 'critical' : z.ratio >= .8 ? 'high' : z.ratio >= .5 ? 'medium' : 'low';
+  const level = z => z.level ? z.level : z.ratio == null ? null : z.ratio >= 1 ? 'critical' : z.ratio >= .8 ? 'high' : z.ratio >= .5 ? 'medium' : 'low';
 
   function shape(z) {
     const { x, y, w, h, id } = z, c = Math.min(w, h) * .22;
@@ -48,12 +48,13 @@
     function details() {
       const z = state && state.zones.find(z => z.id === sel); if (!z) return;
       const now = level(z), next = z.level_next;
+      const flag = z.anomalous == null ? 'غير متاح' : z.anomalous ? 'حركة غير معتادة تستحق الفحص' : 'لا توجد حركة غير معتادة';
       const rows = [['مستوى الازدحام الآن', now ? LV[now][0] : 'غير متاح'],
         ['الإشغال (محاكى)', z.occupancy != null ? num(z.occupancy) + ' شخص' : Math.round(z.ratio * 100) + '٪ من السعة'],
         ['الطاقة الاستيعابية', num(z.capacity)], ['الداخلون خلال 30 دقيقة', num(z.inflow)], ['الخارجون خلال 30 دقيقة', num(z.outflow)],
         ['الموظفون المتاحون', num(z.staff_available)], ['الموظفون المطلوبون', num(z.staff_required)], ['المقترح بعد 30 دقيقة (يحسب التنقل)', num(z.staff_proposed)],
-        ['التوقع بعد 30 دقيقة', LV[next][0] + (z.expected != null ? `، نحو ${num(z.expected)}` : '') + ` (ثقة ${Math.round(z.confidence * 100)}٪)`],
-        ['الحالة', z.anomalous ? 'حركة غير معتادة تستحق الفحص' : 'لا توجد حركة غير معتادة']];
+        ['التوقع بعد 30 دقيقة', !next ? 'غير متاح' : LV[next][0] + (z.expected != null ? `، نحو ${num(z.expected)}` : '') + (z.confidence != null ? ` (ثقة ${Math.round(z.confidence * 100)}٪)` : '')],
+        ['الحالة', flag]];
       info.innerHTML = `<h3>${z.name}</h3><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
     }
 
@@ -69,15 +70,15 @@
       const layer = el('g', {}, svg), people = el('g', { class: 'tw-people' }, svg), labels = el('g', { class: 'tw-labels' }, svg);
       const dot = (r, fill, move) => { const c = el('circle', { r, fill }, people); dots.push([c, move]); };
       zs.forEach((z, i) => {
-        const lv = z.level_next, [tag, attrs] = shape(z), [cx, cy] = pos[z.id];
+        const lv = (opt.colorNow ? level(z) : z.level_next) || level(z), [tag, attrs] = shape(z), [cx, cy] = pos[z.id];
         const g = el('g', { class: 'tw-zone' + (z.anomalous ? ' tw-odd' : '') + (z.id === sel ? ' on' : ''), tabindex: 0, role: 'button',
-          'aria-label': `${z.name}، المتوقع ${LV[lv][0]}`, style: `--c:${LV[lv][1]}` }, layer);
+          'data-id': z.id, 'aria-label': `${z.name}، ${LV[lv][0]}`, style: `--c:${LV[lv][1]}` }, layer);
         el(tag, { ...attrs, class: 'body' }, g);
         el(tag, { ...attrs, class: 'inner', style: `transform-origin:${cx}px ${cy}px` }, g);
         const open = () => { sel = z.id; layer.querySelectorAll('.tw-zone').forEach(x => x.classList.toggle('on', x === g)); details(); opt.onSelect && opt.onSelect(z.id); };
         g.onclick = open;
         g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
-        const show = () => { tip.hidden = false; tip.innerHTML = `<b>${z.name}</b><span>المتوقع: ${LV[lv][0]}</span><span>الإشغال: ${z.ratio != null ? Math.round(z.ratio * 100) + '٪' : 'غير متاح'}</span>`;
+        const show = () => { tip.hidden = false; tip.innerHTML = `<b>${z.name}</b><span>${opt.colorNow ? 'الآن' : 'المتوقع'}: ${LV[lv][0]}</span><span>الإشغال: ${z.ratio != null ? Math.round(z.ratio * 100) + '٪' : 'غير متاح'}</span>`;
           const a = g.getBoundingClientRect(), b = svg.getBoundingClientRect();
           tip.style.left = Math.max(0, Math.min(b.width - 170, a.left - b.left + a.width / 2 - 85)) + 'px'; tip.style.top = Math.max(0, a.top - b.top - 84) + 'px'; };
         g.onpointerenter = g.onfocus = show; g.onpointerleave = g.onblur = () => tip.hidden = true;
@@ -125,7 +126,8 @@
         root.classList.add('offline');
       } finally { if (mine === ticket) root.classList.remove('loading'); }
     }
-    return { load };
+    const select = id => { sel = id; svg.querySelectorAll('.tw-zone').forEach(g => g.classList.toggle('on', g.dataset.id === id)); details(); };
+    return { load, render, select, get selected() { return sel; } };
   }
   window.Twin = { create, levels: LV };
 })();

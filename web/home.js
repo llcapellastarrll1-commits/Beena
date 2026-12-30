@@ -12,7 +12,9 @@
     <h2>التنبؤ والموارد والتقارير</h2>`;
   anchor.before(box);
   const twin = Twin.create(document.getElementById('home-twin'));
-  const out = document.getElementById('ops'), fail = () => out.innerHTML = '<p class="err">المؤشرات غير متاحة لأن الخادم لا يعمل. شغّلي start.bat ثم حدّثي الصفحة.</p>';
+  const out = document.getElementById('ops'), fail = () => {
+    twin.render(Monitor.frame(2, 44));
+    out.innerHTML = '<p>الخادم غير متصل. الخريطة أدناه تعرض محاكاة تجريبية مضمنة، والمؤشرات تظهر عند الاتصال.</p>'; };
   fetch('/status').then(r => r.json()).then(async s => {
     const m = await twin.load(s.now); if (!m) return fail();
     const sum = f => m.zones.reduce((a, z) => a + f(z), 0), card = (t, v) => `<div><small>${t}</small><b>${v}</b></div>`;
@@ -20,5 +22,5 @@
       card('مناطق عالية أو حرجة بعد 30 دقيقة', sum(z => +['high', 'critical'].includes(z.level_next)) + ' من ' + m.zones.length) +
       card('مناطق حركتها غير معتادة', sum(z => +z.anomalous)) + card('عجز الموظفين بعد إعادة التوزيع', Math.round(m.optimized_deficit) + ` <s>${m.static_deficit}</s>`) +
       `<p>قيم محاكاة عند ${m.at.slice(0, 16)}، وليست بيانات حية. المشطوب هو العجز قبل إعادة التوزيع.</p>`;
-  }).catch(() => { twin.load('2026-03-14T22:00'); fail(); });
+  }).catch(fail);
 })();

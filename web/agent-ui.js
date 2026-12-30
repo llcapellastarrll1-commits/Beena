@@ -17,7 +17,7 @@ window.AgentUI = window.AgentUI || (() => {
       : '<li class="empty">لا يوجد نشاط بعد. يظهر هنا ما يُنفَّذ فعلاً فقط.</li>';
     if (!info) return;
     el.querySelector('.ag-conn').innerHTML = info.checks.map(([n, ok, d]) => `<li class="${ok}"><i></i><span>${n}</span><em>${d}</em></li>`).join('');
-    el.querySelector('.ag-tools').innerHTML = info.tools.map(t => `<li title="${esc(t.name)}">${esc(t.description)}</li>`).join('') || '<li>غير متاحة</li>';
+    el.querySelector('.ag-tools').innerHTML = info.tools.map(t => `<li title="${esc(t.name)}">${esc(t.description)}</li>`).join('') || '<li>تظهر عند اتصال الخادم</li>';
   }
   const all = () => stages.forEach(paint);
   function set(s, n = '') { state = s; note = n; all(); }
@@ -43,7 +43,7 @@ window.AgentUI = window.AgentUI || (() => {
       if (state === 'idle') set(s.llm_configured ? 'ready' : 'idle', s.llm_configured ? '' : 'المحركات تعمل. المحادثة تحتاج مفتاح LLM.');
     } catch (e) {
       info = { tools: [], checks: [['خادم بَيِّنَة', 'bad', 'غير متصل']] };
-      set('error', 'تعذر الوصول إلى الخادم. شغّلي start.bat.');
+      set('idle', 'الخادم غير متصل. العرض بصري فقط.');
     }
     all();
   }

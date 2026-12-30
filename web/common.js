@@ -40,16 +40,17 @@
     drawer.hidden = !open; q('button').setAttribute('aria-expanded', open); document.body.classList.toggle('ag-open', open);
     if (!open) return q('button').focus();
     drawer.querySelector('.ag-tip').textContent = tips[i++ % 3];
-    if (!mounted) { mounted = true; ready.then(() => window.AgentUI.mount(drawer.lastElementChild)); }
+    if (!mounted) { mounted = true; ready().then(() => window.AgentUI.mount(drawer.lastElementChild)); }
     drawer.querySelector('button').focus();
   };
-  const ready = window.AgentUI ? Promise.resolve() : new Promise(done => {
+  let loading;
+  const ready = () => window.AgentUI ? Promise.resolve() : loading ||= new Promise(done => {
     const sc = document.createElement('script'); sc.src = 'agent-ui.js'; sc.onload = done; document.head.appendChild(sc); });
   q('button').onclick = () => toggle(true);
   drawer.querySelector('button').onclick = () => toggle(false);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) toggle(false); });
   // روبوت واحد ظاهر: يختفي العائم عندما تكون مساحة الوكيل أمام المستخدم
-  addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-agent]').forEach(el => ready.then(() => {
+  addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-agent]').forEach(el => ready().then(() => {
     window.AgentUI.mount(el);
     new IntersectionObserver(([e]) => bot.style.visibility = e.isIntersecting ? 'hidden' : '', { threshold: .15 }).observe(el);
   })));
