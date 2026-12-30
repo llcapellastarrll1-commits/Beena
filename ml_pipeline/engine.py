@@ -12,6 +12,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 import demand as D
 import features as F
+import models_io
 
 REGISTRY, DATA = HERE / "registry.json", HERE.parent / "data"
 
@@ -41,7 +42,7 @@ def activate(model_id):
 def active(task):
     for m in json.loads(REGISTRY.read_text()):
         if m["task"] == task and m["status"] == "active":
-            return m, joblib.load(HERE / m["artifact"])
+            return m, models_io.load(HERE / m["artifact"])
     raise KeyError(f"unknown task: {task}")
 
 @lru_cache(maxsize=1)

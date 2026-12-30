@@ -3,7 +3,7 @@ from pathlib import Path
 import joblib, numpy as np, pandas as pd
 ML = Path(__file__).resolve().parents[1] / "ml_pipeline"
 sys.path.insert(0, str(ML))
-import demand as D, engine, features as F
+import demand as D, engine, features as F, models_io
 from api import app
 from fastapi.testclient import TestClient
 
@@ -16,7 +16,7 @@ class EngineTests(unittest.TestCase):
         for h in F.HORIZONS:
             _, va, cols = D.frame(full, "occupancy", h)
             rows = va[va.ts == pd.Timestamp(AT)].sort_values("zone_id")
-            want = np.clip(joblib.load(ML / f"runs/demand_xgboost_{h}.joblib").predict(rows[cols]), 0, None)
+            want = np.clip(models_io.load(ML / f"runs/demand_xgboost_{h}.joblib").predict(rows[cols]), 0, None)
             got = [z["expected"] for z in engine.predict(f"occupancy_{h}", AT)["zones"]]
             np.testing.assert_allclose(got, want, atol=0.06)
 

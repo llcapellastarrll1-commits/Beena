@@ -49,8 +49,15 @@ def forecast_occupancy(at, horizon="30m", zone_id=None):
 def forecast_arrivals(at, horizon="30m", zone_id=None):
     return _forecast("arrivals", at, horizon, zone_id)
 
+def _anomaly_params():
+    """يقرأ معاملات الكاشف من JSON (محمول). النموذج المحفوظ مطلوب فقط لطريقة Isolation Forest."""
+    a = json.loads((HERE / "runs/anomaly_zone.json").read_text())
+    if a["method"] != "statistical":
+        a["forest"] = joblib.load(HERE / "runs/anomaly_zone.joblib")["forest"]
+    return a
+
 def detect_anomalies(at, zone_id=None):
-    a = joblib.load(HERE / "runs/anomaly_zone.joblib")
+    a = _anomaly_params()
     h = engine.history(at)
     h["arr"] = h.external_in + h.transfer_in
     g = h.groupby("zone_id")
@@ -59,7 +66,10 @@ def detect_anomalies(at, zone_id=None):
     h["out_rate"] = (h.transfer_out + h.external_out) / (h.occupancy + 1)
     h["vs_week"] = h.ratio - g.ratio.shift(336)
     now = h[h.ts == pd.Timestamp(at)]
-    score = ops.scores(now, a["forest"], a["mad"])[a["method"]]
+    if a["method"] == "statistical":  # لا يحتاج نموذجاً محفوظاً: وسيط الانحراف لكل منطقة وعتبة فقط
+        score = (now.vs_week.abs() / now.zone_id.map(a["mad"])).to_numpy()
+    else:
+        score = ops.scores(now, a["forest"], pd.Series(a["mad"]))[a["method"]]
     found = [{"zone_id": r.zone_id, "score": round(float(s), 2), "anomalous": bool(s > a["threshold"]),
               "ratio_change_vs_last_week": round(float(r.vs_week), 3)} for r, s in zip(now.itertuples(), score)]
     return {"input_time": str(at), "model_id": f"anomaly-zone-{a['method']}", "zones": only(found, zone_id),

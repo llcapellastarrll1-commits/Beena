@@ -13,6 +13,7 @@ from sklearn.utils.class_weight import compute_sample_weight
 
 sys.path.insert(0, "ml_pipeline")
 import features as F
+import models_io
 
 def data():
     raw, links = F.load()
@@ -68,7 +69,7 @@ def main(name):
     run, model, pred = max(runs, key=lambda r: r[0]["macro_f1"] + r[0]["recall_high_crit"])
     (out / f"{name}.json").write_text(json.dumps(run))
     (out / f"{name}_all.json").write_text(json.dumps([r[0] for r in runs]))
-    joblib.dump(model, out / f"{name}.joblib", compress=3)
+    models_io.save(model, out / f"{name}.joblib")
     np.save(out / f"{name}_val.npy", pred)
 
 def F_X(part):

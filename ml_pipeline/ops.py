@@ -10,6 +10,7 @@ from sklearn.ensemble import IsolationForest
 sys.path.insert(0, str(Path(__file__).parent))
 import demand as D
 import features as F
+import models_io
 
 RUNS = Path(__file__).parent / "runs"
 ANOM = ["ratio_delta", "net_rate", "in_vs_week", "out_rate", "speed_m_s", "vs_week"]
@@ -67,7 +68,7 @@ def plan(x, folder, margin):
     full["same_week"] = full.groupby("zone_id").occupancy.shift(335)
     cols = list(dict.fromkeys(F.CROWD + ["arrivals", "same_day", "same_week"] + [f"t_{c}" for c in D.CAL]))
     full = full.dropna(subset=cols).copy()
-    pred = np.clip(joblib.load(RUNS / "demand_xgboost_30m.joblib").predict(full[cols]), 0, None)
+    pred = np.clip(models_io.load(RUNS / "demand_xgboost_30m.joblib").predict(full[cols]), 0, None)
     q = json.loads((RUNS / "intervals.json").read_text())["occupancy_30m"]
     full["forecast"] = pred + (full.zone_id.map(lambda z: q[z][1]) if margin else 0)
     full["at"] = full.ts + pd.Timedelta("30min")

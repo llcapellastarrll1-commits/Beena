@@ -88,6 +88,8 @@ def main():
     res["selected"] = best[0]
     res["test_2026_seed2028"] = anomaly_metrics(fresh, ops.scores(fresh, forest, mad)[best[0]], best[1], "data_2028", 2026)
     joblib.dump({"forest": forest, "mad": mad, "method": best[0], "threshold": best[1]}, HERE / "runs/anomaly_zone.joblib", compress=3)
+    (HERE / "runs/anomaly_zone.json").write_text(json.dumps({"method": best[0], "threshold": best[1],
+        "mad": {k: float(v) for k, v in mad.items()}}, indent=1))
     print(json.dumps(res), flush=True)
 
     (HERE / "runs/intel.json").write_text(json.dumps(res, indent=1))

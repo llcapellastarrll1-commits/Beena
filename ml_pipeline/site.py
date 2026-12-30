@@ -7,12 +7,13 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
 import features as F
+import models_io
 import ops
 
 web = Path(sys.argv[1])
 x = ops.prepare("data")
 x = x[x.ts.dt.year == 2026]
-proba = joblib.load(ops.RUNS / "xgboost.joblib").predict_proba(x[F.CROWD].to_numpy(float))
+proba = models_io.load(ops.RUNS / "xgboost.joblib").predict_proba(x[F.CROWD].to_numpy(float))
 x["pred"], x["conf"] = proba.argmax(1), proba.max(1)
 a = joblib.load(ops.RUNS / "anomaly.joblib")
 x["odd"] = ops.scores(x, a["forest"], a["mad"])[a["method"]] > a["threshold"]

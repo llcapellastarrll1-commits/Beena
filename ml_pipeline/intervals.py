@@ -5,6 +5,7 @@ import joblib
 import numpy as np
 import demand as D
 import features as F
+import models_io
 
 # حفظ نماذج الوافدين، وفترات عدم اليقين من بواقي التحقق (80%)
 full, params, intervals = D.data(), D.configs("xgboost"), {}
@@ -21,3 +22,7 @@ for target in ("occupancy", "arrivals"):
 json.dump(intervals, open("ml_pipeline/runs/intervals.json", "w"))
 print("intervals saved")
 
+# تصدير الصيغة المحمولة لنماذج الوافدين المحفوظة أعلاه
+for h in F.HORIZONS:
+    p = f"ml_pipeline/runs/arrivals_xgboost_{h}.joblib"
+    models_io.save(joblib.load(p), p)

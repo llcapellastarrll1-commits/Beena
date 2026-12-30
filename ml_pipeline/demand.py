@@ -6,6 +6,7 @@ import numpy as np
 
 sys.path.insert(0, "ml_pipeline")
 import features as F
+import models_io
 
 CAL = ["slot_sin", "slot_cos", "weekday", "hijri_month", "hijri_day", "is_ramadan", "is_last_ten", "is_eid"]
 OUT = Path("ml_pipeline/runs")
@@ -65,7 +66,7 @@ def main(name):
             m = configs(name)[res["config"]]().fit(tr[cols], tr.y)
             res[key] = score(va.y, np.clip(m.predict(va[cols]), 0, None))
             if target == "occupancy":
-                joblib.dump(m, OUT / f"demand_{name}_{horizon}.joblib", compress=3)
+                models_io.save(m, OUT / f"demand_{name}_{horizon}.joblib")
             path.write_text(json.dumps(res))
             print(key, res[key]["mae"], flush=True)
 
