@@ -1,0 +1,12 @@
+# تشغيل الموقع وتوليد البيانات والاختبارات (Python 3.13)
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+scipy==1.18.1
+xgboost==3.5.0
+joblib==1.6.0
+pyarrow==27.0.0
+matplotlib==3.11.2
+fastapi==0.170.8
+uvicorn==0.55.0
+httpx==0.29.0

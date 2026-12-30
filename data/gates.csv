@@ -1,4 +1,0 @@
-gate_id,persons_per_min,capacity_per_30min,normal_share,synthetic
-V-GN,1500,45000,0.4,1
-V-GS,1400,42000,0.35,1
-V-GE,1000,30000,0.25,1
