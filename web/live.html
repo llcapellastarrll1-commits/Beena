@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بَيِّنَة | المساعد المباشر</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{font-family:Tajawal,sans-serif;background:#F5F4EF;color:#14251F}.wrap{max-width:1100px;margin:auto;padding:0 20px}
+h1,h2{color:#263C32;margin:26px 0 12px}.box{background:#fff;border:1px solid #E1E5E0;border-radius:6px 28px;padding:20px;margin-bottom:14px;overflow-x:auto}
+input,select,button,textarea{font:inherit;padding:8px 14px;border:1px solid #E1E5E0;border-radius:4px 16px;background:#fff}button{background:#263C32;color:#fff;cursor:pointer}button:disabled{opacity:.5}
+textarea{width:100%;min-height:80px;margin-bottom:8px}.tools{display:flex;gap:12px;flex-wrap:wrap}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #E1E5E0;text-align:right}
+.err{color:#B4442E}small{color:#5C6B63}footer{margin-top:30px;background:#14251F;color:#B9CEC2;text-align:center;padding:20px}</style>
+<link rel="stylesheet" href="common.css"></head><body><header></header><script src="common.js"></script>
+<main class="wrap"><h1>المساعد والتوقع المباشر</h1><div class="box" id="status">جارٍ الاتصال بالمحرك…</div>
+<h2>توقع مباشر من النماذج</h2><div class="box tools"><input type="datetime-local" id="at" step="1800"><select id="zone"></select><button id="run">توقّع</button></div><div id="out"></div>
+<h2>اسأل وكيل بَيِّنَة</h2><div class="box"><textarea id="q">ما حالة المطاف بعد نصف ساعة، وهل نحتاج نقل موظفين؟</textarea><button id="ask">اسأل</button><div id="ans"></div></div></main>
+<footer>بَيِّنَة · جميع البيانات محاكاة · التوصيات اقتراحات يقرها المشغل</footer>
+<script>
+const $=s=>document.querySelector(s), LV={low:'منخفض',medium:'متوسط',high:'عالٍ',critical:'حرج'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let NAMES={};
+async function api(path,body){
+  let r; try{r=await fetch(path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{})}
+  catch(e){throw new Error('تعذر الاتصال بالمحرك. شغّلي الخادم وافتحي http://127.0.0.1:8000/live.html')}
+  const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(typeof d.detail==='string'?d.detail:'خطأ في الخادم ('+r.status+')'); return d;
+}
+async function busy(btn,target,work){btn.disabled=true;target.innerHTML='<p>جارٍ التنفيذ…</p>';
+  try{target.innerHTML=await work()}catch(e){target.innerHTML=`<p class="err">${esc(e.message)}</p>`}finally{btn.disabled=false}}
+api('/status').then(s=>{NAMES=s.zones;$('#at').value=s.now.slice(0,16);
+  $('#zone').innerHTML='<option value="">كل المناطق</option>'+Object.entries(NAMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  $('#status').innerHTML=`المحرك متصل · ${s.models_active} نماذج مفعّلة · الوكيل: ${s.llm_configured?'مضبوط ('+esc(s.llm_model)+')':'يحتاج مفتاح LLM'}`;
+}).catch(e=>$('#status').innerHTML=`<span class="err">${esc(e.message)}</span>`);
+$('#run').onclick=e=>busy(e.target,$('#out'),async()=>{
+  const args={at:$('#at').value}; if($('#zone').value) args.zone_id=$('#zone').value;
+  const [c,o]=await Promise.all([api('/tools/predict_crowd',args),api('/tools/forecast_occupancy',args)]);
+  const occ=Object.fromEntries(o.zones.map(z=>[z.zone_id,z]));
+  return `<div class="box"><table><tr><th>المنطقة</th><th>المستوى بعد 30 دقيقة</th><th>الثقة</th><th>الإشغال المتوقع</th><th>فترة 80%</th></tr>${c.zones.map(z=>{const f=occ[z.zone_id];
+    return `<tr><td>${NAMES[z.zone_id]}</td><td>${LV[z.level]}</td><td>${Math.round(z.confidence*100)}٪</td><td>${Math.round(f.expected)}</td><td dir="ltr">${Math.round(f.interval80[0])} – ${Math.round(f.interval80[1])}</td></tr>`}).join('')}</table>
+    <small>المصدر: محاكاة · وقت البيانات ${esc(c.input_time)} · وقت التوقع ${esc(c.predicted_at)} · ${esc(c.model_id)} / ${esc(o.model_id)}</small></div>`;});
+$('#ask').onclick=e=>busy(e.target,$('#ans'),async()=>{
+  const r=await api('/agent/ask',{question:$('#q').value});
+  return `<p style="white-space:pre-wrap;margin:12px 0">${esc(r.answer)}</p><small>الأدوات: ${r.trace.map(t=>esc(t.tool)+(t.ok?' ✓':' ✗')).join('، ')||'لا شيء'}</small>`+
+    (r.unverified_numbers.length?`<p class="err">أرقام لم أجدها في نتائج الأدوات: ${r.unverified_numbers.join('، ')}</p>`:'');});
+</script></body></html>

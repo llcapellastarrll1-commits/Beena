@@ -1,0 +1,135 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بَيِّنَة | تخطيط طلب العمرة</title>
+<meta name="claude:search" content="منصة بَيِّنَة التجريبية للتنبؤ بطلب العمرة وتقدير احتياج الموظفين ببيانات محاكاة. واجهة عربية بطابع المواقع الحكومية مع رسم متحرك للطواف.">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#14251F;--pine:#263C32;--sage:#B9CEC2;--gold:#C5A878;--ivory:#F5F4EF;--line:#E1E5E0}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Tajawal,sans-serif;background:var(--ivory);color:var(--deep)}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:600}
+header .wrap{display:flex;align-items:center;gap:8px;height:84px;flex-wrap:wrap}
+.logo{font:700 2.5rem/1 'Reem Kufi',sans-serif;color:var(--deep);text-decoration:none;margin-inline-end:28px;padding-bottom:6px}
+nav a{display:inline-block;padding:8px 14px;color:var(--pine);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;transition:.25s}
+nav a:hover,nav a.on{border-color:var(--gold)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:56px 0}
+h1{font-size:2.8rem;color:var(--pine)}h2{margin:32px 0 16px}
+.sub{color:#5C6B63;font-size:1.15rem;margin-top:12px;max-width:540px;line-height:1.8}
+.tawaf{width:440px;max-width:100%;flex-shrink:0;text-align:center}
+.tawaf .ring{transform-origin:220px 220px;animation:turn linear infinite}
+@keyframes turn{to{transform:rotate(-360deg)}}
+.tawaf .cube{transition:transform .25s,fill .25s;transform-box:fill-box;transform-origin:center}
+.tawaf .cube:hover{transform:scale(.7);fill:var(--gold)}
+.tawaf small{color:#5C6B63}
+@media(prefers-reduced-motion:reduce){.tawaf .ring{animation:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.box{background:#fff;border:1px solid var(--line);border-radius:6px 28px;padding:24px}
+a.box{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;transition:.3s cubic-bezier(.2,.8,.2,1)}
+a.box:hover{transform:translateY(-8px);box-shadow:0 20px 40px #14251f1f;border-color:var(--gold)}
+a.box p{color:#5C6B63;flex:1;line-height:1.7}
+a.box b{font-size:1.3rem}
+.btn{align-self:flex-start;background:var(--pine);color:#fff;border-radius:4px 20px;padding:9px 28px;font-weight:700;transition:.3s}
+a.box:hover .btn{background:var(--gold);color:var(--deep);padding-inline:42px}
+.box small{display:block;color:#5C6B63}.box strong{font-size:2rem}
+select,input{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;accent-color:var(--pine)}
+.tools{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.row{display:grid;grid-template-columns:170px 1fr 90px;gap:12px;align-items:center;padding:5px 0}
+.row i{display:block;height:18px;border-radius:4px;background:var(--pine);transition:width .6s}
+.row i.neg{background:var(--gold)}
+svg{width:100%;height:auto;direction:ltr}
+#map{width:100%;height:420px;border:1px solid var(--line);border-radius:6px 28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:4px 16px;padding:8px 20px;transition:.25s}
+.chips button:hover,.chips button.on{background:var(--pine);color:#fff}
+footer{margin-top:56px;background:var(--deep);color:var(--sage);text-align:center;padding:22px}
+#view{animation:up .45s ease}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:760px){h1{font-size:2rem}}
+.c{background:#fff;border:1px solid var(--line);border-radius:6px 28px;padding:24px;min-width:0}.c+.c{margin-top:20px}.grid{margin-bottom:20px}.grid>.c{margin:0}
+.c small{display:block;color:#5C6B63}.c b.n{display:block;font-size:2rem}a.c{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;transition:.3s cubic-bezier(.2,.8,.2,1)}
+a.c:hover{transform:translateY(-8px);box-shadow:0 20px 40px #14251f1f;border-color:var(--gold)}a.c p{color:#5C6B63;flex:1;line-height:1.7}a.c b{font-size:1.3rem}a.c:hover .btn{background:var(--gold);color:var(--deep);padding-inline:42px}
+.bar{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:20px}button.btn{font:700 1rem Tajawal,sans-serif;border:0;cursor:pointer}
+section{display:none}section.on{display:block;animation:up .45s ease}.tw{overflow:auto;max-height:360px}table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+.r{display:grid;grid-template-columns:170px 1fr 90px;gap:12px;align-items:center;padding:5px 0}.r i{height:18px;border-radius:4px;background:var(--pine);transition:width .6s}
+#bot{position:fixed;left:12px;bottom:12px;background:none;border:0;cursor:pointer;z-index:700}#say{position:fixed;left:12px;bottom:90px;width:220px;background:var(--deep);color:#fff;border-radius:6px 28px;padding:14px;z-index:700}
+nav{display:flex;flex-wrap:wrap}@media(max-width:760px){header .wrap{height:auto;padding-block:8px}header{position:static}.r{grid-template-columns:100px 1fr 70px}}.hero{flex-wrap:wrap}.hero>div{min-width:0;max-width:100%}.grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}#map{height:auto}</style><link rel="stylesheet" href="common.css"></head><body>
+<header></header><script src="common.js"></script>
+<main class="wrap">
+<section id="home"><div class="hero"><div><h1>أهلاً بك في منصة بَيِّنَة</h1><p class="sub">ذكاءٌ يستند إلى البيّنة. اختر الخدمة لتحليل الطلب على العمرة وتقدير احتياج الموارد.</p></div><div id="tw"></div></div>
+<div class="grid" id="srv"></div><h2>مؤشرات الثلاثين يوماً القادمة</h2><div class="grid" id="kpi"></div><h2>خريطة مكة المكرمة</h2><p><small>مواقع موثقة من خرائط Google، منفصلة عن المناطق الافتراضية في صفحة المراقبة.</small></p><div class="chips"></div><iframe id="gmap" title="خريطة مكة" loading="lazy" style="width:100%;height:420px;border:1px solid var(--line);border-radius:6px 28px"></iframe><h2>إجمالي الطلب اليومي المتوقع</h2><div class="c" id="ch0"></div></section>
+<section id="monitor"><h2>المراقبة اللحظية <mark>محاكاة</mark></h2><div class="bar"><select id="md" aria-label="اليوم"></select><button class="btn" id="mp">إيقاف</button><input id="mt" type="range" min="0" max="47" value="16" aria-label="الوقت"><b id="mc" dir="ltr"></b></div>
+<div class="grid" id="mk2"></div><div class="c"><svg class="ch" id="map" role="img" aria-label="خريطة المناطق الافتراضية"></svg><small>مناطق افتراضية وليست حدوداً حقيقية لمكة. الأخضر منخفض، الأصفر متوسط، البرتقالي مرتفع، الأحمر حرج.</small></div><div class="c" id="al" aria-live="polite"></div></section>
+<section id="official"><h2>بيانات الهيئة العامة للإحصاء</h2><div class="grid" id="ok"></div><div class="c"><h3>المعتمرون شهرياً في 2025</h3><div id="och"></div><small>الأخضر: الداخل. الذهبي: الخارج.</small></div><div class="c tw"><h3>اختبار حقيقي: تقدير 2026 من أنماط 2025</h3><table id="ot"></table><small>المصدر: نشرات إحصاءات العمرة، stats.gov.sa. بعض الأشهر محسوبة من مجموع الربع.</small></div></section>
+<section id="forecast"><h2>التنبؤ والموارد</h2><div class="bar"><select class="gs"></select><label>السعة (سيناريو): <output id="lo">110</output>% من متوسط الشهر الهجري في 2026 <input id="lv" type="range" min="80" max="150" value="110"></label><button class="btn" id="csv">تنزيل CSV</button></div><div class="grid" id="fk"></div><div class="c"><div id="ch1"></div><small>الأخضر: الطلب المتوقع. الذهبي: السعة المفترضة.</small></div><div class="c tw"><table id="tb"></table></div></section>
+<section id="explain"><h2>تفسير التنبؤ</h2><div class="bar"><select class="gs"></select><select id="day"></select></div><div class="c" id="ex"></div></section>
+<section id="history"><h2>الأنماط التاريخية</h2><div class="c" id="hi"></div></section>
+<section id="model"><h2>أداء النموذج</h2><div class="grid" id="mk"></div><div class="c">انحدار موسمي لوغاريتمي. الأرقام على محاكاة صُنعت بعوامل مشابهة لعوامل النموذج، فلا تقيس الدقة الواقعية. نتيجة 2026 شوهدت أثناء التدقيق قبل اعتماد النموذج.</div></section>
+<section id="about"><h2>عن المنصة</h2><div class="c">بَيِّنَة نموذج أولي لتخطيط الطلب على العمرة. لا يقيس الازدحام اللحظي، ويستخدم إحصاءات ربعية وشهرية منشورة في صفحة الإحصاء فقط؛ التنبؤ اليومي ما زال على محاكاة.</div></section>
+</main>
+<footer>بَيِّنَة © 2026 · مشروع مستقل غير تابع لأي جهة حكومية · صفحة الإحصاء رسمية وبقية الصفحات محاكاة</footer>
+
+<script>
+const D=__DATA__,$=q=>document.querySelector(q),n=v=>Math.round(v).toLocaleString('en');
+const N={dom_riyadh:'الرياض',dom_makkah:'مكة المكرمة',dom_eastern:'الشرقية',dom_other:'مناطق أخرى',ext_south_asia:'جنوب آسيا',ext_se_asia:'جنوب شرق آسيا',ext_mena:'الشرق الأوسط وشمال أفريقيا',ext_other:'دول أخرى'};
+const P={home:'الرئيسية',monitor:'المراقبة (محاكاة)',official:'بيانات الإحصاء',forecast:'التنبؤ والموارد',explain:'تفسير التنبؤ',history:'الأنماط التاريخية',model:'أداء النموذج',about:'عن المنصة'};
+function route(){const h=P[location.hash.slice(1)]?location.hash.slice(1):'home';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===h));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+h));scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+const card=(t,v)=>`<div class="c"><small>${t}</small><b class="n">${v}</b></div>`;
+function chart(el,a,b){const all=a.concat(b||[]),max=Math.max(...all)*1.08,pt=s=>s.map((v,i)=>`${50+i*(740/(s.length-1))},${220-v/max*200}`).join(' ');
+el.innerHTML=`<svg class="ch" viewBox="0 0 800 245">${[0,.5,1].map(q=>`<line x1="50" x2="790" y1="${220-q*200}" y2="${220-q*200}" stroke="#8884"/><text x="44" y="${224-q*200}" font-size="11" fill="#888" text-anchor="end">${n(q*max/1000)}k</text>`).join('')}<polyline fill="none" stroke="#5E8A75" stroke-width="3" points="${pt(a)}"/>${b?`<polyline fill="none" stroke="#C5A878" stroke-width="3" stroke-dasharray="7 4" points="${pt(b)}"/>`:''}<text x="50" y="240" font-size="11" fill="#888">${D.dates[0]}</text><text x="790" y="240" font-size="11" fill="#888" text-anchor="end">${D.dates.at(-1)}</text></svg>`}
+const tot=D.dates.map((_,i)=>Object.values(D.groups).reduce((s,g)=>s+g[i][0],0)),sum=a=>a.reduce((x,y)=>x+y,0);
+$('#kpi').innerHTML=card('إجمالي 30 يوماً',(sum(tot)/1e6).toFixed(2)+' مليون')+card('أعلى يوم',n(Math.max(...tot)))+card('المتوسط اليومي',n(sum(tot)/30))+card('خطأ اختبار 2026 (محاكاة)',D.test.wape+'%');
+$('#srv').innerHTML=Object.keys(P).filter(k=>k!=='home'&&k!=='about').map(k=>`<a class="c" href="#${k}"><b>${P[k]}</b><p>${{monitor:'المناطق والتنبيهات كبث تجريبي.',official:'أرقام رسمية واختبار على 2026.',forecast:'توقع الطلب لثلاثين يوماً ومقارنته بالسعة.',explain:'العوامل التي رفعت أو خفضت التقدير.',history:'الطلب حسب الأشهر الهجرية.',model:'الأداء وحدود النموذج.'}[k]}</p><span class="btn">دخول ›</span></a>`).join('');
+function tawaf(avg){
+  let left=Math.round(avg/1000), rings='', cubes='';
+  for(let r=0;left>0;r++){
+    const radius=128+r*24, n=Math.min(left,Math.floor(radius*6.28/17)); left-=n;
+    const dots=Array.from({length:n},(_,i)=>{const a=i/n*6.283;
+      return `<circle cx="${220+radius*Math.cos(a)}" cy="${220+radius*Math.sin(a)}" r="${3.5+(i%3)}" fill="${['#263C32','#C5A878','#B9CEC2'][(i+r)%3]}"/>`}).join('');
+    rings+=`<g class="ring" style="animation-duration:${40+r*18}s">${dots}</g>`;
+  }
+  for(let row=0;row<7;row++) for(let col=0;col<6;col++){
+    const door=row>=4&&col==4, fill=row==1?'#C5A878':door?'#D9C08F':'#14251F';
+    cubes+=`<rect class="cube" x="${148+col*24}" y="${136+row*24}" width="22" height="22" rx="3" fill="${fill}"/>`;
+  }
+  return `<figure class="tawaf" style="margin:0"><svg viewBox="0 0 440 440" role="img" aria-label="الكعبة المشرفة وحولها دوائر تمثل الطلب المتوقع">${rings}${cubes}</svg>
+  <small>طواف البيانات: كل دائرة ≈ ألف معتمر متوقع يومياً (بيانات محاكاة)</small></figure>`;
+}
+$('#tw').innerHTML=tawaf(sum(tot)/30);
+const SITES=['المسجد الحرام','منى','مزدلفة','جبل عرفات'],gm=s=>{$('#gmap').src=`https://maps.google.com/maps?q=${encodeURIComponent(s+' مكة المكرمة')}&z=14&hl=ar&output=embed`;document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x.textContent===s))};
+$('.chips').innerHTML=SITES.map(s=>`<button>${s}</button>`).join('');$('.chips').onclick=e=>{if(e.target.tagName==='BUTTON')gm(e.target.textContent)};gm(SITES[0]);
+chart($('#ch0'),tot);
+document.querySelectorAll('.gs').forEach(s=>{s.innerHTML=Object.keys(D.groups).map(k=>`<option value="${k}">${N[k]}</option>`).join('');s.onchange=()=>{document.querySelectorAll('.gs').forEach(o=>o.value=s.value);draw()}});
+$('#day').innerHTML=D.dates.map((d,i)=>`<option value="${i}">${d}</option>`).join('');
+let rows=[];
+function draw(){const g=$('.gs').value,l=$('#lv').value/100;$('#lo').value=$('#lv').value;
+rows=D.groups[g].map((r,i)=>{const cap=Math.round(D.ref[g][i]*l),gap=Math.max(0,r[0]-cap);return[D.dates[i],r[0],cap,gap,Math.ceil(gap/D.per)]});
+$('#fk').innerHTML=card('متوسط الطلب اليومي',n(sum(rows.map(r=>r[1]))/30))+card('أيام تتجاوز السعة',rows.filter(r=>r[3]).length)+card('أقصى موظفين إضافيين',Math.max(...rows.map(r=>r[4])));
+chart($('#ch1'),rows.map(r=>r[1]),rows.map(r=>r[2]));
+$('#tb').innerHTML='<tr><th>التاريخ<th>المتوقع<th>السعة<th>العجز<th>موظفون إضافيون</tr>'+rows.map(r=>`<tr><td>${r[0]}<td>${n(r[1])}<td>${n(r[2])}<td>${n(r[3])}<td>${r[4]}</tr>`).join('');
+const e=D.groups[g][$('#day').value];
+$('#ex').innerHTML=`<h3>التنبؤ: ${n(e[0])}</h3>`+['الشهر الهجري','يوم الأسبوع','الإجازة المدرسية','الاتجاه العام'].map((t,i)=>`<div class="r"><span>${t}</span><div><i style="display:block;width:${Math.min(100,Math.abs(e[i+1])*2)}%"></i></div><b dir="ltr">${e[i+1]>0?'+':''}${e[i+1]}%</b></div>`).join('')+'<small>أثر كل عامل مقارنة بمتوسط التاريخ. يشرح النموذج ولا يثبت السبب.</small>'}
+$('#lv').oninput=$('#day').onchange=draw;draw();
+$('#csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffdate,forecast,capacity,gap,extra_staff\n'+rows.join('\n')]));a.download='forecast.csv';a.click()};
+if(window.claude)$('#csv').hidden=true;
+const O=D.off,er=i=>(100*O.test.reduce((s,r)=>s+Math.abs(r[i]-r[2]),0)/O.test.reduce((s,r)=>s+r[2],0)).toFixed(1)+'%';
+$('#ok').innerHTML=card('تقدير الداخل، يناير 2027',(O.jan.domestic/1e6).toFixed(2)+' مليون')+card('تقدير الخارج، يناير 2027',(O.jan.external/1e6).toFixed(2)+' مليون')+card('خطأ التقويم الهجري على 2026',er(3))+card('خطأ تكرار العام السابق',er(4));
+chart($('#och'),O.m.domestic,O.m.external);$('#och').querySelectorAll('text').forEach(x=>{if(x.textContent===D.dates[0])x.textContent='يناير';if(x.textContent===D.dates.at(-1))x.textContent='ديسمبر'});
+$('#ot').innerHTML='<tr><th>الفئة والربع<th>الفعلي<th>تقدير هجري<th>الفرق<th>تكرار 2025</tr>'+O.test.map(r=>`<tr><td>${r[0]==='domestic'?'الداخل':'الخارج'} ${r[1]}<td>${n(r[2])}<td>${n(r[3])}<td dir="ltr">${Math.round((r[3]/r[2]-1)*100)}%<td>${n(r[4])}</tr>`).join('');
+const M=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+$('#hi').innerHTML=D.months.map((v,i)=>`<div class="r"><span>${M[i]}</span><div><i style="display:block;width:${v/Math.max(...D.months)*100}%"></i></div><b>${n(v)}</b></div>`).join('');
+$('#mk').innerHTML=card('MAE تحقق 2025',n(D.val.mae))+card('MAE اختبار 2026',n(D.test.mae))+card('WAPE 2026',D.test.wape+'%');
+const Z=D.mon.zones.map(z=>[z[0],z[1],-z[2],Math.max(z[3],150),z[4]]),NM={'V-GN':'البوابة الشمالية','V-GS':'البوابة الجنوبية','V-GE':'البوابة الشرقية','V-CN':'الممر الشمالي','V-CS':'الممر الجنوبي','V-MT':'المطاف','V-PR':'المصلى','V-SA':'المسعى','V-EW':'المخرج الشمالي','V-ES':'المخرج الجنوبي'},LV=['منخفض','متوسط','مرتفع','حرج'],CL=['#5E8A75','#D9B84A','#D97B32','#B8392E'];
+const W=Math.max(...Z.map(z=>z[1]+z[3]/2))+20,H=Math.max(...Z.map(z=>z[2]+z[4]/2))+20,X0=Math.min(...Z.map(z=>z[1]-z[3]/2))-20,Y0=Math.min(...Z.map(z=>z[2]-z[4]/2))-20,pos=Object.fromEntries(Z.map(z=>[z[0],z]));
+$('#map').setAttribute('viewBox',`${X0} ${Y0} ${W-X0} ${H-Y0}`);
+$('#map').innerHTML=D.mon.links.map(([a,b])=>`<line x1="${pos[a][1]}" y1="${pos[a][2]}" x2="${pos[b][1]}" y2="${pos[b][2]}" stroke="#C5A878" stroke-width="3" stroke-dasharray="10 9"><animate attributeName="stroke-dashoffset" from="38" to="0" dur="1.5s" repeatCount="indefinite"/></line>`).join('')+Z.map(([id,x,y,w,h],i)=>`<g><rect id="z${i}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="10" stroke="#14251F" stroke-width="2" style="transition:fill .6s"/><text x="${x}" y="${y-4}" text-anchor="middle" fill="#fff" font-size="19" direction="rtl">${NM[id]}</text><text id="t${i}" x="${x}" y="${y+22}" text-anchor="middle" fill="#fff" font-size="19"></text></g>`).join('');
+$('#md').innerHTML=D.mon.days.map((d,i)=>`<option value="${i}">${d.name} · ${d.date}</option>`).join('');$('#md').value=1;
+let play=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function mon(){const d=D.mon.days[$('#md').value],k=+$('#mt').value,f=d.f[k],hm=`${String(k>>1).padStart(2,'0')}:${k%2?'30':'00'}`;$('#mc').textContent=hm;$('#mp').textContent=play?'إيقاف':'تشغيل';
+f.forEach((r,i)=>{$('#z'+i).setAttribute('fill',CL[r[2]]);$('#t'+i).textContent=Math.round(100*r[0]/r[1])+'%'});
+const bad=f.map((r,i)=>[r,NM[Z[i][0]]]).filter(([r])=>r[2]>1||r[3]>1);
+$('#mk2').innerHTML=card('الموجودون الآن',n(sum(f.map(r=>r[0]))))+card('مناطق مرتفعة أو حرجة',f.filter(r=>r[2]>1).length)+card('متوقع بعد 30 دقيقة (مرتفع أو حرج)',f[0].length>3?f.filter(r=>r[3]>1).length:'غير متاح');
+$('#al').innerHTML='<h3>التنبيهات والتوصيات</h3>'+(bad.length?bad.map(([r,nm])=>`<p><b>${nm}</b>: الآن ${LV[r[2]]}${r.length>3?`، المتوقع ${LV[r[3]]}، الموظفون المقترحون ${r[4]} (المتاحون ${r[5]})`:''}</p>`).join(''):'<p>لا تنبيهات.</p>')+(f[0].length>3?'':'<small>هذا اليوم من فترة التدريب، لذلك لا نعرض له تنبؤات.</small>')}
+$('#md').onchange=$('#mt').oninput=mon;$('#mp').onclick=()=>{play=!play;mon()};mon();
+setInterval(()=>{if(play&&location.hash==='#monitor'&&!document.hidden){$('#mt').value=(+$('#mt').value+1)%48;mon()}},1500);
+</script></body></html>

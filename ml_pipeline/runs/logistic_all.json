@@ -1,0 +1,1 @@
+[{"model": "logistic", "config": "C=1 w=balanced", "macro_f1": 0.864, "recall_high_crit": 0.9938, "precision_high_crit": 0.9234, "onset_recall": 0.9234, "change_acc": 0.658, "seconds": 6}, {"model": "logistic", "config": "C=1 w=None", "macro_f1": 0.9217, "recall_high_crit": 0.9625, "precision_high_crit": 0.9779, "onset_recall": 0.5985, "change_acc": 0.7324, "seconds": 5}]

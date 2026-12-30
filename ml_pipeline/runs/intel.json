@@ -1,0 +1,37 @@
+{
+ "validation_2025": {
+  "isolation_forest": {
+   "precision": 0.085,
+   "recall": 0.417,
+   "f1": 0.141,
+   "false_positive_rate": 0.095,
+   "event_recall": 0.65,
+   "events": 60
+  },
+  "statistical": {
+   "precision": 0.114,
+   "recall": 0.548,
+   "f1": 0.189,
+   "false_positive_rate": 0.089,
+   "event_recall": 0.75,
+   "events": 60
+  }
+ },
+ "selected": "statistical",
+ "test_2026_seed2028": {
+  "precision": 0.145,
+  "recall": 0.567,
+  "f1": 0.231,
+  "false_positive_rate": 0.091,
+  "event_recall": 0.829,
+  "events": 76
+ },
+ "allocation_2026_seed2028": {
+  "static_deficit": 56537,
+  "optimized_effective_deficit": 48883,
+  "moves": 15624,
+  "zone_slots_below_minimum": 242,
+  "max_travel_min": 10,
+  "slots": 17184
+ }
+}

@@ -1,0 +1,1 @@
+{"model": "tree", "config": "depth=10 w=None", "macro_f1": 0.9108, "recall_high_crit": 0.9637, "precision_high_crit": 0.9765, "onset_recall": 0.6387, "change_acc": 0.728, "seconds": 3}

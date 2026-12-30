@@ -1,0 +1,1 @@
+{"model": "forest", "config": "leaf=2 w=None", "macro_f1": 0.9487, "recall_high_crit": 0.9792, "precision_high_crit": 0.9809, "onset_recall": 0.7445, "change_acc": 0.7995, "seconds": 28}

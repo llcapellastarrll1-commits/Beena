@@ -1,0 +1,33 @@
+// شريط التنقل والروبوت المشتركان لكل صفحات بَيِّنَة: عدّلي هنا فقط
+(() => {
+  const PAGES = [['home','الرئيسية'],['engine','المحرك الذكي'],['live','مساعد بَيِّنَة'],['monitor','المراقبة (محاكاة)'],['official','بيانات الإحصاء'],
+    ['forecast','التنبؤ والموارد'],['explain','تفسير التنبؤ'],['history','الأنماط التاريخية'],['model','أداء النموذج'],['about','عن المنصة']];
+  const engine = location.pathname.endsWith('engine.html');
+  document.querySelector('header').innerHTML = '<div class="wrap"><a class="logo" href="index.html#home">بَيِّنَة</a><nav>' +
+    PAGES.map(([k, v]) => k === 'engine' || k === 'live'
+      ? `<a href="${k}.html"${location.pathname.endsWith(k + '.html') ? ' class="on" aria-current="page"' : ''}>${v}</a>`
+      : `<a href="index.html#${k}">${v}</a>`).join('') + '</nav></div>';
+
+  if (document.getElementById('byn-bot')) return;   // روبوت واحد فقط
+  const bot = document.createElement('div');
+  bot.id = 'byn-bot';
+  bot.innerHTML = `<div id="byn-say" hidden></div><button aria-label="مساعد الأدلة"><svg viewBox="0 0 110 120">
+    <rect x="28" y="70" width="48" height="40" rx="10" fill="#263C32"/><path d="M42 88l7 7 13-14" fill="none" stroke="#C5A878" stroke-width="4"/>
+    <g class="head"><line x1="52" y1="18" x2="52" y2="8" stroke="#263C32" stroke-width="3"/><circle cx="52" cy="7" r="4" fill="#C5A878"/>
+    <rect x="20" y="18" width="64" height="48" rx="16" fill="#B9CEC2" stroke="#263C32" stroke-width="3"/><rect x="28" y="28" width="48" height="26" rx="12" fill="#14251F"/>
+    <g class="eyes" fill="#C5A878"><circle cx="42" cy="41" r="5"/><circle cx="62" cy="41" r="5"/></g></g>
+    <g class="lens"><line x1="84" y1="88" x2="74" y2="100" stroke="#14251F" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="92" cy="78" r="13" fill="#ffffff99" stroke="#C5A878" stroke-width="4"/></g></svg></button>`;
+  document.body.appendChild(bot);
+  const q = s => bot.querySelector(s);
+  addEventListener('pointermove', e => {
+    const r = q('svg').getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 3;
+    const d = Math.hypot(dx, dy) || 1, x = dx / d, y = dy / d;
+    q('.eyes').setAttribute('transform', `translate(${x * 6} ${y * 4})`);
+    q('.head').setAttribute('transform', `rotate(${x * 9} 52 66)`);
+    q('.lens').setAttribute('transform', `translate(${x * 7} ${y * 7})`);
+  });
+  const tips = ['كل رقم له دليل: راجع «تفسير التنبؤ».', engine ? 'كل ما في هذه الصفحة محاكاة.' : 'صفحة الإحصاء رسمية وبقية الصفحات محاكاة.', 'غيّر السعة لتجربة سيناريو آخر.'];
+  let i = 0;
+  q('button').onclick = () => { const say = q('#byn-say'); say.hidden = !say.hidden; if (!say.hidden) say.textContent = tips[i++ % 3]; };
+})();

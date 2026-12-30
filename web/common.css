@@ -1,0 +1,14 @@
+header{background:#fff;border-bottom:1px solid #E1E5E0;position:sticky;top:0;z-index:600}
+header .wrap{display:flex;align-items:center;gap:4px 8px;min-height:84px;height:auto;flex-wrap:wrap;padding-block:6px}
+header .logo{font:700 2.5rem/1 'Reem Kufi',sans-serif;color:#14251F;text-decoration:none;margin-inline-end:20px;padding-bottom:6px}
+header nav{display:flex;flex-wrap:wrap}
+header nav a{padding:8px 10px;color:#263C32;text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
+header nav a:hover,header nav a.on{border-color:#C5A878}
+header nav a.on{font-weight:800}
+body{padding-bottom:0}footer{padding-bottom:130px}
+#byn-bot{position:fixed;left:12px;bottom:12px;z-index:700;width:88px}
+#byn-bot svg{display:block;width:100%;height:auto}
+#byn-bot button{background:none;border:0;padding:0;cursor:pointer;width:100%}
+#byn-say{position:absolute;bottom:104px;left:0;width:220px;background:#14251F;color:#fff;border:1px solid #C5A878;border-radius:6px 24px;padding:12px;font:14px Tajawal,sans-serif}
+#byn-say[hidden]{display:none}
+@media(max-width:760px){header .logo{font-size:2rem;width:100%}header nav a{padding:4px 7px;font-size:.85rem}#byn-bot{width:60px}#byn-say{bottom:74px}}

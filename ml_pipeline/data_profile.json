@@ -1,0 +1,260 @@
+{
+ "tables": {
+  "crowd_density": {
+   "rows": 526080,
+   "columns": [
+    "ts",
+    "zone_id",
+    "occupancy",
+    "effective_capacity",
+    "density_p_m2",
+    "speed_m_s",
+    "dwell_min",
+    "level",
+    "scenario",
+    "synthetic"
+   ],
+   "missing": 0,
+   "duplicates": 0
+  },
+  "flows": {
+   "rows": 526080,
+   "columns": [
+    "ts",
+    "zone_id",
+    "occupancy_start",
+    "external_in",
+    "transfer_in",
+    "transfer_out",
+    "external_out",
+    "occupancy",
+    "gate_queue_system",
+    "synthetic"
+   ],
+   "missing": 0,
+   "duplicates": 0
+  },
+  "movements": {
+   "rows": 893769,
+   "columns": [
+    "ts",
+    "from_zone",
+    "to_zone",
+    "persons",
+    "synthetic"
+   ],
+   "missing": 0,
+   "duplicates": 0
+  },
+  "resources": {
+   "rows": 526080,
+   "columns": [
+    "ts",
+    "zone_id",
+    "occupancy",
+    "effective_capacity",
+    "shift",
+    "expected_occupancy",
+    "staff_available",
+    "staff_required",
+    "staff_used",
+    "staff_deficit",
+    "staff_surplus",
+    "teams_available",
+    "capacity_deficit",
+    "capacity_surplus",
+    "synthetic"
+   ],
+   "missing": 0,
+   "duplicates": 0
+  },
+  "environment": {
+   "rows": 52608,
+   "columns": [
+    "ts",
+    "temperature_c",
+    "humidity_pct",
+    "synthetic"
+   ],
+   "missing": 0,
+   "duplicates": 0
+  },
+  "temporal": {
+   "rows": 52608,
+   "columns": [
+    "ts",
+    "hijri_year",
+    "hijri_month",
+    "hijri_day",
+    "slot",
+    "weekday",
+    "week",
+    "month",
+    "is_weekend",
+    "is_ramadan",
+    "is_last_ten",
+    "is_eid",
+    "is_school_holiday",
+    "season",
+    "is_peak",
+    "synthetic"
+   ],
+   "missing": 0,
+   "duplicates": 0
+  },
+  "events": {
+   "rows": 232,
+   "columns": [
+    "event_id",
+    "scenario",
+    "start",
+    "end",
+    "target",
+    "multiplier",
+    "synthetic"
+   ],
+   "missing": 0,
+   "duplicates": 0
+  },
+  "anomalies": {
+   "rows": 26286,
+   "columns": [
+    "ts",
+    "zone_id",
+    "occupancy",
+    "scenario",
+    "anomaly"
+   ],
+   "missing": 0,
+   "duplicates": 0
+  },
+  "historical_demand": {
+   "rows": 1096,
+   "columns": [
+    "date",
+    "domestic",
+    "external",
+    "calibration",
+    "synthetic"
+   ],
+   "missing": 0,
+   "duplicates": 0
+  },
+  "predictions_decisions": {
+   "rows": 175190,
+   "columns": [
+    "ts",
+    "zone_id",
+    "level_now",
+    "actual_next_level",
+    "persistence",
+    "model_a_next_level",
+    "pred_occupancy",
+    "pred_arrivals",
+    "staff_available",
+    "recommended_staff",
+    "decision",
+    "synthetic"
+   ],
+   "missing": 0,
+   "duplicates": 0
+  },
+  "spatial_zones": {
+   "rows": 10,
+   "columns": [
+    "zone_id",
+    "zone_type",
+    "x_m",
+    "y_m",
+    "width_m",
+    "height_m",
+    "safe_capacity",
+    "base_stay_min",
+    "area_m2",
+    "geometry_type",
+    "synthetic"
+   ],
+   "missing": 0,
+   "duplicates": 0
+  },
+  "zone_links": {
+   "rows": 17,
+   "columns": [
+    "from_zone",
+    "to_zone",
+    "base_probability",
+    "distance_m",
+    "bearing_deg",
+    "width_m",
+    "capacity_per_30min",
+    "synthetic"
+   ],
+   "missing": 4,
+   "duplicates": 0
+  },
+  "gates": {
+   "rows": 3,
+   "columns": [
+    "gate_id",
+    "persons_per_min",
+    "capacity_per_30min",
+    "normal_share",
+    "synthetic"
+   ],
+   "missing": 0,
+   "duplicates": 0
+  }
+ },
+ "checks": {
+  "flow_balance_errors": 0,
+  "level_vs_thresholds_mismatch": 0,
+  "over_capacity_rows": 8639,
+  "next_level_changes_pct": 1.17,
+  "level_by_year": {
+   "2024": {
+    "critical": 3348,
+    "high": 806,
+    "low": 167140,
+    "medium": 4386
+   },
+   "2025": {
+    "critical": 3270,
+    "high": 916,
+    "low": 166527,
+    "medium": 4487
+   },
+   "2026": {
+    "critical": 2966,
+    "high": 831,
+    "low": 167044,
+    "medium": 4359
+   }
+  },
+  "scenarios_by_year": {
+   "2024": [
+    "capacity_drop",
+    "demand_surge",
+    "flow_shift",
+    "route_closure",
+    "staff_shortage"
+   ],
+   "2025": [
+    "capacity_drop",
+    "demand_surge",
+    "flow_shift",
+    "route_closure",
+    "staff_shortage"
+   ],
+   "2026": [
+    "capacity_drop",
+    "compound",
+    "demand_surge",
+    "flow_shift",
+    "gate_closure",
+    "route_closure",
+    "staff_shortage"
+   ]
+  },
+  "temp_vs_occupancy_corr": -0.144
+ }
+}

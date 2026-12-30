@@ -1,0 +1,1 @@
+{"model": "xgboost", "config": "depth=6 weighted=True", "macro_f1": 0.947, "recall_high_crit": 0.9849, "precision_high_crit": 0.9736, "onset_recall": 0.8029, "change_acc": 0.8126, "seconds": 18}

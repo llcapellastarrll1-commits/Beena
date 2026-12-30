@@ -1,0 +1,47 @@
+{
+ "anomaly_validation_2025": {
+  "isolation_forest": {
+   "precision": 0.094,
+   "recall": 0.287,
+   "f1": 0.141,
+   "false_positive_rate": 0.112
+  },
+  "statistical": {
+   "precision": 0.116,
+   "recall": 0.265,
+   "f1": 0.161,
+   "false_positive_rate": 0.082
+  }
+ },
+ "anomaly_selected": "statistical",
+ "anomaly_test_2026": {
+  "precision": 0.163,
+  "recall": 0.349,
+  "f1": 0.223,
+  "false_positive_rate": 0.091
+ },
+ "optimizer_validation": {
+  "point": {
+   "static_deficit": 50113,
+   "optimized_deficit": 41156,
+   "staff_moves": 9987,
+   "slots": 17184,
+   "over_budget_slots": 0
+  },
+  "upper": {
+   "static_deficit": 50113,
+   "optimized_deficit": 41200,
+   "staff_moves": 10290,
+   "slots": 17184,
+   "over_budget_slots": 0
+  }
+ },
+ "optimizer_test_2026": {
+  "static_deficit": 48232,
+  "optimized_deficit": 39683,
+  "staff_moves": 9594,
+  "slots": 17184,
+  "over_budget_slots": 0
+ },
+ "margin": false
+}

@@ -1,0 +1,11 @@
+zone_id,zone_type,x_m,y_m,width_m,height_m,safe_capacity,base_stay_min,area_m2,geometry_type,synthetic
+V-GN,entry,0,720,108,72,3000,8,7776,virtual_local_grid_not_real_geography,1
+V-GS,entry,0,0,108,72,3000,8,7776,virtual_local_grid_not_real_geography,1
+V-GE,entry,0,360,108,72,2625,8,7776,virtual_local_grid_not_real_geography,1
+V-CN,corridor,324,594,288,90,7500,10,25920,virtual_local_grid_not_real_geography,1
+V-CS,corridor,324,126,288,90,7500,10,25920,virtual_local_grid_not_real_geography,1
+V-MT,ritual_circle,756,360,234,234,21000,45,54756,virtual_local_grid_not_real_geography,1
+V-PR,prayer,756,702,270,162,15000,35,43740,virtual_local_grid_not_real_geography,1
+V-SA,ritual_walk,1152,360,108,594,16500,50,64152,virtual_local_grid_not_real_geography,1
+V-EW,exit,1476,540,126,72,4500,8,9072,virtual_local_grid_not_real_geography,1
+V-ES,exit,1476,180,126,72,4500,8,9072,virtual_local_grid_not_real_geography,1
