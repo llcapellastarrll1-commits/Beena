@@ -62,7 +62,7 @@
       state = s;
       const top = Math.max(...s.zones.map(z => z.y + z.h));
       const zs = s.zones.map(z => ({ ...z, y: top - z.y - z.h })), pos = Object.fromEntries(zs.map(z => [z.id, [z.x + z.w / 2, z.y + z.h / 2]]));
-      if (!full) { full = [-70, -40, Math.max(...zs.map(z => z.x + z.w)) + 140, top + 100]; setView([...full]); }
+      if (!full) { const m = innerWidth < 700 ? 160 : 70; full = [-m, -40, Math.max(...zs.map(z => z.x + z.w)) + 2 * m, top + 100]; setView([...full]); }
       q('.tw-time').textContent = s.at ? 'محاكاة · ' + s.at.slice(0, 16).replace('T', ' ') : 'محاكاة';
       svg.innerHTML = ''; dots = [];
       const paths = el('g', { class: 'tw-links' }, svg);

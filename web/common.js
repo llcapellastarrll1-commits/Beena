@@ -7,6 +7,7 @@
     PAGES.map(([k, v]) => k === 'engine' || k === 'live'
       ? `<a href="${k}.html"${location.pathname.endsWith(k + '.html') ? ' class="on" aria-current="page"' : ''}>${v}</a>`
       : `<a href="index.html#${k}">${v}</a>`).join('') + '</nav></div>';
+  document.querySelector('header nav a.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
   window.BOT_SVG = `<svg class="ag-bot" aria-hidden="true" viewBox="0 0 110 120">
     <rect x="28" y="70" width="48" height="40" rx="10" fill="#263C32"/><path d="M42 88l7 7 13-14" fill="none" stroke="#C5A878" stroke-width="4"/>

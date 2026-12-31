@@ -43,8 +43,10 @@ results = {"anomaly_test_2026": {"recall": float(np.mean([v["event_recall"] for 
                                  "precision": float(np.mean([v["precision"] for v in check]))},
            "optimizer_test_2026": {"static_deficit": alloc["static_deficit"],
                                    "optimized_deficit": alloc["optimized_effective_deficit"]}}
-data = {"days": days, "zones": zones, "links": links, "ops": results,
-        "final": json.loads((ops.RUNS / "final_test.json").read_text())}
+normal = [v for v in read("robustness.json").values() if v["demand_factor"] == 1]
+seeds = {"recall": float(np.mean([v["crowd"]["recall_high_crit"] for v in normal])),
+         "mae1h": float(np.mean([v["occupancy_1h"]["mae"] for v in normal]))}
+data = {"seeds": seeds, "days": days, "zones": zones, "links": links, "ops": results}
 html = (Path(__file__).parent / "engine_template.html").read_text(encoding="utf-8")
 (web / "engine.html").write_text(html.replace("__DATA__", json.dumps(data, ensure_ascii=False)), encoding="utf-8")
 print(list(days))

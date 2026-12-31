@@ -88,3 +88,8 @@ main.wrap:has(#monitor.on){max-width:1480px}
 #cc-twin.offline::after,#home-twin.offline::after{display:none}
 @media(max-width:900px){.cc-row,.cc-row.even,#cc-twin .tw-body{grid-template-columns:minmax(0,1fr)}.cc-kpi{grid-template-columns:1fr 1fr}.cc-kpi div+div{border:0}
  .twin .tw-stage{overflow-x:auto}.twin svg{min-width:640px;touch-action:pan-x pan-y}#cc-twin svg{min-height:0}}
+
+/* الجوال: الخريطة كاملة دون تمرير، وجدول وروبوت أصغر */
+@media(max-width:700px){.twin .tw-stage{overflow-x:visible}.twin svg,#cc-twin svg{min-width:0;min-height:0}.twin .tw-labels text{font-size:46px}
+ #staff th,#staff td{padding:6px 3px;font-size:.82rem}#byn-bot{width:46px;left:6px;bottom:6px}
+ header nav{-webkit-mask-image:linear-gradient(to right,transparent,#000 36px);mask-image:linear-gradient(to right,transparent,#000 36px)}}

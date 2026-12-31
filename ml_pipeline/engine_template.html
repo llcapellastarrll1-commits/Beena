@@ -44,10 +44,10 @@ function draw(){
     return {id,name:NAMES[id],x,y,w,h,ratio:v[2]/100,level_next:['low','medium','high','critical'][v[0]],confidence:v[1]/100,anomalous:!!v[3],staff_available:v[5],staff_required:null,staff_proposed:v[6]}})});
   $('#staff').innerHTML='<tr><th>المنطقة</th><th>المطلوب</th><th>الخطة الثابتة</th><th>المقترح</th><th>النقل</th></tr>'+rows.map(([id,r])=>`<tr><td>${NAMES[id]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td dir="ltr">${r[6]-r[5]>0?'+':''}${r[6]-r[5]}</td></tr>`).join('');
 }
-const o=D.ops.optimizer_test_2026, a=D.ops.anomaly_test_2026, f=D.final;
-$('#perf').innerHTML=box('الحشود: التقاط العالي والحرج',(f.crowd_xgboost.recall_high_crit*100).toFixed(1)+'٪')+box('الطلب: خطأ الإشغال بعد ساعة',Math.round(f.occupancy_1h.mae)+' شخص')
+const o=D.ops.optimizer_test_2026, a=D.ops.anomaly_test_2026;
+$('#perf').innerHTML=box('الحشود: التقاط العالي والحرج',Math.round(D.seeds.recall*100)+'٪')+box('الطلب: خطأ الإشغال بعد ساعة',Math.round(D.seeds.mae1h)+' شخص')
  +box('الشذوذ: الأحداث الملتقطة',Math.round(a.recall*100)+'٪')+box('التوزيع: خفض العجز',Math.round((1-o.optimized_deficit/o.static_deficit)*100)+'٪');
-$('#limits').textContent=`الأرقام من اختبار على محاكاة ولا تمثل الواقع. محرك الشذوذ ضعيف: ${Math.round(a.precision*100)}٪ فقط من تنبيهاته توافق حدثاً مزروعاً. التوزيع لا يحسب زمن تنقل الموظفين.`;
+$('#limits').textContent=`الأرقام من اختبار على محاكاة ولا تمثل الواقع. محرك الشذوذ محدود: ${Math.round(a.precision*100)}٪ فقط من تنبيهاته توافق حدثاً مزروعاً. أرقام الحشود والطلب متوسط 5 نسخ محاكاة، والتوزيع يحسب زمن تنقل الموظفين.`;
 $('#day').onchange=$('#t').oninput=draw;
 $('#play').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('#play').textContent='▶ تشغيل'}else{timer=setInterval(()=>{$('#t').value=(+$('#t').value+1)%(+$('#t').max+1);draw()},900);$('#play').textContent='⏸ إيقاف'}};
 draw();
