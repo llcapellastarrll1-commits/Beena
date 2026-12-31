@@ -1,12 +1,14 @@
 """BEENA synthetic environment. Run: python generate.py [--seed 42] [--out data]
 All records are SYNTHETIC. Only 2025 monthly Umrah totals (GASTAT) are used for calibration."""
-import argparse, numpy as np, pandas as pd
+import argparse, sys, numpy as np, pandas as pd
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"ml_pipeline"))
+from features import LEVELS, LEVEL_BOUNDS
 YEARS=[2024,2025,2026]; SUB=6  # six 5-minute substeps per 30-minute slot
 OFFICIAL={  # month totals; some months derived as quarter total minus published months
  "domestic":[683435,970812,7044620,2147704,1063357,907914,1982150,2682934,1982356,1915554,2059838,1614409],
  "external":[2377918,2167249,1978463,832298,197800,294320,1372163,1441629,1508407,1689704,1869569,2142252]}
-# id, type, x_m, y_m, width_m, height_m, safe capacity (persons), mean stay (min)
+# id, type, x_m, y_m, width_m, height_m, (unused, replaced by AREA x DENSITY below), mean stay (min)
 ZONES=[("V-GN","entry",0,400,60,40,4000,8),("V-GS","entry",0,0,60,40,4000,8),("V-GE","entry",0,200,60,40,3500,8),
  ("V-CN","corridor",180,330,160,50,10000,10),("V-CS","corridor",180,70,160,50,10000,10),
  ("V-MT","ritual_circle",420,200,130,130,28000,45),("V-PR","prayer",420,390,150,90,20000,35),
@@ -16,8 +18,13 @@ EDGES=[("V-GN","V-CN",1),("V-GE","V-CN",.5),("V-GE","V-CS",.5),("V-GS","V-CS",1)
  ("V-MT","V-SA",.9),("V-MT","V-PR",.1),("V-PR","V-SA",.35),("V-PR","V-EW",.3),("V-PR","V-ES",.35),
  ("V-SA","V-EW",.55),("V-SA","V-ES",.45),("V-EW","OUT",1),("V-ES","OUT",1)]
 ENTRY={"V-GN":.4,"V-GS":.35,"V-GE":.25}
-# capacities and footprints scaled so ordinary days are uncongested and Ramadan peaks stress the system (ASSUMPTION)
-ZONES=[(a,b,round(x*1.8),round(y*1.8),round(w*1.8),round(h*1.8),round(c*0.75),s) for a,b,x,y,w,h,c,s in ZONES]
+# السعة = المساحة الفعالة × الكثافة عند الامتلاء. المساحات افتراضية وليست مساحات المسجد الحرام، وتحتاج اعتماد مختص.
+# الكثافات (شخص/م²): مشي وسعي 3 (الكثافة الحرجة 2-4، gkstill.com MovingDensity)، طواف 4 (ما فوق 4 غير مستقر، stockton.gov.uk)،
+# صلاة 1.2 (نحو 0.83 م² للمصلي، al-Habubi 1998). تطبيقها على كل منطقة افتراض.
+AREA={"V-GN":1000,"V-GS":1000,"V-GE":875,"V-CN":2500,"V-CS":2500,"V-MT":5250,"V-PR":12500,"V-SA":8000,"V-EW":1500,"V-ES":1500}
+DENSITY={**dict.fromkeys(AREA,3),"V-MT":4,"V-PR":1.2}
+# x,y,w,h للرسم فقط (مخطط غير مقيس)
+ZONES=[(a,b,round(x*1.8),round(y*1.8),round(w*1.8),round(h*1.8),round(AREA[a]*DENSITY[a]),s) for a,b,x,y,w,h,c,s in ZONES]
 RATIO=250; SHIFTS=["night","day","evening"]
 
 def calendar():
@@ -86,7 +93,7 @@ def simulate(seed):
     arrivals=np.concatenate([rng.multinomial(total[i],time_profile(d.is_ramadan[i])) for i in range(len(d))])
     ids=[z[0] for z in ZONES]; n=len(ids); ix={z:i for i,z in enumerate(ids)}
     cap=np.array([z[6] for z in ZONES],float); stay=np.array([z[7] for z in ZONES],float)
-    area=np.array([z[4]*z[5] for z in ZONES],float)
+    area=np.array([AREA[z] for z in ids],float)
     PATHCAP=np.full((n,n+1),10**9)
     for a_,b_,_ in EDGES: PATHCAP[ix[a_],n if b_=="OUT" else ix[b_]]=WIDTH.get(f"{a_}>{b_}",20)*80*5
     GATECAP=np.array([GATE_PM.get(z,0)*5 for z in ids])
@@ -136,7 +143,7 @@ def simulate(seed):
         for i,j in zip(*np.nonzero(flow)): moves.append((t.ts[k],ids[i],"OUT" if j==n else ids[j],flow[i,j]))
     c=pd.DataFrame(rows,columns="ts zone_id occupancy_start external_in transfer_in transfer_out external_out occupancy effective_capacity density_p_m2 speed_m_s dwell_min gate_queue_system staff_multiplier scenario".split())
     r=c.occupancy/c.effective_capacity
-    c["level"]=pd.cut(r,[-1,.4,.65,.85,99],labels=["low","medium","high","critical"]).astype(str)
+    c["level"]=pd.cut(r,[-1,*LEVEL_BOUNDS,99],labels=LEVELS).astype(str)
     mv=pd.DataFrame(moves,columns=["ts","from_zone","to_zone","persons"])
     return t,c,mv,ev,d,daily,rng
 
@@ -175,7 +182,7 @@ def main():
     def save(df,name): df.assign(synthetic=1).to_csv(out/f"{name}.csv",index=False)
     t,c,mv,ev,d,daily,rng=simulate(x.seed)
     z=pd.DataFrame(ZONES,columns="zone_id zone_type x_m y_m width_m height_m safe_capacity base_stay_min".split())
-    z["area_m2"]=z.width_m*z.height_m; z["geometry_type"]="virtual_local_grid_not_real_geography"; save(z,"spatial_zones")
+    z["usable_area_m2"]=z.zone_id.map(AREA); z["design_density_p_m2"]=z.zone_id.map(DENSITY); z["geometry_type"]="virtual_local_grid_not_real_geography"; save(z,"spatial_zones")
     e=pd.DataFrame([(a_,b,p) for a_,b,p in EDGES],columns=["from_zone","to_zone","base_probability"])
     pos=z.set_index("zone_id")
     e["distance_m"]=[None if b=="OUT" else round(np.hypot(pos.x_m[b]-pos.x_m[a_],pos.y_m[b]-pos.y_m[a_])) for a_,b,_ in EDGES]

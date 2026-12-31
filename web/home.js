@@ -3,7 +3,7 @@
   const anchor = document.getElementById('srv'); if (!anchor) return;
   const box = document.createElement('div');
   box.innerHTML = `<div class="flow"><h2>المؤشرات التشغيلية (محاكاة)</h2><div class="ops" id="ops"><p>جارٍ قراءة المحركات…</p></div></div>
-    <div class="flow"><h2>الخريطة الاستخباراتية</h2><div id="home-twin"></div></div>
+    <div class="flow"><h2>خريطة الازدحام المتوقع</h2><div id="home-twin"></div></div>
     <div class="flow"><h2>المحرك الذكي والوكيل</h2><div data-agent class="compact"></div>
       <p class="links"><a class="btn" href="engine.html">فتح المحرك الذكي</a><a class="btn alt" href="live.html">فتح صفحة الوكيل</a></p></div>
     <div class="flow"><h2>ماذا تقدم المنصة</h2><ul class="caps">

@@ -1,11 +1,9 @@
-"""شذوذ على مستوى المنطقة والحدث، وتوزيع موظفين بزمن تنقل وقيود."""
+"""قياس كشف الحركة على مستوى الحدث، وتوزيع موظفين بزمن تنقل وقيود. التشغيل: python ml_pipeline/intel.py"""
 import json, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
-import joblib
 from scipy.optimize import Bounds, LinearConstraint, milp
-from sklearn.ensemble import IsolationForest
 
 sys.path.insert(0, str(Path(__file__).parent))
 import ops
@@ -72,36 +70,14 @@ def allocate(required, available, travel, specialists=None, min_staff=MIN_STAFF)
     moves = [(i, j, int(v), float(travel[i, j])) for (i, j), v in zip(pairs, y) if i != j and v > 0]
     return (dst @ y).astype(int), dst @ (y * eff), moves
 
-def main():
-    x = ops.prepare("data")
-    tr = x[x.ts.dt.year == 2024]
-    mad = (tr.vs_week - tr.groupby("zone_id").vs_week.transform("median")).abs().groupby(tr.zone_id).median() * 1.4826
-    forest = IsolationForest(n_estimators=100, random_state=0).fit(tr[ops.ANOM])
-    res, best = {"validation_2025": {}}, None
-    for name, s in ops.scores(x, forest, mad).items():
-        qs = np.quantile(s[x.ts.dt.year == 2024], [.9, .95, .98, .99, .995, .998])
-        t, m = max(((t, anomaly_metrics(x, s, t, "data", 2025)) for t in qs), key=lambda a: a[1]["f1"])
-        res["validation_2025"][name] = m
-        if best is None or m["f1"] > best[2]["f1"]:
-            best = (name, float(t), m)
-    fresh = ops.prepare("data_2028")
-    res["selected"] = best[0]
-    res["test_2026_seed2028"] = anomaly_metrics(fresh, ops.scores(fresh, forest, mad)[best[0]], best[1], "data_2028", 2026)
-    joblib.dump({"forest": forest, "mad": mad, "method": best[0], "threshold": best[1]}, HERE / "runs/anomaly_zone.joblib", compress=3)
-    (HERE / "runs/anomaly_zone.json").write_text(json.dumps({"method": best[0], "threshold": best[1],
-        "mad": {k: float(v) for k, v in mad.items()}}, indent=1))
-    print(json.dumps(res), flush=True)
-
-    (HERE / "runs/intel.json").write_text(json.dumps(res, indent=1))
-
 def allocation():
     """يعمل على دفعات ويحفظ تقدمه؛ أعيدي تشغيله حتى يكتمل."""
     import time
-    start, state = time.time(), HERE / "runs/alloc_state.json"
-    plan_file = HERE / "runs/plan.npz"
+    start, state = time.time(), HERE / "runs/v3/alloc_state.json"
+    plan_file = HERE / "runs/v3/plan.npz"
     if not plan_file.exists():
-        fresh = ops.prepare("data_2028")
-        p = ops.plan(fresh[fresh.ts.dt.year == 2026], "data_2028", False).sort_values(["ts", "zone_id"])
+        fresh = ops.prepare("data_7101")
+        p = ops.plan(fresh[fresh.ts.dt.year == 2026], "data_7101").sort_values(["ts", "zone_id"])
         av, req, act = (p[c].to_numpy().reshape(-1, p.zone_id.nunique()) for c in ["staff_available", "forecast", "staff_required"])
         np.savez(plan_file, av=av, req=np.ceil(req / 250), act=act)
     d = np.load(plan_file)
@@ -120,11 +96,11 @@ def allocation():
     state.write_text(json.dumps(s))
     print("slots done", s["next"], "of", len(av), flush=True)
     if s["next"] == len(av):
-        res = json.loads((HERE / "runs/intel.json").read_text())
-        res["allocation_2026_seed2028"] = {"static_deficit": s["static"], "optimized_effective_deficit": round(s["opt"]),
+        res = {}
+        res["allocation_2026_seed7101"] = {"static_deficit": s["static"], "optimized_effective_deficit": round(s["opt"]),
             "moves": s["moves"], "zone_slots_below_minimum": s["below"], "max_travel_min": MAX_TRAVEL_MIN, "slots": len(av)}
-        (HERE / "runs/intel.json").write_text(json.dumps(res, indent=1))
-        print(json.dumps(res["allocation_2026_seed2028"]))
+        (HERE / "runs/v3/allocation.json").write_text(json.dumps(res, indent=1))
+        print(json.dumps(res["allocation_2026_seed7101"]))
 
 if __name__ == "__main__":
-    allocation() if "alloc" in sys.argv else main()
+    allocation()

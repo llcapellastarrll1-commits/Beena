@@ -66,5 +66,25 @@ class MapTests(unittest.TestCase):
         self.assertEqual(c.get("/map/state", params={"at": "2031-01-01T00:00"}).status_code, 422)
         self.assertEqual(len(c.get("/agent/tools").json()), len(agent.TOOLS))
 
+class LevelTests(unittest.TestCase):
+    def test_bounds(self):
+        import features as F
+        for r, want in [(0, "low"), (.40, "low"), (.4001, "medium"), (.65, "medium"), (.6501, "high"),
+                        (.85, "high"), (.8501, "critical"), (1.2, "critical")]:
+            self.assertEqual(F.level_of(r), want, r)
+
+    def test_map_level_matches_data(self):
+        import engine
+        c, raw = TestClient(app), engine.store()[0]
+        for at in [AT, "2026-03-15T21:30", "2026-03-10T03:00", "2026-07-10T12:00"]:
+            want = raw[raw.ts == at].set_index("zone_id").level.to_dict()
+            got = {z["id"]: z["level"] for z in c.get("/map/state", params={"at": at}).json()["zones"]}
+            self.assertEqual(got, want)
+
+    def test_web_has_no_thresholds(self):
+        web = Path(__file__).resolve().parents[1] / "web"
+        for f in ("twin.js", "monitor.js", "home.js"):
+            self.assertNotRegex((web / f).read_text(encoding="utf-8"), r"ratio\s*[<>]", f)
+
 if __name__ == "__main__":
     unittest.main()

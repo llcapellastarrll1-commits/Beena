@@ -1,0 +1,10 @@
+{
+ "allocation_2026_seed7101": {
+  "static_deficit": 26021,
+  "optimized_effective_deficit": 21664,
+  "moves": 10157,
+  "zone_slots_below_minimum": 402,
+  "max_travel_min": 10,
+  "slots": 17184
+ }
+}

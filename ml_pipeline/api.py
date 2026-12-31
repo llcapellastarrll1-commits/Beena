@@ -6,6 +6,7 @@ import pandas as pd
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 import agent, engine
+import features as F
 
 app = FastAPI(title="BEENA AI ENGINE")
 
@@ -76,12 +77,13 @@ def map_state(at: str):
         i, f = z.zone_id, now.loc[z.zone_id]
         out.append({"id": i, "name": agent.NAMES[i], "x": z.x_m, "y": z.y_m, "w": z.width_m, "h": z.height_m,
                     "occupancy": cap[i]["occupancy"], "capacity": cap[i]["effective_capacity"], "ratio": cap[i]["ratio"],
+                    "level": F.level_of(cap[i]["occupancy"] / cap[i]["effective_capacity"]),
                     "inflow": int(f.external_in + f.transfer_in), "outflow": int(f.transfer_out + f.external_out),
                     "level_next": crowd[i]["level"], "confidence": crowd[i]["confidence"], "expected": occ[i]["expected"],
                     "anomalous": odd[i]["anomalous"], "staff_available": res[i]["staff_available"],
                     "staff_required": res[i]["staff_required"], "staff_proposed": proposed[i]["proposed"]})
     m = moves[moves.ts == t]
-    return {"at": str(t), "synthetic": True, "zones": out,
+    return {"at": str(t), "synthetic": True, "zones": out, "level_bounds": F.LEVEL_BOUNDS,
             "links": links[["from_zone", "to_zone"]].values.tolist(),
             "movements": [[r.from_zone, r.to_zone, int(r.persons)] for r in m.itertuples() if r.to_zone != "OUT"],
             "static_deficit": plan["static_deficit"], "optimized_deficit": plan["optimized_effective_deficit"]}

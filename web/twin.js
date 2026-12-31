@@ -4,7 +4,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   const num = v => v == null ? 'غير متاح' : Math.round(v).toLocaleString('en');
-  const level = z => z.level ? z.level : z.ratio == null ? null : z.ratio >= 1 ? 'critical' : z.ratio >= .8 ? 'high' : z.ratio >= .5 ? 'medium' : 'low';
+  const level = z => z.level;   // يحسبه الخادم، ولا حدود في الواجهة
 
   function shape(z) {
     const { x, y, w, h, id } = z, c = Math.min(w, h) * .22;
@@ -24,7 +24,7 @@
       <div class="tw-body"><div class="tw-stage"><svg role="group" aria-label="خريطة المناطق الافتراضية"></svg><div class="tw-tip" hidden></div></div>
       <aside class="tw-info" aria-live="polite"><p>اختاري منطقة لعرض تفاصيلها.</p></aside></div>
       <p class="tw-note">مخطط افتراضي، وليس خريطة حقيقية. النقاط حركة تمثيلية مبنية على بيانات محاكاة وليست تتبعاً لأشخاص. كل نقطة على الممرات ≈ 150 شخصاً.</p>
-      <p class="tw-legend">${Object.values(LV).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}<span><i class="odd"></i>حركة غير معتادة</span></p>`;
+      <p class="tw-legend">${Object.values(LV).map(([n, c]) => `<span><i style="background:${c}"></i>${n}<small></small></span>`).join('')}<span><i class="odd"></i>حركة غير معتادة</span></p>`;
     const q = s => root.querySelector(s), svg = q('svg'), tip = q('.tw-tip'), info = q('.tw-info');
     let state, sel = null, full, view, dots = [], speed = 1, clock = 0, last = 0, seen = true;
     let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,6 +64,8 @@
       const zs = s.zones.map(z => ({ ...z, y: top - z.y - z.h })), pos = Object.fromEntries(zs.map(z => [z.id, [z.x + z.w / 2, z.y + z.h / 2]]));
       if (!full) { const m = innerWidth < 700 ? 160 : 70; full = [-m, -40, Math.max(...zs.map(z => z.x + z.w)) + 2 * m, top + 100]; setView([...full]); }
       q('.tw-time').textContent = s.at ? 'محاكاة · ' + s.at.slice(0, 16).replace('T', ' ') : 'محاكاة';
+      if (s.level_bounds) { const b = s.level_bounds.map(v => Math.round(v * 100));   // معنى كل مستوى بالأرقام
+        [`حتى ${b[0]}٪`, `حتى ${b[1]}٪`, `حتى ${b[2]}٪`, `فوق ${b[2]}٪`].forEach((t, i) => root.querySelectorAll('.tw-legend small')[i].textContent = ` (${t})`); }
       svg.innerHTML = ''; dots = [];
       const paths = el('g', { class: 'tw-links' }, svg);
       s.links.forEach(([a, b]) => el('line', { x1: pos[a][0], y1: pos[a][1], x2: pos[b][0], y2: pos[b][1] }, paths));

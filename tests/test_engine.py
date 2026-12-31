@@ -1,9 +1,9 @@
 import sys, unittest
 from pathlib import Path
-import joblib, numpy as np, pandas as pd
+import numpy as np, pandas as pd
 ML = Path(__file__).resolve().parents[1] / "ml_pipeline"
 sys.path.insert(0, str(ML))
-import demand as D, engine, features as F, models_io
+import engine, features as F, forecast as V
 from api import app
 from fastapi.testclient import TestClient
 
@@ -14,9 +14,9 @@ class EngineTests(unittest.TestCase):
         x, links = engine.store()
         full = F.targets(F.features(F.clean(x)[0], links))
         for h in F.HORIZONS:
-            _, va, cols = D.frame(full, "occupancy", h)
-            rows = va[va.ts == pd.Timestamp(AT)].sort_values("zone_id")
-            want = np.clip(models_io.load(ML / f"runs/demand_xgboost_{h}.joblib").predict(rows[cols]), 0, None)
+            x = V.frame(full, "occupancy", h)
+            rows = x[x.ts == pd.Timestamp(AT)].sort_values("zone_id")
+            want = V.predict("occupancy", h, rows)
             got = [z["expected"] for z in engine.predict(f"occupancy_{h}", AT)["zones"]]
             np.testing.assert_allclose(got, want, atol=0.06)
 

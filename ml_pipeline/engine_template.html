@@ -19,7 +19,7 @@ p.note{color:#5C6B63;line-height:1.8;margin-top:10px}footer{margin-top:40px;back
 <main class="wrap"><h1>محرك بَيِّنَة الذكي</h1>
 <div class="tools"><select id="day"></select><button id="play">▶ تشغيل</button><input type="range" id="t" min="0" value="44" aria-label="الوقت"><b id="clock"></b></div>
 <div class="grid" id="kpi"></div>
-<h2>الخريطة الاستخباراتية</h2><div id="twin"></div>
+<h2>خريطة الازدحام المتوقع</h2><div id="twin"></div>
 <h2>توزيع الموظفين المقترح</h2><div class="box" style="overflow-x:auto"><table id="staff"></table></div>
 <h2>أداء المحركات وحدودها</h2><div class="grid" id="perf"></div><p class="note" id="limits"></p></main>
 <footer>بَيِّنَة © 2026 · مشروع مستقل غير تابع لأي جهة حكومية · جميع البيانات محاكاة</footer>
@@ -45,7 +45,7 @@ function draw(){
   $('#staff').innerHTML='<tr><th>المنطقة</th><th>المطلوب</th><th>الخطة الثابتة</th><th>المقترح</th><th>النقل</th></tr>'+rows.map(([id,r])=>`<tr><td>${NAMES[id]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td dir="ltr">${r[6]-r[5]>0?'+':''}${r[6]-r[5]}</td></tr>`).join('');
 }
 const o=D.ops.optimizer_test_2026, a=D.ops.anomaly_test_2026;
-$('#perf').innerHTML=box('الحشود: التقاط العالي والحرج',Math.round(D.seeds.recall*100)+'٪')+box('الطلب: خطأ الإشغال بعد ساعة',Math.round(D.seeds.mae1h)+' شخص')
+$('#perf').innerHTML=box('اكتشاف الازدحام قبل أن يبدأ (المعادلة البسيطة '+Math.round(D.seeds.early_trend*100)+'٪)',Math.round(D.seeds.early*100)+'٪')+box('صحة الإنذار المبكر (المعادلة البسيطة '+Math.round(D.seeds.early_ok_trend*100)+'٪)',Math.round(D.seeds.early_ok*100)+'٪')+box('الطلب: خطأ الإشغال بعد ساعة',Math.round(D.seeds.mae1h)+' شخص')
  +box('الشذوذ: الأحداث الملتقطة',Math.round(a.recall*100)+'٪')+box('التوزيع: خفض العجز',Math.round((1-o.optimized_deficit/o.static_deficit)*100)+'٪');
 $('#limits').textContent=`الأرقام من اختبار على محاكاة ولا تمثل الواقع. محرك الشذوذ محدود: ${Math.round(a.precision*100)}٪ فقط من تنبيهاته توافق حدثاً مزروعاً. أرقام الحشود والطلب متوسط 5 نسخ محاكاة، والتوزيع يحسب زمن تنقل الموظفين.`;
 $('#day').onchange=$('#t').oninput=draw;

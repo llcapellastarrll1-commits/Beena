@@ -5,7 +5,7 @@ import numpy as np
 sys.path.insert(0, "ml_pipeline")
 import anomaly as A
 import intel
-import robustness as R
+import worlds as W
 
 out = Path("ml_pipeline/runs/anomaly_check.json")
 if out.exists():
@@ -15,7 +15,7 @@ new = json.loads(A.PARAMS.read_text())
 res = {}
 for seed in (5001, 5002, 5003):
     with tempfile.TemporaryDirectory() as folder:
-        R.build(seed, folder)
+        W.generate(folder, seed)
         x = A.prepared(folder)
         before = (x.vs_week.abs() / x.zone_id.map(old["mad"])).to_numpy()
         value, _, cap = A.detect(x, new)

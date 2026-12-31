@@ -1,0 +1,2510 @@
+{
+ "summary": {
+  "base": {
+   "crowd": {
+    "macro_f1": 0.9554,
+    "recall_high_crit": 0.9752,
+    "precision_high_crit": 0.9516,
+    "onset_recall": 0.8459,
+    "change_acc": 0.7946,
+    "early_recall": 0.8459,
+    "early_precision": 0.8231,
+    "early_f1": 0.8341,
+    "early_cases": 145.6,
+    "early_alarms": 149.8
+   },
+   "trend": {
+    "macro_f1": 0.912,
+    "recall_high_crit": 0.9681,
+    "precision_high_crit": 0.9074,
+    "onset_recall": 0.7733,
+    "change_acc": 0.6698,
+    "early_recall": 0.7733,
+    "early_precision": 0.6547,
+    "early_f1": 0.7073,
+    "early_cases": 145.6,
+    "early_alarms": 173.0
+   },
+   "persistence": {
+    "macro_f1": 0.8455,
+    "recall_high_crit": 0.8833,
+    "precision_high_crit": 0.8833,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 145.6,
+    "early_alarms": 0.0
+   },
+   "occupancy_30m": {
+    "mae": 29.4,
+    "last_value_mae": 113.3,
+    "last_week_mae": 302.34,
+    "coverage80": 0.8218,
+    "coverage80_busy": 0.7422
+   },
+   "occupancy_1h": {
+    "mae": 43.26,
+    "last_value_mae": 219.6,
+    "last_week_mae": 302.34,
+    "coverage80": 0.82,
+    "coverage80_busy": 0.7372
+   },
+   "occupancy_3h": {
+    "mae": 89.04,
+    "last_value_mae": 590.58,
+    "last_week_mae": 302.44,
+    "coverage80": 0.8106,
+    "coverage80_busy": 0.7076
+   },
+   "occupancy_24h": {
+    "mae": 130.6,
+    "last_value_mae": 187.38,
+    "last_week_mae": 302.78,
+    "coverage80": 0.798,
+    "coverage80_busy": 0.6566
+   },
+   "arrivals_30m": {
+    "mae": 39.28,
+    "last_value_mae": 128.94,
+    "last_week_mae": 305.22,
+    "coverage80": 0.8228,
+    "coverage80_busy": 0.7666
+   },
+   "arrivals_1h": {
+    "mae": 53.02,
+    "last_value_mae": 248.62,
+    "last_week_mae": 305.22,
+    "coverage80": 0.8258,
+    "coverage80_busy": 0.762
+   },
+   "arrivals_3h": {
+    "mae": 97.56,
+    "last_value_mae": 661.1,
+    "last_week_mae": 305.3,
+    "coverage80": 0.817,
+    "coverage80_busy": 0.7304
+   },
+   "arrivals_24h": {
+    "mae": 136.24,
+    "last_value_mae": 194.28,
+    "last_week_mae": 305.66,
+    "coverage80": 0.7968,
+    "coverage80_busy": 0.6892
+   }
+  },
+  "minus20": {
+   "crowd": {
+    "macro_f1": 0.9537,
+    "recall_high_crit": 0.974,
+    "precision_high_crit": 0.962,
+    "onset_recall": 0.8031,
+    "change_acc": 0.8082,
+    "early_recall": 0.8031,
+    "early_precision": 0.814,
+    "early_f1": 0.8081,
+    "early_cases": 176.8,
+    "early_alarms": 174.8
+   },
+   "trend": {
+    "macro_f1": 0.8972,
+    "recall_high_crit": 0.9671,
+    "precision_high_crit": 0.9104,
+    "onset_recall": 0.6982,
+    "change_acc": 0.6487,
+    "early_recall": 0.6982,
+    "early_precision": 0.5649,
+    "early_f1": 0.6238,
+    "early_cases": 176.8,
+    "early_alarms": 219.4
+   },
+   "persistence": {
+    "macro_f1": 0.8401,
+    "recall_high_crit": 0.9037,
+    "precision_high_crit": 0.9037,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 176.8,
+    "early_alarms": 0.0
+   },
+   "occupancy_30m": {
+    "mae": 30.22,
+    "last_value_mae": 110.66,
+    "last_week_mae": 307.08,
+    "coverage80": 0.7614,
+    "coverage80_busy": 0.7466
+   },
+   "occupancy_1h": {
+    "mae": 44.94,
+    "last_value_mae": 213.82,
+    "last_week_mae": 307.08,
+    "coverage80": 0.761,
+    "coverage80_busy": 0.7532
+   },
+   "occupancy_3h": {
+    "mae": 93.5,
+    "last_value_mae": 572.66,
+    "last_week_mae": 307.18,
+    "coverage80": 0.767,
+    "coverage80_busy": 0.7586
+   },
+   "occupancy_24h": {
+    "mae": 133.0,
+    "last_value_mae": 189.92,
+    "last_week_mae": 307.58,
+    "coverage80": 0.7712,
+    "coverage80_busy": 0.7296
+   },
+   "arrivals_30m": {
+    "mae": 40.36,
+    "last_value_mae": 125.0,
+    "last_week_mae": 304.68,
+    "coverage80": 0.7648,
+    "coverage80_busy": 0.7748
+   },
+   "arrivals_1h": {
+    "mae": 55.3,
+    "last_value_mae": 240.04,
+    "last_week_mae": 304.68,
+    "coverage80": 0.7686,
+    "coverage80_busy": 0.7792
+   },
+   "arrivals_3h": {
+    "mae": 101.14,
+    "last_value_mae": 634.84,
+    "last_week_mae": 304.78,
+    "coverage80": 0.7768,
+    "coverage80_busy": 0.7776
+   },
+   "arrivals_24h": {
+    "mae": 136.12,
+    "last_value_mae": 193.24,
+    "last_week_mae": 305.12,
+    "coverage80": 0.7798,
+    "coverage80_busy": 0.7668
+   }
+  },
+  "plus20": {
+   "crowd": {
+    "macro_f1": 0.9514,
+    "recall_high_crit": 0.9752,
+    "precision_high_crit": 0.9392,
+    "onset_recall": 0.8578,
+    "change_acc": 0.7966,
+    "early_recall": 0.8578,
+    "early_precision": 0.7868,
+    "early_f1": 0.8193,
+    "early_cases": 104.4,
+    "early_alarms": 113.8
+   },
+   "trend": {
+    "macro_f1": 0.9245,
+    "recall_high_crit": 0.9748,
+    "precision_high_crit": 0.899,
+    "onset_recall": 0.8411,
+    "change_acc": 0.7108,
+    "early_recall": 0.8411,
+    "early_precision": 0.6502,
+    "early_f1": 0.7319,
+    "early_cases": 104.4,
+    "early_alarms": 135.2
+   },
+   "persistence": {
+    "macro_f1": 0.8535,
+    "recall_high_crit": 0.8708,
+    "precision_high_crit": 0.8708,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 104.4,
+    "early_alarms": 0.0
+   },
+   "occupancy_30m": {
+    "mae": 29.64,
+    "last_value_mae": 114.12,
+    "last_week_mae": 297.08,
+    "coverage80": 0.8622,
+    "coverage80_busy": 0.7316
+   },
+   "occupancy_1h": {
+    "mae": 43.36,
+    "last_value_mae": 221.64,
+    "last_week_mae": 297.12,
+    "coverage80": 0.8572,
+    "coverage80_busy": 0.7208
+   },
+   "occupancy_3h": {
+    "mae": 89.0,
+    "last_value_mae": 596.38,
+    "last_week_mae": 297.16,
+    "coverage80": 0.8412,
+    "coverage80_busy": 0.675
+   },
+   "occupancy_24h": {
+    "mae": 130.38,
+    "last_value_mae": 184.82,
+    "last_week_mae": 297.54,
+    "coverage80": 0.8232,
+    "coverage80_busy": 0.6094
+   },
+   "arrivals_30m": {
+    "mae": 39.46,
+    "last_value_mae": 130.96,
+    "last_week_mae": 305.16,
+    "coverage80": 0.8602,
+    "coverage80_busy": 0.7788
+   },
+   "arrivals_1h": {
+    "mae": 53.36,
+    "last_value_mae": 253.22,
+    "last_week_mae": 305.16,
+    "coverage80": 0.8566,
+    "coverage80_busy": 0.7572
+   },
+   "arrivals_3h": {
+    "mae": 99.4,
+    "last_value_mae": 675.04,
+    "last_week_mae": 305.2,
+    "coverage80": 0.8362,
+    "coverage80_busy": 0.7118
+   },
+   "arrivals_24h": {
+    "mae": 138.16,
+    "last_value_mae": 194.84,
+    "last_week_mae": 305.56,
+    "coverage80": 0.8128,
+    "coverage80_busy": 0.669
+   }
+  }
+ },
+ "confidence": {
+  "low|(0.0, 0.7]": [
+   9254,
+   0.614,
+   0.679
+  ],
+  "low|(0.7, 0.9]": [
+   8311,
+   0.834,
+   0.89
+  ],
+  "low|(0.9, 1.0]": [
+   2590375,
+   0.99,
+   1.0
+  ],
+  "high|(0.0, 0.7]": [
+   2448,
+   0.557,
+   0.609
+  ],
+  "high|(0.7, 0.9]": [
+   1823,
+   0.811,
+   0.866
+  ],
+  "high|(0.9, 1.0]": [
+   15618,
+   0.982,
+   0.992
+  ]
+ },
+ "worlds": {
+  "te7001_base": {
+   "crowd": {
+    "macro_f1": 0.956,
+    "recall_high_crit": 0.9707,
+    "precision_high_crit": 0.9547,
+    "onset_recall": 0.8182,
+    "change_acc": 0.8007,
+    "early_recall": 0.8182,
+    "early_precision": 0.854,
+    "early_f1": 0.8357,
+    "early_cases": 143,
+    "early_alarms": 137
+   },
+   "trend": {
+    "macro_f1": 0.915,
+    "recall_high_crit": 0.959,
+    "precision_high_crit": 0.9219,
+    "onset_recall": 0.7063,
+    "change_acc": 0.6738,
+    "early_recall": 0.7063,
+    "early_precision": 0.7214,
+    "early_f1": 0.7138,
+    "early_cases": 143,
+    "early_alarms": 140
+   },
+   "persistence": {
+    "macro_f1": 0.8422,
+    "recall_high_crit": 0.8802,
+    "precision_high_crit": 0.8802,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 143,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     0,
+     0,
+     0
+    ],
+    "V-CS": [
+     0,
+     0,
+     0
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     3,
+     2,
+     2
+    ],
+    "V-GE": [
+     0,
+     0,
+     0
+    ],
+    "V-GN": [
+     142,
+     125,
+     161
+    ],
+    "V-GS": [
+     41,
+     33,
+     39
+    ],
+    "V-MT": [
+     512,
+     508,
+     514
+    ],
+    "V-PR": [
+     1,
+     0,
+     1
+    ],
+    "V-SA": [
+     495,
+     491,
+     497
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 29.0,
+    "last_value_mae": 112.5,
+    "last_week_mae": 292.1,
+    "coverage80": 0.823,
+    "coverage80_busy": 0.739
+   },
+   "occupancy_1h": {
+    "mae": 42.3,
+    "last_value_mae": 218.2,
+    "last_week_mae": 292.1,
+    "coverage80": 0.823,
+    "coverage80_busy": 0.733
+   },
+   "occupancy_3h": {
+    "mae": 85.7,
+    "last_value_mae": 586.4,
+    "last_week_mae": 292.2,
+    "coverage80": 0.814,
+    "coverage80_busy": 0.712
+   },
+   "occupancy_24h": {
+    "mae": 123.6,
+    "last_value_mae": 172.6,
+    "last_week_mae": 292.8,
+    "coverage80": 0.803,
+    "coverage80_busy": 0.655
+   },
+   "arrivals_30m": {
+    "mae": 38.6,
+    "last_value_mae": 128.1,
+    "last_week_mae": 293.1,
+    "coverage80": 0.824,
+    "coverage80_busy": 0.77
+   },
+   "arrivals_1h": {
+    "mae": 51.5,
+    "last_value_mae": 247.0,
+    "last_week_mae": 293.1,
+    "coverage80": 0.829,
+    "coverage80_busy": 0.769
+   },
+   "arrivals_3h": {
+    "mae": 92.3,
+    "last_value_mae": 656.3,
+    "last_week_mae": 293.2,
+    "coverage80": 0.823,
+    "coverage80_busy": 0.74
+   },
+   "arrivals_24h": {
+    "mae": 128.5,
+    "last_value_mae": 178.7,
+    "last_week_mae": 293.8,
+    "coverage80": 0.803,
+    "coverage80_busy": 0.694
+   }
+  },
+  "te7001_minus20": {
+   "crowd": {
+    "macro_f1": 0.9547,
+    "recall_high_crit": 0.9648,
+    "precision_high_crit": 0.9691,
+    "onset_recall": 0.7841,
+    "change_acc": 0.8149,
+    "early_recall": 0.7841,
+    "early_precision": 0.8415,
+    "early_f1": 0.8118,
+    "early_cases": 176,
+    "early_alarms": 164
+   },
+   "trend": {
+    "macro_f1": 0.8996,
+    "recall_high_crit": 0.9648,
+    "precision_high_crit": 0.9191,
+    "onset_recall": 0.6875,
+    "change_acc": 0.6493,
+    "early_recall": 0.6875,
+    "early_precision": 0.5961,
+    "early_f1": 0.6385,
+    "early_cases": 176,
+    "early_alarms": 203
+   },
+   "persistence": {
+    "macro_f1": 0.8386,
+    "recall_high_crit": 0.9016,
+    "precision_high_crit": 0.9016,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 176,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     0,
+     0,
+     0
+    ],
+    "V-CS": [
+     2,
+     1,
+     2
+    ],
+    "V-ES": [
+     7,
+     5,
+     5
+    ],
+    "V-EW": [
+     9,
+     8,
+     8
+    ],
+    "V-GE": [
+     8,
+     2,
+     3
+    ],
+    "V-GN": [
+     174,
+     152,
+     172
+    ],
+    "V-GS": [
+     68,
+     47,
+     64
+    ],
+    "V-MT": [
+     769,
+     762,
+     774
+    ],
+    "V-PR": [
+     8,
+     8,
+     8
+    ],
+    "V-SA": [
+     744,
+     741,
+     745
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 30.0,
+    "last_value_mae": 110.1,
+    "last_week_mae": 297.5,
+    "coverage80": 0.761,
+    "coverage80_busy": 0.743
+   },
+   "occupancy_1h": {
+    "mae": 44.1,
+    "last_value_mae": 212.8,
+    "last_week_mae": 297.5,
+    "coverage80": 0.761,
+    "coverage80_busy": 0.75
+   },
+   "occupancy_3h": {
+    "mae": 89.7,
+    "last_value_mae": 569.8,
+    "last_week_mae": 297.6,
+    "coverage80": 0.77,
+    "coverage80_busy": 0.761
+   },
+   "occupancy_24h": {
+    "mae": 125.9,
+    "last_value_mae": 175.2,
+    "last_week_mae": 298.3,
+    "coverage80": 0.776,
+    "coverage80_busy": 0.729
+   },
+   "arrivals_30m": {
+    "mae": 39.8,
+    "last_value_mae": 124.4,
+    "last_week_mae": 293.6,
+    "coverage80": 0.767,
+    "coverage80_busy": 0.78
+   },
+   "arrivals_1h": {
+    "mae": 53.8,
+    "last_value_mae": 239.0,
+    "last_week_mae": 293.6,
+    "coverage80": 0.771,
+    "coverage80_busy": 0.782
+   },
+   "arrivals_3h": {
+    "mae": 95.8,
+    "last_value_mae": 631.7,
+    "last_week_mae": 293.7,
+    "coverage80": 0.781,
+    "coverage80_busy": 0.783
+   },
+   "arrivals_24h": {
+    "mae": 128.4,
+    "last_value_mae": 178.5,
+    "last_week_mae": 294.3,
+    "coverage80": 0.787,
+    "coverage80_busy": 0.777
+   }
+  },
+  "te7001_plus20": {
+   "crowd": {
+    "macro_f1": 0.96,
+    "recall_high_crit": 0.9833,
+    "precision_high_crit": 0.9398,
+    "onset_recall": 0.92,
+    "change_acc": 0.8278,
+    "early_recall": 0.92,
+    "early_precision": 0.7603,
+    "early_f1": 0.8326,
+    "early_cases": 100,
+    "early_alarms": 121
+   },
+   "trend": {
+    "macro_f1": 0.9273,
+    "recall_high_crit": 0.982,
+    "precision_high_crit": 0.8988,
+    "onset_recall": 0.9,
+    "change_acc": 0.7355,
+    "early_recall": 0.9,
+    "early_precision": 0.6475,
+    "early_f1": 0.7531,
+    "early_cases": 100,
+    "early_alarms": 139
+   },
+   "persistence": {
+    "macro_f1": 0.8517,
+    "recall_high_crit": 0.8715,
+    "precision_high_crit": 0.8715,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 100,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     0,
+     0,
+     0
+    ],
+    "V-CS": [
+     0,
+     0,
+     0
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     0,
+     0,
+     0
+    ],
+    "V-GE": [
+     0,
+     0,
+     0
+    ],
+    "V-GN": [
+     104,
+     99,
+     118
+    ],
+    "V-GS": [
+     14,
+     9,
+     19
+    ],
+    "V-MT": [
+     354,
+     352,
+     361
+    ],
+    "V-PR": [
+     0,
+     0,
+     0
+    ],
+    "V-SA": [
+     306,
+     305,
+     316
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 29.3,
+    "last_value_mae": 113.4,
+    "last_week_mae": 287.3,
+    "coverage80": 0.863,
+    "coverage80_busy": 0.735
+   },
+   "occupancy_1h": {
+    "mae": 42.3,
+    "last_value_mae": 220.3,
+    "last_week_mae": 287.3,
+    "coverage80": 0.86,
+    "coverage80_busy": 0.732
+   },
+   "occupancy_3h": {
+    "mae": 86.1,
+    "last_value_mae": 592.5,
+    "last_week_mae": 287.4,
+    "coverage80": 0.847,
+    "coverage80_busy": 0.693
+   },
+   "occupancy_24h": {
+    "mae": 123.8,
+    "last_value_mae": 170.4,
+    "last_week_mae": 288.0,
+    "coverage80": 0.829,
+    "coverage80_busy": 0.612
+   },
+   "arrivals_30m": {
+    "mae": 38.7,
+    "last_value_mae": 130.1,
+    "last_week_mae": 292.9,
+    "coverage80": 0.861,
+    "coverage80_busy": 0.786
+   },
+   "arrivals_1h": {
+    "mae": 51.8,
+    "last_value_mae": 251.6,
+    "last_week_mae": 292.9,
+    "coverage80": 0.858,
+    "coverage80_busy": 0.768
+   },
+   "arrivals_3h": {
+    "mae": 94.9,
+    "last_value_mae": 670.4,
+    "last_week_mae": 293.0,
+    "coverage80": 0.841,
+    "coverage80_busy": 0.724
+   },
+   "arrivals_24h": {
+    "mae": 130.7,
+    "last_value_mae": 179.2,
+    "last_week_mae": 293.6,
+    "coverage80": 0.819,
+    "coverage80_busy": 0.677
+   }
+  },
+  "te7002_base": {
+   "crowd": {
+    "macro_f1": 0.9524,
+    "recall_high_crit": 0.9743,
+    "precision_high_crit": 0.9555,
+    "onset_recall": 0.8511,
+    "change_acc": 0.7874,
+    "early_recall": 0.8511,
+    "early_precision": 0.8219,
+    "early_f1": 0.8362,
+    "early_cases": 141,
+    "early_alarms": 146
+   },
+   "trend": {
+    "macro_f1": 0.9114,
+    "recall_high_crit": 0.9705,
+    "precision_high_crit": 0.9067,
+    "onset_recall": 0.7943,
+    "change_acc": 0.6816,
+    "early_recall": 0.7943,
+    "early_precision": 0.5989,
+    "early_f1": 0.6829,
+    "early_cases": 141,
+    "early_alarms": 187
+   },
+   "persistence": {
+    "macro_f1": 0.8497,
+    "recall_high_crit": 0.8933,
+    "precision_high_crit": 0.8933,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 141,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     3,
+     1,
+     5
+    ],
+    "V-CS": [
+     0,
+     0,
+     1
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     3,
+     2,
+     5
+    ],
+    "V-GE": [
+     10,
+     6,
+     9
+    ],
+    "V-GN": [
+     151,
+     134,
+     158
+    ],
+    "V-GS": [
+     38,
+     31,
+     39
+    ],
+    "V-MT": [
+     561,
+     561,
+     571
+    ],
+    "V-PR": [
+     7,
+     7,
+     7
+    ],
+    "V-SA": [
+     549,
+     546,
+     553
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 29.6,
+    "last_value_mae": 112.8,
+    "last_week_mae": 323.6,
+    "coverage80": 0.822,
+    "coverage80_busy": 0.739
+   },
+   "occupancy_1h": {
+    "mae": 43.8,
+    "last_value_mae": 218.4,
+    "last_week_mae": 323.6,
+    "coverage80": 0.819,
+    "coverage80_busy": 0.728
+   },
+   "occupancy_3h": {
+    "mae": 96.6,
+    "last_value_mae": 586.4,
+    "last_week_mae": 323.7,
+    "coverage80": 0.809,
+    "coverage80_busy": 0.683
+   },
+   "occupancy_24h": {
+    "mae": 144.1,
+    "last_value_mae": 205.5,
+    "last_week_mae": 324.2,
+    "coverage80": 0.794,
+    "coverage80_busy": 0.631
+   },
+   "arrivals_30m": {
+    "mae": 39.6,
+    "last_value_mae": 128.6,
+    "last_week_mae": 324.3,
+    "coverage80": 0.823,
+    "coverage80_busy": 0.76
+   },
+   "arrivals_1h": {
+    "mae": 54.2,
+    "last_value_mae": 247.6,
+    "last_week_mae": 324.3,
+    "coverage80": 0.825,
+    "coverage80_busy": 0.75
+   },
+   "arrivals_3h": {
+    "mae": 106.5,
+    "last_value_mae": 657.0,
+    "last_week_mae": 324.4,
+    "coverage80": 0.813,
+    "coverage80_busy": 0.707
+   },
+   "arrivals_24h": {
+    "mae": 148.5,
+    "last_value_mae": 210.3,
+    "last_week_mae": 324.9,
+    "coverage80": 0.792,
+    "coverage80_busy": 0.659
+   }
+  },
+  "te7002_minus20": {
+   "crowd": {
+    "macro_f1": 0.9503,
+    "recall_high_crit": 0.9732,
+    "precision_high_crit": 0.9662,
+    "onset_recall": 0.7803,
+    "change_acc": 0.7934,
+    "early_recall": 0.7803,
+    "early_precision": 0.8333,
+    "early_f1": 0.806,
+    "early_cases": 173,
+    "early_alarms": 162
+   },
+   "trend": {
+    "macro_f1": 0.8964,
+    "recall_high_crit": 0.9675,
+    "precision_high_crit": 0.916,
+    "onset_recall": 0.7052,
+    "change_acc": 0.6543,
+    "early_recall": 0.7052,
+    "early_precision": 0.5701,
+    "early_f1": 0.6305,
+    "early_cases": 173,
+    "early_alarms": 214
+   },
+   "persistence": {
+    "macro_f1": 0.8418,
+    "recall_high_crit": 0.9107,
+    "precision_high_crit": 0.9107,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 173,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     8,
+     4,
+     6
+    ],
+    "V-CS": [
+     2,
+     2,
+     3
+    ],
+    "V-ES": [
+     4,
+     3,
+     3
+    ],
+    "V-EW": [
+     9,
+     8,
+     12
+    ],
+    "V-GE": [
+     15,
+     10,
+     12
+    ],
+    "V-GN": [
+     176,
+     157,
+     187
+    ],
+    "V-GS": [
+     67,
+     53,
+     67
+    ],
+    "V-MT": [
+     826,
+     823,
+     829
+    ],
+    "V-PR": [
+     9,
+     9,
+     9
+    ],
+    "V-SA": [
+     822,
+     817,
+     824
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 30.5,
+    "last_value_mae": 110.1,
+    "last_week_mae": 327.4,
+    "coverage80": 0.761,
+    "coverage80_busy": 0.743
+   },
+   "occupancy_1h": {
+    "mae": 45.6,
+    "last_value_mae": 212.5,
+    "last_week_mae": 327.4,
+    "coverage80": 0.762,
+    "coverage80_busy": 0.744
+   },
+   "occupancy_3h": {
+    "mae": 102.0,
+    "last_value_mae": 567.1,
+    "last_week_mae": 327.5,
+    "coverage80": 0.766,
+    "coverage80_busy": 0.73
+   },
+   "occupancy_24h": {
+    "mae": 146.2,
+    "last_value_mae": 206.4,
+    "last_week_mae": 328.1,
+    "coverage80": 0.767,
+    "coverage80_busy": 0.7
+   },
+   "arrivals_30m": {
+    "mae": 40.7,
+    "last_value_mae": 124.6,
+    "last_week_mae": 323.4,
+    "coverage80": 0.764,
+    "coverage80_busy": 0.766
+   },
+   "arrivals_1h": {
+    "mae": 56.4,
+    "last_value_mae": 238.9,
+    "last_week_mae": 323.4,
+    "coverage80": 0.768,
+    "coverage80_busy": 0.762
+   },
+   "arrivals_3h": {
+    "mae": 110.8,
+    "last_value_mae": 629.8,
+    "last_week_mae": 323.5,
+    "coverage80": 0.774,
+    "coverage80_busy": 0.748
+   },
+   "arrivals_24h": {
+    "mae": 148.0,
+    "last_value_mae": 208.0,
+    "last_week_mae": 324.0,
+    "coverage80": 0.772,
+    "coverage80_busy": 0.735
+   }
+  },
+  "te7002_plus20": {
+   "crowd": {
+    "macro_f1": 0.9511,
+    "recall_high_crit": 0.967,
+    "precision_high_crit": 0.9412,
+    "onset_recall": 0.7909,
+    "change_acc": 0.7766,
+    "early_recall": 0.7909,
+    "early_precision": 0.8131,
+    "early_f1": 0.8018,
+    "early_cases": 110,
+    "early_alarms": 107
+   },
+   "trend": {
+    "macro_f1": 0.9182,
+    "recall_high_crit": 0.9624,
+    "precision_high_crit": 0.8961,
+    "onset_recall": 0.7364,
+    "change_acc": 0.6856,
+    "early_recall": 0.7364,
+    "early_precision": 0.609,
+    "early_f1": 0.6667,
+    "early_cases": 110,
+    "early_alarms": 133
+   },
+   "persistence": {
+    "macro_f1": 0.8552,
+    "recall_high_crit": 0.8747,
+    "precision_high_crit": 0.8747,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 110,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     0,
+     0,
+     0
+    ],
+    "V-CS": [
+     0,
+     0,
+     0
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     0,
+     0,
+     0
+    ],
+    "V-GE": [
+     7,
+     3,
+     5
+    ],
+    "V-GN": [
+     101,
+     86,
+     109
+    ],
+    "V-GS": [
+     21,
+     18,
+     27
+    ],
+    "V-MT": [
+     389,
+     386,
+     398
+    ],
+    "V-PR": [
+     4,
+     4,
+     4
+    ],
+    "V-SA": [
+     356,
+     352,
+     359
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 30.0,
+    "last_value_mae": 113.7,
+    "last_week_mae": 318.3,
+    "coverage80": 0.862,
+    "coverage80_busy": 0.726
+   },
+   "occupancy_1h": {
+    "mae": 44.3,
+    "last_value_mae": 220.6,
+    "last_week_mae": 318.3,
+    "coverage80": 0.857,
+    "coverage80_busy": 0.708
+   },
+   "occupancy_3h": {
+    "mae": 94.7,
+    "last_value_mae": 592.9,
+    "last_week_mae": 318.3,
+    "coverage80": 0.839,
+    "coverage80_busy": 0.643
+   },
+   "occupancy_24h": {
+    "mae": 143.2,
+    "last_value_mae": 203.4,
+    "last_week_mae": 318.9,
+    "coverage80": 0.821,
+    "coverage80_busy": 0.583
+   },
+   "arrivals_30m": {
+    "mae": 40.2,
+    "last_value_mae": 130.7,
+    "last_week_mae": 323.9,
+    "coverage80": 0.86,
+    "coverage80_busy": 0.772
+   },
+   "arrivals_1h": {
+    "mae": 55.1,
+    "last_value_mae": 252.4,
+    "last_week_mae": 323.9,
+    "coverage80": 0.857,
+    "coverage80_busy": 0.743
+   },
+   "arrivals_3h": {
+    "mae": 106.3,
+    "last_value_mae": 671.0,
+    "last_week_mae": 323.9,
+    "coverage80": 0.834,
+    "coverage80_busy": 0.686
+   },
+   "arrivals_24h": {
+    "mae": 149.1,
+    "last_value_mae": 210.7,
+    "last_week_mae": 324.5,
+    "coverage80": 0.81,
+    "coverage80_busy": 0.641
+   }
+  },
+  "te7003_base": {
+   "crowd": {
+    "macro_f1": 0.9575,
+    "recall_high_crit": 0.9784,
+    "precision_high_crit": 0.9525,
+    "onset_recall": 0.8456,
+    "change_acc": 0.8053,
+    "early_recall": 0.8456,
+    "early_precision": 0.8129,
+    "early_f1": 0.8289,
+    "early_cases": 149,
+    "early_alarms": 155
+   },
+   "trend": {
+    "macro_f1": 0.9133,
+    "recall_high_crit": 0.9712,
+    "precision_high_crit": 0.9066,
+    "onset_recall": 0.7718,
+    "change_acc": 0.6749,
+    "early_recall": 0.7718,
+    "early_precision": 0.6461,
+    "early_f1": 0.7034,
+    "early_cases": 149,
+    "early_alarms": 178
+   },
+   "persistence": {
+    "macro_f1": 0.8466,
+    "recall_high_crit": 0.8808,
+    "precision_high_crit": 0.8808,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 149,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     6,
+     6,
+     7
+    ],
+    "V-CS": [
+     5,
+     5,
+     6
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     0,
+     0,
+     0
+    ],
+    "V-GE": [
+     1,
+     0,
+     0
+    ],
+    "V-GN": [
+     151,
+     139,
+     167
+    ],
+    "V-GS": [
+     33,
+     27,
+     40
+    ],
+    "V-MT": [
+     540,
+     540,
+     550
+    ],
+    "V-PR": [
+     7,
+     6,
+     6
+    ],
+    "V-SA": [
+     507,
+     500,
+     508
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 29.5,
+    "last_value_mae": 113.8,
+    "last_week_mae": 310.8,
+    "coverage80": 0.823,
+    "coverage80_busy": 0.746
+   },
+   "occupancy_1h": {
+    "mae": 43.7,
+    "last_value_mae": 220.7,
+    "last_week_mae": 310.8,
+    "coverage80": 0.819,
+    "coverage80_busy": 0.742
+   },
+   "occupancy_3h": {
+    "mae": 89.3,
+    "last_value_mae": 594.1,
+    "last_week_mae": 310.9,
+    "coverage80": 0.809,
+    "coverage80_busy": 0.713
+   },
+   "occupancy_24h": {
+    "mae": 132.9,
+    "last_value_mae": 197.6,
+    "last_week_mae": 311.0,
+    "coverage80": 0.793,
+    "coverage80_busy": 0.655
+   },
+   "arrivals_30m": {
+    "mae": 39.5,
+    "last_value_mae": 129.5,
+    "last_week_mae": 313.6,
+    "coverage80": 0.822,
+    "coverage80_busy": 0.768
+   },
+   "arrivals_1h": {
+    "mae": 53.6,
+    "last_value_mae": 249.7,
+    "last_week_mae": 313.6,
+    "coverage80": 0.824,
+    "coverage80_busy": 0.761
+   },
+   "arrivals_3h": {
+    "mae": 98.1,
+    "last_value_mae": 664.7,
+    "last_week_mae": 313.7,
+    "coverage80": 0.813,
+    "coverage80_busy": 0.726
+   },
+   "arrivals_24h": {
+    "mae": 138.3,
+    "last_value_mae": 204.6,
+    "last_week_mae": 313.8,
+    "coverage80": 0.791,
+    "coverage80_busy": 0.687
+   }
+  },
+  "te7003_minus20": {
+   "crowd": {
+    "macro_f1": 0.9584,
+    "recall_high_crit": 0.9774,
+    "precision_high_crit": 0.9619,
+    "onset_recall": 0.8212,
+    "change_acc": 0.8079,
+    "early_recall": 0.8212,
+    "early_precision": 0.8167,
+    "early_f1": 0.8189,
+    "early_cases": 179,
+    "early_alarms": 180
+   },
+   "trend": {
+    "macro_f1": 0.8948,
+    "recall_high_crit": 0.9677,
+    "precision_high_crit": 0.9004,
+    "onset_recall": 0.7095,
+    "change_acc": 0.6423,
+    "early_recall": 0.7095,
+    "early_precision": 0.5226,
+    "early_f1": 0.6019,
+    "early_cases": 179,
+    "early_alarms": 243
+   },
+   "persistence": {
+    "macro_f1": 0.8449,
+    "recall_high_crit": 0.9037,
+    "precision_high_crit": 0.9037,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 179,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     8,
+     7,
+     8
+    ],
+    "V-CS": [
+     7,
+     7,
+     8
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     2,
+     0,
+     0
+    ],
+    "V-GE": [
+     0,
+     0,
+     1
+    ],
+    "V-GN": [
+     188,
+     167,
+     204
+    ],
+    "V-GS": [
+     70,
+     56,
+     70
+    ],
+    "V-MT": [
+     804,
+     801,
+     807
+    ],
+    "V-PR": [
+     10,
+     10,
+     13
+    ],
+    "V-SA": [
+     769,
+     768,
+     777
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 30.5,
+    "last_value_mae": 111.3,
+    "last_week_mae": 315.5,
+    "coverage80": 0.76,
+    "coverage80_busy": 0.743
+   },
+   "occupancy_1h": {
+    "mae": 45.6,
+    "last_value_mae": 215.0,
+    "last_week_mae": 315.5,
+    "coverage80": 0.76,
+    "coverage80_busy": 0.752
+   },
+   "occupancy_3h": {
+    "mae": 95.2,
+    "last_value_mae": 576.5,
+    "last_week_mae": 315.6,
+    "coverage80": 0.764,
+    "coverage80_busy": 0.76
+   },
+   "occupancy_24h": {
+    "mae": 136.8,
+    "last_value_mae": 202.0,
+    "last_week_mae": 315.8,
+    "coverage80": 0.766,
+    "coverage80_busy": 0.728
+   },
+   "arrivals_30m": {
+    "mae": 40.8,
+    "last_value_mae": 125.5,
+    "last_week_mae": 312.7,
+    "coverage80": 0.763,
+    "coverage80_busy": 0.771
+   },
+   "arrivals_1h": {
+    "mae": 56.2,
+    "last_value_mae": 241.1,
+    "last_week_mae": 312.7,
+    "coverage80": 0.766,
+    "coverage80_busy": 0.775
+   },
+   "arrivals_3h": {
+    "mae": 102.7,
+    "last_value_mae": 638.5,
+    "last_week_mae": 312.8,
+    "coverage80": 0.772,
+    "coverage80_busy": 0.775
+   },
+   "arrivals_24h": {
+    "mae": 139.2,
+    "last_value_mae": 204.7,
+    "last_week_mae": 312.9,
+    "coverage80": 0.774,
+    "coverage80_busy": 0.761
+   }
+  },
+  "te7003_plus20": {
+   "crowd": {
+    "macro_f1": 0.9427,
+    "recall_high_crit": 0.9798,
+    "precision_high_crit": 0.9351,
+    "onset_recall": 0.8788,
+    "change_acc": 0.8019,
+    "early_recall": 0.8788,
+    "early_precision": 0.7373,
+    "early_f1": 0.8018,
+    "early_cases": 99,
+    "early_alarms": 118
+   },
+   "trend": {
+    "macro_f1": 0.9243,
+    "recall_high_crit": 0.9798,
+    "precision_high_crit": 0.8922,
+    "onset_recall": 0.8788,
+    "change_acc": 0.7203,
+    "early_recall": 0.8788,
+    "early_precision": 0.5878,
+    "early_f1": 0.7045,
+    "early_cases": 99,
+    "early_alarms": 148
+   },
+   "persistence": {
+    "macro_f1": 0.8544,
+    "recall_high_crit": 0.8753,
+    "precision_high_crit": 0.8753,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 99,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     5,
+     4,
+     5
+    ],
+    "V-CS": [
+     4,
+     3,
+     4
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     0,
+     0,
+     0
+    ],
+    "V-GE": [
+     0,
+     0,
+     0
+    ],
+    "V-GN": [
+     111,
+     106,
+     131
+    ],
+    "V-GS": [
+     14,
+     13,
+     19
+    ],
+    "V-MT": [
+     354,
+     349,
+     362
+    ],
+    "V-PR": [
+     0,
+     0,
+     1
+    ],
+    "V-SA": [
+     306,
+     303,
+     310
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 29.8,
+    "last_value_mae": 114.7,
+    "last_week_mae": 305.5,
+    "coverage80": 0.862,
+    "coverage80_busy": 0.733
+   },
+   "occupancy_1h": {
+    "mae": 43.8,
+    "last_value_mae": 222.9,
+    "last_week_mae": 305.6,
+    "coverage80": 0.856,
+    "coverage80_busy": 0.72
+   },
+   "occupancy_3h": {
+    "mae": 89.6,
+    "last_value_mae": 599.9,
+    "last_week_mae": 305.6,
+    "coverage80": 0.838,
+    "coverage80_busy": 0.676
+   },
+   "occupancy_24h": {
+    "mae": 131.6,
+    "last_value_mae": 193.9,
+    "last_week_mae": 305.8,
+    "coverage80": 0.819,
+    "coverage80_busy": 0.607
+   },
+   "arrivals_30m": {
+    "mae": 39.7,
+    "last_value_mae": 131.6,
+    "last_week_mae": 314.1,
+    "coverage80": 0.859,
+    "coverage80_busy": 0.773
+   },
+   "arrivals_1h": {
+    "mae": 53.9,
+    "last_value_mae": 254.5,
+    "last_week_mae": 314.1,
+    "coverage80": 0.855,
+    "coverage80_busy": 0.751
+   },
+   "arrivals_3h": {
+    "mae": 100.2,
+    "last_value_mae": 679.0,
+    "last_week_mae": 314.1,
+    "coverage80": 0.832,
+    "coverage80_busy": 0.708
+   },
+   "arrivals_24h": {
+    "mae": 139.6,
+    "last_value_mae": 204.6,
+    "last_week_mae": 314.2,
+    "coverage80": 0.808,
+    "coverage80_busy": 0.67
+   }
+  },
+  "te7004_base": {
+   "crowd": {
+    "macro_f1": 0.9533,
+    "recall_high_crit": 0.9773,
+    "precision_high_crit": 0.9502,
+    "onset_recall": 0.8521,
+    "change_acc": 0.7926,
+    "early_recall": 0.8521,
+    "early_precision": 0.8121,
+    "early_f1": 0.8316,
+    "early_cases": 142,
+    "early_alarms": 149
+   },
+   "trend": {
+    "macro_f1": 0.9103,
+    "recall_high_crit": 0.9716,
+    "precision_high_crit": 0.9054,
+    "onset_recall": 0.8099,
+    "change_acc": 0.664,
+    "early_recall": 0.8099,
+    "early_precision": 0.6686,
+    "early_f1": 0.7325,
+    "early_cases": 142,
+    "early_alarms": 172
+   },
+   "persistence": {
+    "macro_f1": 0.8428,
+    "recall_high_crit": 0.8846,
+    "precision_high_crit": 0.8846,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 142,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     0,
+     0,
+     0
+    ],
+    "V-CS": [
+     3,
+     2,
+     2
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     0,
+     0,
+     0
+    ],
+    "V-GE": [
+     8,
+     8,
+     9
+    ],
+    "V-GN": [
+     163,
+     149,
+     184
+    ],
+    "V-GS": [
+     40,
+     32,
+     50
+    ],
+    "V-MT": [
+     522,
+     519,
+     524
+    ],
+    "V-PR": [
+     0,
+     0,
+     0
+    ],
+    "V-SA": [
+     495,
+     493,
+     497
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 29.4,
+    "last_value_mae": 113.1,
+    "last_week_mae": 291.3,
+    "coverage80": 0.819,
+    "coverage80_busy": 0.746
+   },
+   "occupancy_1h": {
+    "mae": 43.1,
+    "last_value_mae": 219.2,
+    "last_week_mae": 291.3,
+    "coverage80": 0.817,
+    "coverage80_busy": 0.748
+   },
+   "occupancy_3h": {
+    "mae": 86.2,
+    "last_value_mae": 589.4,
+    "last_week_mae": 291.4,
+    "coverage80": 0.805,
+    "coverage80_busy": 0.725
+   },
+   "occupancy_24h": {
+    "mae": 128.0,
+    "last_value_mae": 179.3,
+    "last_week_mae": 291.6,
+    "coverage80": 0.787,
+    "coverage80_busy": 0.681
+   },
+   "arrivals_30m": {
+    "mae": 39.2,
+    "last_value_mae": 128.8,
+    "last_week_mae": 297.6,
+    "coverage80": 0.822,
+    "coverage80_busy": 0.767
+   },
+   "arrivals_1h": {
+    "mae": 52.6,
+    "last_value_mae": 248.4,
+    "last_week_mae": 297.6,
+    "coverage80": 0.822,
+    "coverage80_busy": 0.769
+   },
+   "arrivals_3h": {
+    "mae": 94.7,
+    "last_value_mae": 660.5,
+    "last_week_mae": 297.7,
+    "coverage80": 0.811,
+    "coverage80_busy": 0.751
+   },
+   "arrivals_24h": {
+    "mae": 134.8,
+    "last_value_mae": 187.6,
+    "last_week_mae": 297.9,
+    "coverage80": 0.784,
+    "coverage80_busy": 0.711
+   }
+  },
+  "te7004_minus20": {
+   "crowd": {
+    "macro_f1": 0.9515,
+    "recall_high_crit": 0.9782,
+    "precision_high_crit": 0.9611,
+    "onset_recall": 0.8214,
+    "change_acc": 0.8202,
+    "early_recall": 0.8214,
+    "early_precision": 0.807,
+    "early_f1": 0.8142,
+    "early_cases": 168,
+    "early_alarms": 171
+   },
+   "trend": {
+    "macro_f1": 0.8952,
+    "recall_high_crit": 0.9644,
+    "precision_high_crit": 0.9121,
+    "onset_recall": 0.6548,
+    "change_acc": 0.6514,
+    "early_recall": 0.6548,
+    "early_precision": 0.5699,
+    "early_f1": 0.6094,
+    "early_cases": 168,
+    "early_alarms": 193
+   },
+   "persistence": {
+    "macro_f1": 0.8338,
+    "recall_high_crit": 0.9036,
+    "precision_high_crit": 0.9036,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 168,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     0,
+     0,
+     0
+    ],
+    "V-CS": [
+     2,
+     2,
+     2
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     0,
+     0,
+     0
+    ],
+    "V-GE": [
+     9,
+     9,
+     10
+    ],
+    "V-GN": [
+     152,
+     136,
+     167
+    ],
+    "V-GS": [
+     66,
+     52,
+     68
+    ],
+    "V-MT": [
+     765,
+     760,
+     771
+    ],
+    "V-PR": [
+     9,
+     9,
+     11
+    ],
+    "V-SA": [
+     740,
+     737,
+     745
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 30.0,
+    "last_value_mae": 110.4,
+    "last_week_mae": 295.2,
+    "coverage80": 0.761,
+    "coverage80_busy": 0.752
+   },
+   "occupancy_1h": {
+    "mae": 44.5,
+    "last_value_mae": 213.4,
+    "last_week_mae": 295.2,
+    "coverage80": 0.758,
+    "coverage80_busy": 0.765
+   },
+   "occupancy_3h": {
+    "mae": 89.7,
+    "last_value_mae": 571.9,
+    "last_week_mae": 295.3,
+    "coverage80": 0.761,
+    "coverage80_busy": 0.784
+   },
+   "occupancy_24h": {
+    "mae": 129.0,
+    "last_value_mae": 181.3,
+    "last_week_mae": 295.5,
+    "coverage80": 0.76,
+    "coverage80_busy": 0.753
+   },
+   "arrivals_30m": {
+    "mae": 40.1,
+    "last_value_mae": 124.9,
+    "last_week_mae": 295.8,
+    "coverage80": 0.766,
+    "coverage80_busy": 0.784
+   },
+   "arrivals_1h": {
+    "mae": 54.8,
+    "last_value_mae": 239.7,
+    "last_week_mae": 295.8,
+    "coverage80": 0.766,
+    "coverage80_busy": 0.797
+   },
+   "arrivals_3h": {
+    "mae": 97.5,
+    "last_value_mae": 634.3,
+    "last_week_mae": 295.9,
+    "coverage80": 0.77,
+    "coverage80_busy": 0.806
+   },
+   "arrivals_24h": {
+    "mae": 133.8,
+    "last_value_mae": 186.2,
+    "last_week_mae": 296.1,
+    "coverage80": 0.766,
+    "coverage80_busy": 0.786
+   }
+  },
+  "te7004_plus20": {
+   "crowd": {
+    "macro_f1": 0.9558,
+    "recall_high_crit": 0.9765,
+    "precision_high_crit": 0.9427,
+    "onset_recall": 0.8598,
+    "change_acc": 0.8036,
+    "early_recall": 0.8598,
+    "early_precision": 0.8214,
+    "early_f1": 0.8402,
+    "early_cases": 107,
+    "early_alarms": 112
+   },
+   "trend": {
+    "macro_f1": 0.9271,
+    "recall_high_crit": 0.9765,
+    "precision_high_crit": 0.9059,
+    "onset_recall": 0.8411,
+    "change_acc": 0.7115,
+    "early_recall": 0.8411,
+    "early_precision": 0.6923,
+    "early_f1": 0.7595,
+    "early_cases": 107,
+    "early_alarms": 130
+   },
+   "persistence": {
+    "macro_f1": 0.8563,
+    "recall_high_crit": 0.8676,
+    "precision_high_crit": 0.8676,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 107,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     0,
+     0,
+     0
+    ],
+    "V-CS": [
+     3,
+     1,
+     2
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     0,
+     0,
+     0
+    ],
+    "V-GE": [
+     7,
+     6,
+     7
+    ],
+    "V-GN": [
+     100,
+     91,
+     119
+    ],
+    "V-GS": [
+     28,
+     27,
+     31
+    ],
+    "V-MT": [
+     353,
+     348,
+     351
+    ],
+    "V-PR": [
+     0,
+     0,
+     0
+    ],
+    "V-SA": [
+     317,
+     316,
+     327
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 29.4,
+    "last_value_mae": 113.8,
+    "last_week_mae": 286.9,
+    "coverage80": 0.861,
+    "coverage80_busy": 0.732
+   },
+   "occupancy_1h": {
+    "mae": 43.0,
+    "last_value_mae": 221.0,
+    "last_week_mae": 286.9,
+    "coverage80": 0.855,
+    "coverage80_busy": 0.727
+   },
+   "occupancy_3h": {
+    "mae": 87.1,
+    "last_value_mae": 594.9,
+    "last_week_mae": 287.0,
+    "coverage80": 0.837,
+    "coverage80_busy": 0.69
+   },
+   "occupancy_24h": {
+    "mae": 128.6,
+    "last_value_mae": 176.9,
+    "last_week_mae": 287.2,
+    "coverage80": 0.813,
+    "coverage80_busy": 0.638
+   },
+   "arrivals_30m": {
+    "mae": 39.1,
+    "last_value_mae": 130.7,
+    "last_week_mae": 298.0,
+    "coverage80": 0.861,
+    "coverage80_busy": 0.783
+   },
+   "arrivals_1h": {
+    "mae": 52.6,
+    "last_value_mae": 252.8,
+    "last_week_mae": 298.0,
+    "coverage80": 0.855,
+    "coverage80_busy": 0.768
+   },
+   "arrivals_3h": {
+    "mae": 97.1,
+    "last_value_mae": 673.9,
+    "last_week_mae": 298.1,
+    "coverage80": 0.832,
+    "coverage80_busy": 0.735
+   },
+   "arrivals_24h": {
+    "mae": 137.6,
+    "last_value_mae": 188.5,
+    "last_week_mae": 298.3,
+    "coverage80": 0.801,
+    "coverage80_busy": 0.697
+   }
+  },
+  "te7005_base": {
+   "crowd": {
+    "macro_f1": 0.9579,
+    "recall_high_crit": 0.9752,
+    "precision_high_crit": 0.945,
+    "onset_recall": 0.8627,
+    "change_acc": 0.7871,
+    "early_recall": 0.8627,
+    "early_precision": 0.8148,
+    "early_f1": 0.8381,
+    "early_cases": 153,
+    "early_alarms": 162
+   },
+   "trend": {
+    "macro_f1": 0.9098,
+    "recall_high_crit": 0.968,
+    "precision_high_crit": 0.8963,
+    "onset_recall": 0.7843,
+    "change_acc": 0.6545,
+    "early_recall": 0.7843,
+    "early_precision": 0.6383,
+    "early_f1": 0.7038,
+    "early_cases": 153,
+    "early_alarms": 188
+   },
+   "persistence": {
+    "macro_f1": 0.8463,
+    "recall_high_crit": 0.8776,
+    "precision_high_crit": 0.8776,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 153,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     0,
+     0,
+     0
+    ],
+    "V-CS": [
+     0,
+     0,
+     0
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     0,
+     0,
+     0
+    ],
+    "V-GE": [
+     0,
+     0,
+     0
+    ],
+    "V-GN": [
+     183,
+     166,
+     198
+    ],
+    "V-GS": [
+     40,
+     33,
+     43
+    ],
+    "V-MT": [
+     521,
+     521,
+     538
+    ],
+    "V-PR": [
+     6,
+     6,
+     7
+    ],
+    "V-SA": [
+     500,
+     493,
+     504
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 29.5,
+    "last_value_mae": 114.3,
+    "last_week_mae": 293.9,
+    "coverage80": 0.822,
+    "coverage80_busy": 0.741
+   },
+   "occupancy_1h": {
+    "mae": 43.4,
+    "last_value_mae": 221.5,
+    "last_week_mae": 293.9,
+    "coverage80": 0.822,
+    "coverage80_busy": 0.735
+   },
+   "occupancy_3h": {
+    "mae": 87.4,
+    "last_value_mae": 596.6,
+    "last_week_mae": 294.0,
+    "coverage80": 0.816,
+    "coverage80_busy": 0.705
+   },
+   "occupancy_24h": {
+    "mae": 124.4,
+    "last_value_mae": 181.9,
+    "last_week_mae": 294.3,
+    "coverage80": 0.813,
+    "coverage80_busy": 0.661
+   },
+   "arrivals_30m": {
+    "mae": 39.5,
+    "last_value_mae": 129.7,
+    "last_week_mae": 297.5,
+    "coverage80": 0.823,
+    "coverage80_busy": 0.768
+   },
+   "arrivals_1h": {
+    "mae": 53.2,
+    "last_value_mae": 250.4,
+    "last_week_mae": 297.5,
+    "coverage80": 0.829,
+    "coverage80_busy": 0.761
+   },
+   "arrivals_3h": {
+    "mae": 96.2,
+    "last_value_mae": 667.0,
+    "last_week_mae": 297.5,
+    "coverage80": 0.825,
+    "coverage80_busy": 0.728
+   },
+   "arrivals_24h": {
+    "mae": 131.1,
+    "last_value_mae": 190.2,
+    "last_week_mae": 297.9,
+    "coverage80": 0.814,
+    "coverage80_busy": 0.695
+   }
+  },
+  "te7005_minus20": {
+   "crowd": {
+    "macro_f1": 0.9535,
+    "recall_high_crit": 0.9763,
+    "precision_high_crit": 0.9517,
+    "onset_recall": 0.8085,
+    "change_acc": 0.8046,
+    "early_recall": 0.8085,
+    "early_precision": 0.7716,
+    "early_f1": 0.7896,
+    "early_cases": 188,
+    "early_alarms": 197
+   },
+   "trend": {
+    "macro_f1": 0.9,
+    "recall_high_crit": 0.9709,
+    "precision_high_crit": 0.9042,
+    "onset_recall": 0.734,
+    "change_acc": 0.646,
+    "early_recall": 0.734,
+    "early_precision": 0.5656,
+    "early_f1": 0.6389,
+    "early_cases": 188,
+    "early_alarms": 244
+   },
+   "persistence": {
+    "macro_f1": 0.8414,
+    "recall_high_crit": 0.8988,
+    "precision_high_crit": 0.8988,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 188,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     0,
+     0,
+     0
+    ],
+    "V-CS": [
+     0,
+     0,
+     0
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     4,
+     3,
+     3
+    ],
+    "V-GE": [
+     0,
+     0,
+     0
+    ],
+    "V-GN": [
+     181,
+     160,
+     202
+    ],
+    "V-GS": [
+     62,
+     53,
+     80
+    ],
+    "V-MT": [
+     806,
+     799,
+     810
+    ],
+    "V-PR": [
+     18,
+     17,
+     19
+    ],
+    "V-SA": [
+     786,
+     781,
+     791
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 30.1,
+    "last_value_mae": 111.4,
+    "last_week_mae": 299.8,
+    "coverage80": 0.764,
+    "coverage80_busy": 0.752
+   },
+   "occupancy_1h": {
+    "mae": 44.9,
+    "last_value_mae": 215.4,
+    "last_week_mae": 299.8,
+    "coverage80": 0.764,
+    "coverage80_busy": 0.755
+   },
+   "occupancy_3h": {
+    "mae": 90.9,
+    "last_value_mae": 578.0,
+    "last_week_mae": 299.9,
+    "coverage80": 0.774,
+    "coverage80_busy": 0.758
+   },
+   "occupancy_24h": {
+    "mae": 127.1,
+    "last_value_mae": 184.7,
+    "last_week_mae": 300.2,
+    "coverage80": 0.787,
+    "coverage80_busy": 0.738
+   },
+   "arrivals_30m": {
+    "mae": 40.4,
+    "last_value_mae": 125.6,
+    "last_week_mae": 297.9,
+    "coverage80": 0.764,
+    "coverage80_busy": 0.773
+   },
+   "arrivals_1h": {
+    "mae": 55.3,
+    "last_value_mae": 241.5,
+    "last_week_mae": 297.9,
+    "coverage80": 0.772,
+    "coverage80_busy": 0.78
+   },
+   "arrivals_3h": {
+    "mae": 98.9,
+    "last_value_mae": 639.9,
+    "last_week_mae": 298.0,
+    "coverage80": 0.787,
+    "coverage80_busy": 0.776
+   },
+   "arrivals_24h": {
+    "mae": 131.2,
+    "last_value_mae": 188.8,
+    "last_week_mae": 298.3,
+    "coverage80": 0.8,
+    "coverage80_busy": 0.775
+   }
+  },
+  "te7005_plus20": {
+   "crowd": {
+    "macro_f1": 0.9476,
+    "recall_high_crit": 0.9694,
+    "precision_high_crit": 0.9372,
+    "onset_recall": 0.8396,
+    "change_acc": 0.7729,
+    "early_recall": 0.8396,
+    "early_precision": 0.8018,
+    "early_f1": 0.8203,
+    "early_cases": 106,
+    "early_alarms": 111
+   },
+   "trend": {
+    "macro_f1": 0.9254,
+    "recall_high_crit": 0.9732,
+    "precision_high_crit": 0.902,
+    "onset_recall": 0.8491,
+    "change_acc": 0.7012,
+    "early_recall": 0.8491,
+    "early_precision": 0.7143,
+    "early_f1": 0.7759,
+    "early_cases": 106,
+    "early_alarms": 126
+   },
+   "persistence": {
+    "macro_f1": 0.85,
+    "recall_high_crit": 0.865,
+    "precision_high_crit": 0.865,
+    "onset_recall": 0.0,
+    "change_acc": 0.0,
+    "early_recall": 0.0,
+    "early_precision": 0.0,
+    "early_f1": 0.0,
+    "early_cases": 106,
+    "early_alarms": 0
+   },
+   "zones": {
+    "V-CN": [
+     0,
+     0,
+     0
+    ],
+    "V-CS": [
+     0,
+     0,
+     0
+    ],
+    "V-ES": [
+     0,
+     0,
+     0
+    ],
+    "V-EW": [
+     0,
+     0,
+     0
+    ],
+    "V-GE": [
+     0,
+     0,
+     0
+    ],
+    "V-GN": [
+     112,
+     103,
+     127
+    ],
+    "V-GS": [
+     17,
+     14,
+     22
+    ],
+    "V-MT": [
+     346,
+     340,
+     351
+    ],
+    "V-PR": [
+     1,
+     0,
+     0
+    ],
+    "V-SA": [
+     309,
+     304,
+     312
+    ]
+   },
+   "occupancy_30m": {
+    "mae": 29.7,
+    "last_value_mae": 115.0,
+    "last_week_mae": 287.4,
+    "coverage80": 0.863,
+    "coverage80_busy": 0.732
+   },
+   "occupancy_1h": {
+    "mae": 43.4,
+    "last_value_mae": 223.4,
+    "last_week_mae": 287.5,
+    "coverage80": 0.858,
+    "coverage80_busy": 0.717
+   },
+   "occupancy_3h": {
+    "mae": 87.5,
+    "last_value_mae": 601.7,
+    "last_week_mae": 287.5,
+    "coverage80": 0.845,
+    "coverage80_busy": 0.673
+   },
+   "occupancy_24h": {
+    "mae": 124.7,
+    "last_value_mae": 179.5,
+    "last_week_mae": 287.8,
+    "coverage80": 0.834,
+    "coverage80_busy": 0.607
+   },
+   "arrivals_30m": {
+    "mae": 39.6,
+    "last_value_mae": 131.7,
+    "last_week_mae": 296.9,
+    "coverage80": 0.86,
+    "coverage80_busy": 0.78
+   },
+   "arrivals_1h": {
+    "mae": 53.4,
+    "last_value_mae": 254.8,
+    "last_week_mae": 296.9,
+    "coverage80": 0.858,
+    "coverage80_busy": 0.756
+   },
+   "arrivals_3h": {
+    "mae": 98.5,
+    "last_value_mae": 680.9,
+    "last_week_mae": 296.9,
+    "coverage80": 0.842,
+    "coverage80_busy": 0.706
+   },
+   "arrivals_24h": {
+    "mae": 133.8,
+    "last_value_mae": 191.2,
+    "last_week_mae": 297.2,
+    "coverage80": 0.826,
+    "coverage80_busy": 0.66
+   }
+  }
+ }
+}

@@ -1,208 +1,359 @@
 [
  {
-  "id": "crowd_30m-1.0.0",
+  "id": "crowd_30m-3.0.0",
   "task": "crowd_30m",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "status": "active",
-  "artifact": "runs/xgboost.joblib",
+  "artifact": "runs/v3/crowd.ubj",
   "data_version": "e183afa3458a",
-  "trained_on": "2024",
-  "trained_at": "2026-12-30T22:58:49+00:00",
-  "hyperparameters": {
-   "n_estimators": 200,
-   "max_depth": 4,
-   "learning_rate": 0.08
-  },
+  "trained_on": "2024، عالم الأساس و10 عوالم متنوعة",
   "test_2026": {
-   "macro_f1": 0.9335,
-   "recall_high_crit": 0.9759,
-   "precision_high_crit": 0.9389,
-   "onset_recall": 0.8531,
-   "change_acc": 0.6841
+   "base": {
+    "macro_f1": 0.9554,
+    "recall_high_crit": 0.9752,
+    "precision_high_crit": 0.9516,
+    "onset_recall": 0.8459,
+    "change_acc": 0.7946,
+    "early_recall": 0.8459,
+    "early_precision": 0.8231,
+    "early_f1": 0.8341,
+    "early_cases": 145.6,
+    "early_alarms": 149.8
+   },
+   "minus20": {
+    "macro_f1": 0.9537,
+    "recall_high_crit": 0.974,
+    "precision_high_crit": 0.962,
+    "onset_recall": 0.8031,
+    "change_acc": 0.8082,
+    "early_recall": 0.8031,
+    "early_precision": 0.814,
+    "early_f1": 0.8081,
+    "early_cases": 176.8,
+    "early_alarms": 174.8
+   },
+   "plus20": {
+    "macro_f1": 0.9514,
+    "recall_high_crit": 0.9752,
+    "precision_high_crit": 0.9392,
+    "onset_recall": 0.8578,
+    "change_acc": 0.7966,
+    "early_recall": 0.8578,
+    "early_precision": 0.7868,
+    "early_f1": 0.8193,
+    "early_cases": 104.4,
+    "early_alarms": 113.8
+   }
+  },
+  "sha256": "5ea3b3e3b9f8ffa06704748a73467f1ab939550214f47cf0f21eb6ab383b6d14",
+  "hyperparameters": {
+   "n_estimators": 400,
+   "max_depth": 6,
+   "learning_rate": 0.06
   }
  },
  {
-  "id": "occupancy_30m-1.0.0",
+  "id": "occupancy_30m-3.0.0",
   "task": "occupancy_30m",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "status": "active",
-  "artifact": "runs/demand_xgboost_30m.joblib",
+  "artifact": "runs/v3/occupancy_30m.ubj",
   "data_version": "e183afa3458a",
-  "trained_on": "2024",
-  "trained_at": "2026-12-30T22:59:02+00:00",
-  "hyperparameters": {
-   "n_estimators": 300,
-   "max_depth": 8,
-   "learning_rate": 0.08
-  },
+  "trained_on": "2024، عالم الأساس و10 عوالم متنوعة",
   "test_2026": {
-   "mae": 30.39,
-   "rmse": 81.31,
-   "wape": 0.0278,
-   "r2": 0.9985,
-   "last_value_mae": 113.25,
-   "coverage80": 0.8
+   "base": {
+    "mae": 29.4,
+    "last_value_mae": 113.3,
+    "last_week_mae": 302.34,
+    "coverage80": 0.8218,
+    "coverage80_busy": 0.7422
+   },
+   "minus20": {
+    "mae": 30.22,
+    "last_value_mae": 110.66,
+    "last_week_mae": 307.08,
+    "coverage80": 0.7614,
+    "coverage80_busy": 0.7466
+   },
+   "plus20": {
+    "mae": 29.64,
+    "last_value_mae": 114.12,
+    "last_week_mae": 297.08,
+    "coverage80": 0.8622,
+    "coverage80_busy": 0.7316
+   }
+  },
+  "sha256": "72fc5626ceb7df4687168ed9652d7def85ad90d4641fc82041f4e9a0e5657cda",
+  "hyperparameters": {
+   "n_estimators": 350,
+   "max_depth": 7,
+   "learning_rate": 0.08
   }
  },
  {
-  "id": "occupancy_1h-1.0.0",
+  "id": "occupancy_1h-3.0.0",
   "task": "occupancy_1h",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "status": "active",
-  "artifact": "runs/demand_xgboost_1h.joblib",
+  "artifact": "runs/v3/occupancy_1h.ubj",
   "data_version": "e183afa3458a",
-  "trained_on": "2024",
-  "trained_at": "2026-12-30T22:59:08+00:00",
-  "hyperparameters": {
-   "n_estimators": 300,
-   "max_depth": 8,
-   "learning_rate": 0.08
-  },
+  "trained_on": "2024، عالم الأساس و10 عوالم متنوعة",
   "test_2026": {
-   "mae": 47.92,
-   "rmse": 183.53,
-   "wape": 0.0438,
-   "r2": 0.9926,
-   "last_value_mae": 219.47,
-   "coverage80": 0.795
+   "base": {
+    "mae": 43.26,
+    "last_value_mae": 219.6,
+    "last_week_mae": 302.34,
+    "coverage80": 0.82,
+    "coverage80_busy": 0.7372
+   },
+   "minus20": {
+    "mae": 44.94,
+    "last_value_mae": 213.82,
+    "last_week_mae": 307.08,
+    "coverage80": 0.761,
+    "coverage80_busy": 0.7532
+   },
+   "plus20": {
+    "mae": 43.36,
+    "last_value_mae": 221.64,
+    "last_week_mae": 297.12,
+    "coverage80": 0.8572,
+    "coverage80_busy": 0.7208
+   }
+  },
+  "sha256": "92ab7a627f645428863cf754ad459840d0000b3732ad24e9310196234f53a921",
+  "hyperparameters": {
+   "n_estimators": 350,
+   "max_depth": 7,
+   "learning_rate": 0.08
   }
  },
  {
-  "id": "occupancy_3h-1.0.0",
+  "id": "occupancy_3h-3.0.0",
   "task": "occupancy_3h",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "status": "active",
-  "artifact": "runs/demand_xgboost_3h.joblib",
+  "artifact": "runs/v3/occupancy_3h.ubj",
   "data_version": "e183afa3458a",
-  "trained_on": "2024",
-  "trained_at": "2026-12-30T22:59:13+00:00",
-  "hyperparameters": {
-   "n_estimators": 300,
-   "max_depth": 8,
-   "learning_rate": 0.08
-  },
+  "trained_on": "2024، عالم الأساس و10 عوالم متنوعة",
   "test_2026": {
-   "mae": 101.17,
-   "rmse": 449.19,
-   "wape": 0.0925,
-   "r2": 0.9556,
-   "last_value_mae": 589.56,
-   "coverage80": 0.787
+   "base": {
+    "mae": 89.04,
+    "last_value_mae": 590.58,
+    "last_week_mae": 302.44,
+    "coverage80": 0.8106,
+    "coverage80_busy": 0.7076
+   },
+   "minus20": {
+    "mae": 93.5,
+    "last_value_mae": 572.66,
+    "last_week_mae": 307.18,
+    "coverage80": 0.767,
+    "coverage80_busy": 0.7586
+   },
+   "plus20": {
+    "mae": 89.0,
+    "last_value_mae": 596.38,
+    "last_week_mae": 297.16,
+    "coverage80": 0.8412,
+    "coverage80_busy": 0.675
+   }
+  },
+  "sha256": "b5e99e2dea73db90314b2e4d8e008421d80e89aaf4c3c7ede263fd90fd75ecca",
+  "hyperparameters": {
+   "n_estimators": 350,
+   "max_depth": 7,
+   "learning_rate": 0.08
   }
  },
  {
-  "id": "occupancy_24h-1.0.0",
+  "id": "occupancy_24h-3.0.0",
   "task": "occupancy_24h",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "status": "active",
-  "artifact": "runs/demand_xgboost_24h.joblib",
+  "artifact": "runs/v3/occupancy_24h.ubj",
   "data_version": "e183afa3458a",
-  "trained_on": "2024",
-  "trained_at": "2026-12-30T22:59:19+00:00",
-  "hyperparameters": {
-   "n_estimators": 300,
-   "max_depth": 8,
-   "learning_rate": 0.08
-  },
+  "trained_on": "2024، عالم الأساس و10 عوالم متنوعة",
   "test_2026": {
-   "mae": 143.17,
-   "rmse": 613.61,
-   "wape": 0.1308,
-   "r2": 0.9173,
-   "last_value_mae": 189.28,
-   "coverage80": 0.791
+   "base": {
+    "mae": 130.6,
+    "last_value_mae": 187.38,
+    "last_week_mae": 302.78,
+    "coverage80": 0.798,
+    "coverage80_busy": 0.6566
+   },
+   "minus20": {
+    "mae": 133.0,
+    "last_value_mae": 189.92,
+    "last_week_mae": 307.58,
+    "coverage80": 0.7712,
+    "coverage80_busy": 0.7296
+   },
+   "plus20": {
+    "mae": 130.38,
+    "last_value_mae": 184.82,
+    "last_week_mae": 297.54,
+    "coverage80": 0.8232,
+    "coverage80_busy": 0.6094
+   }
+  },
+  "sha256": "8268604be5f689366f072a378a499c104af04927ebd2f513aa967d82c28b7170",
+  "hyperparameters": {
+   "n_estimators": 350,
+   "max_depth": 7,
+   "learning_rate": 0.08
   }
  },
  {
-  "id": "arrivals_30m-1.0.0",
+  "id": "arrivals_30m-3.0.0",
   "task": "arrivals_30m",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "status": "active",
-  "artifact": "runs/arrivals_xgboost_30m.joblib",
+  "artifact": "runs/v3/arrivals_30m.ubj",
   "data_version": "e183afa3458a",
-  "trained_on": "2024",
-  "trained_at": "2026-12-30T23:00:11+00:00",
-  "hyperparameters": {
-   "n_estimators": 300,
-   "max_depth": 8,
-   "learning_rate": 0.08
-  },
+  "trained_on": "2024، عالم الأساس و10 عوالم متنوعة",
   "test_2026": {
-   "mae": 41.0,
-   "rmse": 107.07,
-   "wape": 0.0344,
-   "r2": 0.9929,
-   "last_value_mae": 129.06,
-   "coverage80": 0.797
+   "base": {
+    "mae": 39.28,
+    "last_value_mae": 128.94,
+    "last_week_mae": 305.22,
+    "coverage80": 0.8228,
+    "coverage80_busy": 0.7666
+   },
+   "minus20": {
+    "mae": 40.36,
+    "last_value_mae": 125.0,
+    "last_week_mae": 304.68,
+    "coverage80": 0.7648,
+    "coverage80_busy": 0.7748
+   },
+   "plus20": {
+    "mae": 39.46,
+    "last_value_mae": 130.96,
+    "last_week_mae": 305.16,
+    "coverage80": 0.8602,
+    "coverage80_busy": 0.7788
+   }
+  },
+  "sha256": "0067739d93c874d7f3dbdc85746ff7521a5bbb9a778bee01f35f408433e63bea",
+  "hyperparameters": {
+   "n_estimators": 350,
+   "max_depth": 7,
+   "learning_rate": 0.08
   }
  },
  {
-  "id": "arrivals_1h-1.0.0",
+  "id": "arrivals_1h-3.0.0",
   "task": "arrivals_1h",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "status": "active",
-  "artifact": "runs/arrivals_xgboost_1h.joblib",
+  "artifact": "runs/v3/arrivals_1h.ubj",
   "data_version": "e183afa3458a",
-  "trained_on": "2024",
-  "trained_at": "2026-12-30T23:00:16+00:00",
-  "hyperparameters": {
-   "n_estimators": 300,
-   "max_depth": 8,
-   "learning_rate": 0.08
-  },
+  "trained_on": "2024، عالم الأساس و10 عوالم متنوعة",
   "test_2026": {
-   "mae": 66.19,
-   "rmse": 191.89,
-   "wape": 0.0555,
-   "r2": 0.9772,
-   "last_value_mae": 248.7,
-   "coverage80": 0.79
+   "base": {
+    "mae": 53.02,
+    "last_value_mae": 248.62,
+    "last_week_mae": 305.22,
+    "coverage80": 0.8258,
+    "coverage80_busy": 0.762
+   },
+   "minus20": {
+    "mae": 55.3,
+    "last_value_mae": 240.04,
+    "last_week_mae": 304.68,
+    "coverage80": 0.7686,
+    "coverage80_busy": 0.7792
+   },
+   "plus20": {
+    "mae": 53.36,
+    "last_value_mae": 253.22,
+    "last_week_mae": 305.16,
+    "coverage80": 0.8566,
+    "coverage80_busy": 0.7572
+   }
+  },
+  "sha256": "7a7113cff73c5379491284bef91ba15dc12e378753288bc74453727057528847",
+  "hyperparameters": {
+   "n_estimators": 350,
+   "max_depth": 7,
+   "learning_rate": 0.08
   }
  },
  {
-  "id": "arrivals_3h-1.0.0",
+  "id": "arrivals_3h-3.0.0",
   "task": "arrivals_3h",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "status": "active",
-  "artifact": "runs/arrivals_xgboost_3h.joblib",
+  "artifact": "runs/v3/arrivals_3h.ubj",
   "data_version": "e183afa3458a",
-  "trained_on": "2024",
-  "trained_at": "2026-12-30T23:00:22+00:00",
-  "hyperparameters": {
-   "n_estimators": 300,
-   "max_depth": 8,
-   "learning_rate": 0.08
-  },
+  "trained_on": "2024، عالم الأساس و10 عوالم متنوعة",
   "test_2026": {
-   "mae": 117.49,
-   "rmse": 346.68,
-   "wape": 0.0985,
-   "r2": 0.9256,
-   "last_value_mae": 660.21,
-   "coverage80": 0.786
+   "base": {
+    "mae": 97.56,
+    "last_value_mae": 661.1,
+    "last_week_mae": 305.3,
+    "coverage80": 0.817,
+    "coverage80_busy": 0.7304
+   },
+   "minus20": {
+    "mae": 101.14,
+    "last_value_mae": 634.84,
+    "last_week_mae": 304.78,
+    "coverage80": 0.7768,
+    "coverage80_busy": 0.7776
+   },
+   "plus20": {
+    "mae": 99.4,
+    "last_value_mae": 675.04,
+    "last_week_mae": 305.2,
+    "coverage80": 0.8362,
+    "coverage80_busy": 0.7118
+   }
+  },
+  "sha256": "72e241959b8d81a93ee17fbb408abe33b3f6b6304d7e072a183d992cd5545eac",
+  "hyperparameters": {
+   "n_estimators": 350,
+   "max_depth": 7,
+   "learning_rate": 0.08
   }
  },
  {
-  "id": "arrivals_24h-1.0.0",
+  "id": "arrivals_24h-3.0.0",
   "task": "arrivals_24h",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "status": "active",
-  "artifact": "runs/arrivals_xgboost_24h.joblib",
+  "artifact": "runs/v3/arrivals_24h.ubj",
   "data_version": "e183afa3458a",
-  "trained_on": "2024",
-  "trained_at": "2026-12-30T23:00:28+00:00",
-  "hyperparameters": {
-   "n_estimators": 300,
-   "max_depth": 8,
-   "learning_rate": 0.08
-  },
+  "trained_on": "2024، عالم الأساس و10 عوالم متنوعة",
   "test_2026": {
-   "mae": 156.21,
-   "rmse": 420.21,
-   "wape": 0.1309,
-   "r2": 0.8909,
-   "last_value_mae": 196.85,
-   "coverage80": 0.79
+   "base": {
+    "mae": 136.24,
+    "last_value_mae": 194.28,
+    "last_week_mae": 305.66,
+    "coverage80": 0.7968,
+    "coverage80_busy": 0.6892
+   },
+   "minus20": {
+    "mae": 136.12,
+    "last_value_mae": 193.24,
+    "last_week_mae": 305.12,
+    "coverage80": 0.7798,
+    "coverage80_busy": 0.7668
+   },
+   "plus20": {
+    "mae": 138.16,
+    "last_value_mae": 194.84,
+    "last_week_mae": 305.56,
+    "coverage80": 0.8128,
+    "coverage80_busy": 0.669
+   }
+  },
+  "sha256": "918d43157c1b307a6903774a0ae45f9e089f4e8f2ca7c01be7df2c74540ab4bd",
+  "hyperparameters": {
+   "n_estimators": 350,
+   "max_depth": 7,
+   "learning_rate": 0.08
   }
  }
 ]

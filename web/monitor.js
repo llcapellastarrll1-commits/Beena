@@ -31,13 +31,13 @@
   let play = false, pending = false, online = null, ticket = 0, state;
 
   function link(mode, text) { const e = $('.cc-link'); e.dataset.mode = mode; e.querySelector('span').textContent = text; e.querySelector('button').hidden = mode === 'live' || mode === 'wait'; }
-  const key = at => 'beena-map:' + at;
+  const key = at => 'beena-map-v2:' + at;
   const cached = at => { try { return JSON.parse(localStorage.getItem(key(at))); } catch (e) { return null; } };
 
   function paint(s) {
     state = s; twin.render(s);
     if (!twin.selected) twin.select([...s.zones].sort((a, b) => b.ratio - a.ratio)[0].id);
-    const now = z => z.level || (z.ratio >= 1 ? 'critical' : z.ratio >= .8 ? 'high' : z.ratio >= .5 ? 'medium' : 'low'), hot = l => l === 'high' || l === 'critical';
+    const now = z => z.level, hot = l => l === 'high' || l === 'critical';
     const has = s.zones.every(z => z.level_next), staff = s.zones.every(z => z.staff_available != null && z.staff_proposed != null);
     const need = s.static_deficit != null ? Math.round(s.optimized_deficit) : null;
     const kpi = [['الإشغال الكلي', n(s.zones.reduce((a, z) => a + z.occupancy, 0))],

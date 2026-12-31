@@ -29,7 +29,7 @@ def _(D, json, np, pd):
     balance = x.occupancy_start + x.external_in + x.transfer_in - x.transfer_out - x.external_out - x.occupancy
     nxt = x.groupby("zone_id")["level"].shift(-1)
     change = nxt.notna() & (nxt != x.level)
-    expected = pd.cut(x.ratio, [-1, .4, .65, .85, 99], labels=["low", "medium", "high", "critical"]).astype(str)
+    expected = pd.cut(x.ratio, [-1, *F.LEVEL_BOUNDS, 99], labels=F.LEVELS).astype(str)
     checks = {
         "flow_balance_errors": int((balance != 0).sum()),
         "level_vs_thresholds_mismatch": int((expected != x.level).sum()),

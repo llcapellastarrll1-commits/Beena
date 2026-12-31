@@ -2,7 +2,6 @@
 import json, os, re, urllib.request, urllib.error
 from functools import lru_cache
 from pathlib import Path
-import joblib
 import numpy as np
 import pandas as pd
 import anomaly, engine, intel
@@ -105,8 +104,8 @@ def explain_prediction(at, zone_id):
 
 def inspect_model_performance():
     read = lambda n: json.loads((HERE / "runs" / n).read_text())
-    return {"final_test": read("final_test.json"), "anomaly_new_seeds_5001_5003": read("anomaly_check.json"),
-            "anomaly_and_allocation": read("intel.json"), "synthetic": True}
+    return {"test_2026_new_seeds": read("v3/test.json")["summary"], "anomaly_new_seeds_5001_5003": read("anomaly_check.json"),
+            **read("v3/allocation.json"), "synthetic": True}
 
 AT = {"at": {"type": "string", "description": "وقت بصيغة 2026-03-14T22:00 على رأس نصف ساعة"}}
 ZONE = {"zone_id": {"type": "string", "enum": list(NAMES), "description": "؛ ".join(f"{k}={v}" for k, v in NAMES.items())}}
