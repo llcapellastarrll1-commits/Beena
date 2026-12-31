@@ -1,11 +1,11 @@
 """يبني web/engine.html: إعادة عرض يومين من 2026 بمخرجات المحركات."""
 import json, re, sys
 from pathlib import Path
-import joblib
 import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
+import anomaly
 import features as F
 import models_io
 import ops
@@ -14,9 +14,10 @@ web = Path(sys.argv[1])
 x = ops.prepare("data")
 x = x[x.ts.dt.year == 2026]
 proba = models_io.load(ops.RUNS / "xgboost.joblib").predict_proba(x[F.CROWD].to_numpy(float))
-x["pred"], x["conf"] = proba.argmax(1), proba.max(1)
-a = joblib.load(ops.RUNS / "anomaly.joblib")
-x["odd"] = ops.scores(x, a["forest"], a["mad"])[a["method"]] > a["threshold"]
+x["pred"] = proba.argmax(1)
+x["conf"] = [models_io.confidence(k, c) for k, c in zip(x.pred, proba.max(1))]
+x = x.sort_values(["zone_id", "ts"])
+x["odd"] = anomaly.detect(x, json.loads(anomaly.PARAMS.read_text()))[1]
 x["day"] = x.ts.dt.strftime("%Y-%m-%d")
 ram = x[x.is_ramadan == 1].assign(bad=lambda d: d.pred >= 2).groupby("day").bad.sum().idxmax()
 calm = x[(x.is_ramadan == 0) & x.odd].groupby("day").size().idxmax()
@@ -35,7 +36,14 @@ for label, day in [("يوم في رمضان", ram), ("يوم فيه حركة غ�
     days[f"{label} ({day})"] = slots
 zones = pd.read_csv("data/spatial_zones.csv")[["zone_id", "x_m", "y_m", "width_m", "height_m"]].values.tolist()
 links = pd.read_csv("data/zone_links.csv").query("to_zone != 'OUT'")[["from_zone", "to_zone"]].values.tolist()
-data = {"days": days, "zones": zones, "links": links, "ops": json.loads((ops.RUNS / "ops.json").read_text()),
+read = lambda n: json.loads((ops.RUNS / n).read_text())
+check = [v["new"] for v in read("anomaly_check.json").values()]
+alloc = read("intel.json")["allocation_2026_seed2028"]
+results = {"anomaly_test_2026": {"recall": float(np.mean([v["event_recall"] for v in check])),
+                                 "precision": float(np.mean([v["precision"] for v in check]))},
+           "optimizer_test_2026": {"static_deficit": alloc["static_deficit"],
+                                   "optimized_deficit": alloc["optimized_effective_deficit"]}}
+data = {"days": days, "zones": zones, "links": links, "ops": results,
         "final": json.loads((ops.RUNS / "final_test.json").read_text())}
 html = (Path(__file__).parent / "engine_template.html").read_text(encoding="utf-8")
 (web / "engine.html").write_text(html.replace("__DATA__", json.dumps(data, ensure_ascii=False)), encoding="utf-8")

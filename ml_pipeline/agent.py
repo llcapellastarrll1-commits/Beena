@@ -5,7 +5,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-import engine, intel, ops
+import anomaly, engine, intel
 from settings import load_env
 
 load_env()
@@ -49,31 +49,20 @@ def forecast_occupancy(at, horizon="30m", zone_id=None):
 def forecast_arrivals(at, horizon="30m", zone_id=None):
     return _forecast("arrivals", at, horizon, zone_id)
 
-def _anomaly_params():
-    """يقرأ معاملات الكاشف من JSON (محمول). النموذج المحفوظ مطلوب فقط لطريقة Isolation Forest."""
-    a = json.loads((HERE / "runs/anomaly_zone.json").read_text())
-    if a["method"] != "statistical":
-        a["forest"] = joblib.load(HERE / "runs/anomaly_zone.joblib")["forest"]
-    return a
-
 def detect_anomalies(at, zone_id=None):
-    a = _anomaly_params()
-    h = engine.history(at)
-    h["arr"] = h.external_in + h.transfer_in
-    g = h.groupby("zone_id")
-    h["net_rate"] = h.net_flow / h.effective_capacity
-    h["in_vs_week"] = (h.arr - g.arr.shift(336)) / h.effective_capacity
-    h["out_rate"] = (h.transfer_out + h.external_out) / (h.occupancy + 1)
-    h["vs_week"] = h.ratio - g.ratio.shift(336)
-    now = h[h.ts == pd.Timestamp(at)]
-    if a["method"] == "statistical":  # لا يحتاج نموذجاً محفوظاً: وسيط الانحراف لكل منطقة وعتبة فقط
-        score = (now.vs_week.abs() / now.zone_id.map(a["mad"])).to_numpy()
-    else:
-        score = ops.scores(now, a["forest"], pd.Series(a["mad"]))[a["method"]]
-    found = [{"zone_id": r.zone_id, "score": round(float(s), 2), "anomalous": bool(s > a["threshold"]),
-              "ratio_change_vs_last_week": round(float(r.vs_week), 3)} for r, s in zip(now.itertuples(), score)]
-    return {"input_time": str(at), "model_id": f"anomaly-zone-{a['method']}", "zones": only(found, zone_id),
-            "warning": "محرك تجريبي: دقته ضعيفة، راجع inspect_model_performance", "synthetic": True}
+    at = pd.Timestamp(at)
+    engine.history(at)  # يتحقق من الوقت ووجود 7 أيام على الأقل
+    raw = engine.store()[0]
+    h = raw[(raw.ts <= at) & (raw.ts > at - pd.Timedelta("15D"))].sort_values(["zone_id", "ts"], ignore_index=True)
+    params = json.loads(anomaly.PARAMS.read_text())
+    value, flag, cap = anomaly.detect(h, params)
+    ratio = h.occupancy / h.effective_capacity
+    change = ratio - ratio.groupby(h.zone_id).shift(336)
+    found = [{"zone_id": h.zone_id[i], "score": round(float(value[i]), 2), "anomalous": bool(flag[i]),
+              "capacity_changed": bool(cap[i]), "ratio_change_vs_last_week": round(float(change[i]), 3)}
+             for i in h.index[h.ts == at]]
+    return {"input_time": str(at), "model_id": "anomaly-zone-v2", "zones": only(found, zone_id),
+            "warning": "محرك تجريبي: نحو 7 من كل 10 إنذارات كاذبة، راجع inspect_model_performance", "synthetic": True}
 
 def get_zone_capacity(at, zone_id=None):
     r = at_resources(at)
@@ -116,7 +105,8 @@ def explain_prediction(at, zone_id):
 
 def inspect_model_performance():
     read = lambda n: json.loads((HERE / "runs" / n).read_text())
-    return {"final_test": read("final_test.json"), "anomaly_and_allocation": read("intel.json"), "synthetic": True}
+    return {"final_test": read("final_test.json"), "anomaly_new_seeds_5001_5003": read("anomaly_check.json"),
+            "anomaly_and_allocation": read("intel.json"), "synthetic": True}
 
 AT = {"at": {"type": "string", "description": "وقت بصيغة 2026-03-14T22:00 على رأس نصف ساعة"}}
 ZONE = {"zone_id": {"type": "string", "enum": list(NAMES), "description": "؛ ".join(f"{k}={v}" for k, v in NAMES.items())}}

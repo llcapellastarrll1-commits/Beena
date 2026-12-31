@@ -17,3 +17,19 @@ def load(path):
     model = cls()
     model.load_model(portable)
     return model
+
+
+SCALE = 100  # ثابت المقياس في النطاق النسبي (runs/intervals_rel.json)
+
+def bounds(pred, q):
+    """حدّا نطاق 80% من التوقع وكميتي الخطأ النسبي."""
+    return pred + q[0] * (pred + SCALE), pred + q[1] * (pred + SCALE)
+
+
+def confidence(level, raw):
+    """الثقة المعايرة للمستوى المتوقع (runs/confidence.json). لا تتجاوز 99%."""
+    import json
+    import numpy as np
+    maps = json.loads((Path(__file__).parent / "runs/confidence.json").read_text())
+    m = maps["high_critical" if level >= 2 else "low_medium"]
+    return float(min(np.interp(raw, m["x"], m["y"]), 0.99))

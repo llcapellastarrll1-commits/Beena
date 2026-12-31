@@ -35,9 +35,18 @@ if __name__ == "__main__":
     unittest.main()
 
 class AllocationTests(unittest.TestCase):
-    def test_never_exceeds_available(self):
-        import ops
-        got = ops.allocate(np.array([10, 2]), np.array([3, 5]), 8)
-        self.assertLessEqual(got.sum(), 8)
-        self.assertGreaterEqual(got[1], 0)
-        self.assertEqual(int(np.maximum(np.array([10, 2]) - got, 0).sum()), 4)
+    def test_moves_staff_without_creating_them(self):
+        import intel
+        heads, eff, _ = intel.allocate(np.array([10, 2]), np.array([3, 9]), np.array([[0.0, 3.0], [3.0, 0.0]]))
+        self.assertEqual(heads.sum(), 12)
+        self.assertGreaterEqual(heads[1], 2)
+        self.assertGreater(eff[0], 3)
+
+class AnomalyTests(unittest.TestCase):
+    def test_serving_matches_batch(self):
+        import json, agent, anomaly
+        x = anomaly.prepared(str(engine.DATA))
+        flag = anomaly.detect(x, json.loads(anomaly.PARAMS.read_text()))[1]
+        want = dict(zip(x.zone_id[x.ts == pd.Timestamp(AT)], flag[(x.ts == pd.Timestamp(AT)).to_numpy()]))
+        got = {z["zone_id"]: z["anomalous"] for z in agent.detect_anomalies(AT)["zones"]}
+        self.assertEqual(got, {k: bool(v) for k, v in want.items()})

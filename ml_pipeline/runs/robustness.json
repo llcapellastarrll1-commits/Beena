@@ -1,0 +1,710 @@
+{
+ "3001": {
+  "demand_factor": 1.0,
+  "crowd": {
+   "macro_f1": 0.9306,
+   "recall_high_crit": 0.9533,
+   "precision_high_crit": 0.946,
+   "onset_recall": 0.7867,
+   "change_acc": 0.6765
+  },
+  "persistence": {
+   "macro_f1": 0.8438,
+   "recall_high_crit": 0.8851,
+   "precision_high_crit": 0.8851,
+   "onset_recall": 0.0,
+   "change_acc": 0.0
+  },
+  "high_crit_share": 0.0075,
+  "by_zone": {
+   "V-CN": {
+    "high_crit_rows": 1,
+    "recall": 0.0
+   },
+   "V-CS": {
+    "high_crit_rows": 3,
+    "recall": 0.6667
+   },
+   "V-ES": {
+    "high_crit_rows": 1,
+    "recall": 0.0
+   },
+   "V-EW": {
+    "high_crit_rows": 7,
+    "recall": 0.0
+   },
+   "V-GE": {
+    "high_crit_rows": 8,
+    "recall": 0.375
+   },
+   "V-GN": {
+    "high_crit_rows": 156,
+    "recall": 0.8718
+   },
+   "V-GS": {
+    "high_crit_rows": 45,
+    "recall": 0.6667
+   },
+   "V-MT": {
+    "high_crit_rows": 551,
+    "recall": 0.9873
+   },
+   "V-PR": {
+    "high_crit_rows": 8,
+    "recall": 0.875
+   },
+   "V-SA": {
+    "high_crit_rows": 526,
+    "recall": 0.9943
+   }
+  },
+  "unseen_events": {
+   "gate_closure": {
+    "rows": 960,
+    "macro_f1": 1.0,
+    "recall_high_crit": NaN,
+    "precision_high_crit": NaN,
+    "onset_recall": NaN,
+    "change_acc": NaN
+   },
+   "compound": {
+    "rows": 960,
+    "macro_f1": 0.8074,
+    "recall_high_crit": 1.0,
+    "precision_high_crit": 0.5,
+    "onset_recall": 1.0,
+    "change_acc": 0.5227
+   }
+  },
+  "occupancy_30m": {
+   "mae": 30.8,
+   "last_value_mae": 113.84,
+   "coverage80": 0.8
+  },
+  "occupancy_1h": {
+   "mae": 48.74,
+   "last_value_mae": 220.69,
+   "coverage80": 0.794
+  },
+  "occupancy_3h": {
+   "mae": 105.73,
+   "last_value_mae": 594.58,
+   "coverage80": 0.789
+  },
+  "occupancy_24h": {
+   "mae": 149.23,
+   "last_value_mae": 197.36,
+   "coverage80": 0.786
+  },
+  "arrivals_30m": {
+   "mae": 41.34,
+   "last_value_mae": 129.36,
+   "coverage80": 0.798
+  },
+  "arrivals_1h": {
+   "mae": 67.08,
+   "last_value_mae": 249.61,
+   "coverage80": 0.79
+  },
+  "arrivals_3h": {
+   "mae": 121.34,
+   "last_value_mae": 665.47,
+   "coverage80": 0.786
+  },
+  "arrivals_24h": {
+   "mae": 164.49,
+   "last_value_mae": 204.47,
+   "coverage80": 0.78
+  }
+ },
+ "3002": {
+  "demand_factor": 1.0,
+  "crowd": {
+   "macro_f1": 0.9397,
+   "recall_high_crit": 0.9662,
+   "precision_high_crit": 0.9461,
+   "onset_recall": 0.8069,
+   "change_acc": 0.6752
+  },
+  "persistence": {
+   "macro_f1": 0.8497,
+   "recall_high_crit": 0.8859,
+   "precision_high_crit": 0.8859,
+   "onset_recall": 0.0,
+   "change_acc": 0.0
+  },
+  "high_crit_share": 0.0073,
+  "by_zone": {
+   "V-CN": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-CS": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-ES": {
+    "high_crit_rows": 14,
+    "recall": 0.6429
+   },
+   "V-EW": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-GE": {
+    "high_crit_rows": 3,
+    "recall": 0.0
+   },
+   "V-GN": {
+    "high_crit_rows": 148,
+    "recall": 0.9459
+   },
+   "V-GS": {
+    "high_crit_rows": 34,
+    "recall": 0.7941
+   },
+   "V-MT": {
+    "high_crit_rows": 555,
+    "recall": 0.9712
+   },
+   "V-PR": {
+    "high_crit_rows": 2,
+    "recall": 0.0
+   },
+   "V-SA": {
+    "high_crit_rows": 515,
+    "recall": 0.9961
+   }
+  },
+  "unseen_events": {
+   "gate_closure": {
+    "rows": 960,
+    "macro_f1": 0.4992,
+    "recall_high_crit": NaN,
+    "precision_high_crit": NaN,
+    "onset_recall": NaN,
+    "change_acc": NaN
+   },
+   "compound": {
+    "rows": 960,
+    "macro_f1": 0.5741,
+    "recall_high_crit": 0.0,
+    "precision_high_crit": 0.0,
+    "onset_recall": 0.0,
+    "change_acc": 0.5
+   }
+  },
+  "occupancy_30m": {
+   "mae": 30.72,
+   "last_value_mae": 113.16,
+   "coverage80": 0.802
+  },
+  "occupancy_1h": {
+   "mae": 49.84,
+   "last_value_mae": 219.3,
+   "coverage80": 0.796
+  },
+  "occupancy_3h": {
+   "mae": 104.59,
+   "last_value_mae": 588.89,
+   "coverage80": 0.795
+  },
+  "occupancy_24h": {
+   "mae": 144.0,
+   "last_value_mae": 199.64,
+   "coverage80": 0.798
+  },
+  "arrivals_30m": {
+   "mae": 41.75,
+   "last_value_mae": 128.95,
+   "coverage80": 0.798
+  },
+  "arrivals_1h": {
+   "mae": 68.01,
+   "last_value_mae": 248.59,
+   "coverage80": 0.795
+  },
+  "arrivals_3h": {
+   "mae": 119.79,
+   "last_value_mae": 660.29,
+   "coverage80": 0.793
+  },
+  "arrivals_24h": {
+   "mae": 158.46,
+   "last_value_mae": 206.6,
+   "coverage80": 0.792
+  }
+ },
+ "3003": {
+  "demand_factor": 1.0,
+  "crowd": {
+   "macro_f1": 0.9346,
+   "recall_high_crit": 0.9763,
+   "precision_high_crit": 0.9379,
+   "onset_recall": 0.8535,
+   "change_acc": 0.6799
+  },
+  "persistence": {
+   "macro_f1": 0.8426,
+   "recall_high_crit": 0.8762,
+   "precision_high_crit": 0.8762,
+   "onset_recall": 0.0,
+   "change_acc": 0.0
+  },
+  "high_crit_share": 0.0072,
+  "by_zone": {
+   "V-CN": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-CS": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-ES": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-EW": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-GE": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-GN": {
+    "high_crit_rows": 185,
+    "recall": 0.8973
+   },
+   "V-GS": {
+    "high_crit_rows": 34,
+    "recall": 0.7941
+   },
+   "V-MT": {
+    "high_crit_rows": 538,
+    "recall": 0.9944
+   },
+   "V-PR": {
+    "high_crit_rows": 2,
+    "recall": 0.5
+   },
+   "V-SA": {
+    "high_crit_rows": 509,
+    "recall": 1.0
+   }
+  },
+  "unseen_events": {
+   "gate_closure": {
+    "rows": 960,
+    "macro_f1": 0.6218,
+    "recall_high_crit": NaN,
+    "precision_high_crit": NaN,
+    "onset_recall": NaN,
+    "change_acc": 0.5
+   },
+   "compound": {
+    "rows": 960,
+    "macro_f1": 0.5958,
+    "recall_high_crit": 0.5,
+    "precision_high_crit": 0.3333,
+    "onset_recall": 0.0,
+    "change_acc": 0.5312
+   }
+  },
+  "occupancy_30m": {
+   "mae": 30.15,
+   "last_value_mae": 115.32,
+   "coverage80": 0.801
+  },
+  "occupancy_1h": {
+   "mae": 45.57,
+   "last_value_mae": 223.77,
+   "coverage80": 0.799
+  },
+  "occupancy_3h": {
+   "mae": 95.03,
+   "last_value_mae": 602.99,
+   "coverage80": 0.795
+  },
+  "occupancy_24h": {
+   "mae": 135.86,
+   "last_value_mae": 193.82,
+   "coverage80": 0.792
+  },
+  "arrivals_30m": {
+   "mae": 40.71,
+   "last_value_mae": 130.72,
+   "coverage80": 0.8
+  },
+  "arrivals_1h": {
+   "mae": 63.46,
+   "last_value_mae": 252.37,
+   "coverage80": 0.796
+  },
+  "arrivals_3h": {
+   "mae": 111.65,
+   "last_value_mae": 673.48,
+   "coverage80": 0.789
+  },
+  "arrivals_24h": {
+   "mae": 154.05,
+   "last_value_mae": 201.64,
+   "coverage80": 0.786
+  }
+ },
+ "3004": {
+  "demand_factor": 1.0,
+  "crowd": {
+   "macro_f1": 0.916,
+   "recall_high_crit": 0.9492,
+   "precision_high_crit": 0.9452,
+   "onset_recall": 0.7892,
+   "change_acc": 0.6711
+  },
+  "persistence": {
+   "macro_f1": 0.8331,
+   "recall_high_crit": 0.8813,
+   "precision_high_crit": 0.8813,
+   "onset_recall": 0.0,
+   "change_acc": 0.0
+  },
+  "high_crit_share": 0.008,
+  "by_zone": {
+   "V-CN": {
+    "high_crit_rows": 10,
+    "recall": 0.9
+   },
+   "V-CS": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-ES": {
+    "high_crit_rows": 7,
+    "recall": 0.1429
+   },
+   "V-EW": {
+    "high_crit_rows": 13,
+    "recall": 0.3077
+   },
+   "V-GE": {
+    "high_crit_rows": 15,
+    "recall": 0.4667
+   },
+   "V-GN": {
+    "high_crit_rows": 201,
+    "recall": 0.8607
+   },
+   "V-GS": {
+    "high_crit_rows": 42,
+    "recall": 0.7381
+   },
+   "V-MT": {
+    "high_crit_rows": 555,
+    "recall": 0.991
+   },
+   "V-PR": {
+    "high_crit_rows": 19,
+    "recall": 0.8947
+   },
+   "V-SA": {
+    "high_crit_rows": 537,
+    "recall": 0.9981
+   }
+  },
+  "unseen_events": {
+   "gate_closure": {
+    "rows": 960,
+    "macro_f1": 0.7068,
+    "recall_high_crit": 0.8966,
+    "precision_high_crit": 0.8966,
+    "onset_recall": 0.6,
+    "change_acc": 0.5909
+   },
+   "compound": {
+    "rows": 960,
+    "macro_f1": 0.6678,
+    "recall_high_crit": 0.631,
+    "precision_high_crit": 0.8833,
+    "onset_recall": 0.5,
+    "change_acc": 0.4754
+   }
+  },
+  "occupancy_30m": {
+   "mae": 31.6,
+   "last_value_mae": 114.73,
+   "coverage80": 0.801
+  },
+  "occupancy_1h": {
+   "mae": 49.16,
+   "last_value_mae": 222.47,
+   "coverage80": 0.797
+  },
+  "occupancy_3h": {
+   "mae": 103.81,
+   "last_value_mae": 598.56,
+   "coverage80": 0.792
+  },
+  "occupancy_24h": {
+   "mae": 146.34,
+   "last_value_mae": 201.29,
+   "coverage80": 0.79
+  },
+  "arrivals_30m": {
+   "mae": 42.3,
+   "last_value_mae": 130.14,
+   "coverage80": 0.799
+  },
+  "arrivals_1h": {
+   "mae": 66.88,
+   "last_value_mae": 251.1,
+   "coverage80": 0.796
+  },
+  "arrivals_3h": {
+   "mae": 118.76,
+   "last_value_mae": 667.7,
+   "coverage80": 0.788
+  },
+  "arrivals_24h": {
+   "mae": 159.16,
+   "last_value_mae": 207.57,
+   "coverage80": 0.784
+  }
+ },
+ "3005": {
+  "demand_factor": 1.0,
+  "crowd": {
+   "macro_f1": 0.9334,
+   "recall_high_crit": 0.971,
+   "precision_high_crit": 0.9443,
+   "onset_recall": 0.7935,
+   "change_acc": 0.6808
+  },
+  "persistence": {
+   "macro_f1": 0.8452,
+   "recall_high_crit": 0.8816,
+   "precision_high_crit": 0.8816,
+   "onset_recall": 0.0,
+   "change_acc": 0.0
+  },
+  "high_crit_share": 0.0075,
+  "by_zone": {
+   "V-CN": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-CS": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-ES": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-EW": {
+    "high_crit_rows": 1,
+    "recall": 0.0
+   },
+   "V-GE": {
+    "high_crit_rows": 2,
+    "recall": 0.0
+   },
+   "V-GN": {
+    "high_crit_rows": 158,
+    "recall": 0.8797
+   },
+   "V-GS": {
+    "high_crit_rows": 43,
+    "recall": 0.907
+   },
+   "V-MT": {
+    "high_crit_rows": 553,
+    "recall": 0.991
+   },
+   "V-PR": {
+    "high_crit_rows": 16,
+    "recall": 0.875
+   },
+   "V-SA": {
+    "high_crit_rows": 536,
+    "recall": 0.9907
+   }
+  },
+  "unseen_events": {
+   "gate_closure": {
+    "rows": 960,
+    "macro_f1": 0.499,
+    "recall_high_crit": NaN,
+    "precision_high_crit": NaN,
+    "onset_recall": NaN,
+    "change_acc": NaN
+   },
+   "compound": {
+    "rows": 960,
+    "macro_f1": 0.6615,
+    "recall_high_crit": 0.88,
+    "precision_high_crit": 0.8462,
+    "onset_recall": 0.5,
+    "change_acc": 0.5741
+   }
+  },
+  "occupancy_30m": {
+   "mae": 31.52,
+   "last_value_mae": 114.09,
+   "coverage80": 0.799
+  },
+  "occupancy_1h": {
+   "mae": 50.48,
+   "last_value_mae": 221.2,
+   "coverage80": 0.791
+  },
+  "occupancy_3h": {
+   "mae": 108.17,
+   "last_value_mae": 593.99,
+   "coverage80": 0.786
+  },
+  "occupancy_24h": {
+   "mae": 149.75,
+   "last_value_mae": 211.02,
+   "coverage80": 0.784
+  },
+  "arrivals_30m": {
+   "mae": 42.54,
+   "last_value_mae": 129.78,
+   "coverage80": 0.794
+  },
+  "arrivals_1h": {
+   "mae": 68.9,
+   "last_value_mae": 250.28,
+   "coverage80": 0.785
+  },
+  "arrivals_3h": {
+   "mae": 122.65,
+   "last_value_mae": 664.98,
+   "coverage80": 0.783
+  },
+  "arrivals_24h": {
+   "mae": 159.34,
+   "last_value_mae": 216.09,
+   "coverage80": 0.784
+  }
+ },
+ "3006": {
+  "demand_factor": 1.25,
+  "crowd": {
+   "macro_f1": 0.926,
+   "recall_high_crit": 0.9695,
+   "precision_high_crit": 0.9543,
+   "onset_recall": 0.8225,
+   "change_acc": 0.6932
+  },
+  "persistence": {
+   "macro_f1": 0.8405,
+   "recall_high_crit": 0.9008,
+   "precision_high_crit": 0.9008,
+   "onset_recall": 0.0,
+   "change_acc": 0.0
+  },
+  "high_crit_share": 0.0097,
+  "by_zone": {
+   "V-CN": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-CS": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-ES": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-EW": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-GE": {
+    "high_crit_rows": 0,
+    "recall": null
+   },
+   "V-GN": {
+    "high_crit_rows": 167,
+    "recall": 0.8982
+   },
+   "V-GS": {
+    "high_crit_rows": 56,
+    "recall": 0.6786
+   },
+   "V-MT": {
+    "high_crit_rows": 737,
+    "recall": 0.9959
+   },
+   "V-PR": {
+    "high_crit_rows": 13,
+    "recall": 1.0
+   },
+   "V-SA": {
+    "high_crit_rows": 730,
+    "recall": 0.9808
+   }
+  },
+  "unseen_events": {
+   "gate_closure": {
+    "rows": 960,
+    "macro_f1": 0.714,
+    "recall_high_crit": NaN,
+    "precision_high_crit": NaN,
+    "onset_recall": NaN,
+    "change_acc": 0.5
+   },
+   "compound": {
+    "rows": 960,
+    "macro_f1": 0.6673,
+    "recall_high_crit": 1.0,
+    "precision_high_crit": 0.8235,
+    "onset_recall": 1.0,
+    "change_acc": 0.5882
+   }
+  },
+  "occupancy_30m": {
+   "mae": 37.51,
+   "last_value_mae": 137.18,
+   "coverage80": 0.738
+  },
+  "occupancy_1h": {
+   "mae": 62.14,
+   "last_value_mae": 266.3,
+   "coverage80": 0.721
+  },
+  "occupancy_3h": {
+   "mae": 139.57,
+   "last_value_mae": 714.31,
+   "coverage80": 0.721
+  },
+  "occupancy_24h": {
+   "mae": 178.14,
+   "last_value_mae": 203.14,
+   "coverage80": 0.736
+  },
+  "arrivals_30m": {
+   "mae": 51.65,
+   "last_value_mae": 155.3,
+   "coverage80": 0.729
+  },
+  "arrivals_1h": {
+   "mae": 85.84,
+   "last_value_mae": 299.42,
+   "coverage80": 0.718
+  },
+  "arrivals_3h": {
+   "mae": 152.48,
+   "last_value_mae": 792.83,
+   "coverage80": 0.719
+  },
+  "arrivals_24h": {
+   "mae": 186.89,
+   "last_value_mae": 211.93,
+   "coverage80": 0.734
+  }
+ }
+}

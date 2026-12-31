@@ -72,7 +72,7 @@ def predict(task, at):
         for i, zone in enumerate(now.zone_id):
             k = int(proba[i].argmax())
             top = np.argsort(-np.abs(contrib[i, k, :-1]))[:3]
-            out["zones"].append({"zone_id": zone, "level": F.LEVELS[k], "confidence": round(float(proba[i, k]), 3),
+            out["zones"].append({"zone_id": zone, "level": F.LEVELS[k], "confidence": round(models_io.confidence(k, float(proba[i, k])), 3),
                 "probabilities": dict(zip(F.LEVELS, np.round(proba[i].astype(float), 4).tolist())),
                 "top_features": [{"name": F.CROWD[j], "effect": round(float(contrib[i, k, j]), 3)} for j in top]})
         return out
@@ -93,9 +93,9 @@ def predict(task, at):
         now[name] = now.zone_id.map(ref)
     cols = list(dict.fromkeys(F.CROWD + ["arrivals", "same_day", "same_week"] + [f"t_{c}" for c in D.CAL]))
     pred = np.clip(model.predict(now[cols]), 0, None)
-    q = json.loads((HERE / "runs/intervals.json").read_text())[task]
+    q = json.loads((HERE / "runs/intervals_rel.json").read_text())[task]
     out.update(target_time=str(when), zones=[{"zone_id": z, "expected": round(float(p), 1),
-        "interval80": [round(max(float(p) + q[z][0], 0), 1), round(float(p) + q[z][1], 1)],
+        "interval80": [round(max(float(v), 0), 1) for v in models_io.bounds(float(p), q[z])],
         "capacity_ratio_now_capacity": round(float(p / c), 3) if target == "occupancy" else None}
         for z, p, c in zip(now.zone_id, pred, now.effective_capacity)])
     return out
