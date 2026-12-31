@@ -49,19 +49,33 @@ def active(task):
 def store():
     return F.load(str(DATA))
 
-def history(at):
+@lru_cache(maxsize=1)
+def table():
+    """خصائص كل الأوقات مرتبة بالوقت ثم المنطقة. كل خاصية تنظر للماضي فقط، والاختبار يقارنها بحساب من الماضي وحده."""
     x, links = store()
+    f = F.features(F.clean(x)[0], links)
+    f["arrivals"] = f.external_in + f.transfer_in
+    keep = list(dict.fromkeys(["ts", "zone_id", "occupancy", "arrivals", "effective_capacity", "slot"] + F.REL))
+    f = f[keep].sort_values(["ts", "zone_id"], ignore_index=True)
+    times = f.ts.drop_duplicates()
+    return f, dict(zip(times, times.index)), f.zone_id.nunique()
+
+def at_time(at):
+    """صفوف وقت واحد. يشترط 7 أيام من التاريخ قبله."""
+    f, where, n = table()
     at = pd.Timestamp(at)
-    past = x[(x.ts <= at) & (x.ts > at - pd.Timedelta(days=8))]
-    if past.ts.max() != at or past.ts.nunique() < 336:
+    if at not in where or where[at] < 335 * n:
         raise ValueError("needs a timestamp on the half hour with 7 days of history")
-    feats = F.features(F.clean(past)[0], links)
-    return feats.assign(arrivals=feats.external_in + feats.transfer_in)
+    return f.iloc[where[at]:where[at] + n]
+
+def block(at):
+    f, where, n = table()
+    return f.iloc[where[at]:where[at] + n] if at in where else None
 
 def predict(task, at):
     meta = active(task)
-    at, h = pd.Timestamp(at), history(at)
-    now = h[h.ts == at].sort_values("zone_id").copy()
+    at = pd.Timestamp(at)
+    now = at_time(at).copy()
     out = {"task": task, "model_id": meta["id"], "input_time": str(at),
            "predicted_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "synthetic": True}
     if task == "crowd_30m":
@@ -80,19 +94,14 @@ def predict(task, at):
     target, horizon = task.rsplit("_", 1)
     steps = F.HORIZONS[horizon]
     when = at + pd.Timedelta(minutes=30 * steps)
-    cal = store()[0].drop_duplicates("ts").set_index("ts")
-    if when not in cal.index:
+    future = block(when)   # يُقرأ منه التقويم فقط
+    if future is None:
         raise ValueError("no calendar row for the target time")
     for c in V.CAL:  # تقويم وقت الهدف معروف مسبقاً
-        if c in ("slot_sin", "slot_cos"):
-            fn = np.sin if c == "slot_sin" else np.cos
-            now[f"t_{c}"] = fn(2 * np.pi * cal.at[when, "slot"] / 48)
-        else:
-            now[f"t_{c}"] = cal.at[when, c]
+        now[f"t_{c}"] = future[c].iloc[0]
     now["arrivals_rel"] = now.arrivals / now.effective_capacity
     for name, back in [("same_day_rel", 48), ("same_week_rel", 336)]:
-        ref = h[h.ts == when - pd.Timedelta(minutes=30 * back)].set_index("zone_id")[target]
-        now[name] = now.zone_id.map(ref) / now.effective_capacity
+        now[name] = block(when - pd.Timedelta(minutes=30 * back))[target].to_numpy() / now.effective_capacity.to_numpy()
     pred = V.predict(target, horizon, now)
     lo, hi = V.bounds(target, horizon, now.zone_id, pred, now.effective_capacity.to_numpy())
     out.update(target_time=str(when), zones=[{"zone_id": z, "expected": round(float(p), 1),

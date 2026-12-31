@@ -1,0 +1,12 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بَيِّنَة | الدخول</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>*{box-sizing:border-box;margin:0}body{font-family:Tajawal,sans-serif;background:#F5F4EF;color:#14251F;min-height:100vh;display:grid;place-items:center;padding:20px}
+form{width:min(380px,100%);background:#fff;border:1px solid #E1E5E0;border-radius:6px 28px;padding:28px}h1{font-size:1.7rem;color:#263C32}
+p{color:#5C6B63;margin:6px 0 18px}label{display:block;margin-bottom:14px;font-weight:500}input{display:block;width:100%;font:inherit;padding:10px 14px;margin-top:6px;border:1px solid #B9CEC2;border-radius:4px 16px}
+button{width:100%;font:inherit;font-weight:700;padding:11px;border:0;border-radius:4px 16px;background:#263C32;color:#fff;cursor:pointer}button:disabled{opacity:.5}#err{color:#B4442E;margin:12px 0 0;min-height:1.5em}</style></head>
+<body><form id="login"><h1>بَيِّنَة</h1><p>مشروع تجريبي ببيانات محاكاة، وليس تابعاً لجهة حكومية.</p>
+<label>اسم المستخدم<input name="name" autocomplete="username" required maxlength="30" autofocus></label>
+<label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+<button>دخول</button><p id="err" role="alert"></p></form><script src="login.js"></script></body></html>

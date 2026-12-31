@@ -1,4 +1,4 @@
-"""يدرّب انحداراً موسمياً لوغاريتمياً ويكتب web/index.html. التشغيل: PYTHONPATH=src python web/build.py"""
+"""يدرّب انحداراً موسمياً لوغاريتمياً ويكتب web/index.html. التشغيل: PYTHONPATH=src python tools/build_site.py"""
 import json, numpy as np, pandas as pd
 from pathlib import Path
 from sklearn.linear_model import Ridge
@@ -37,6 +37,6 @@ for g,s in f.groupby("origin_group"):
 daily=df.groupby(["date","hijri_month"]).demand.sum().groupby("hijri_month").mean()
 data={"dates":[str(pd.Timestamp(d).date()) for d in dates],"groups":groups,"ref":ref,"months":[round(v) for v in daily],
  "val":score(2025),"test":score(2026),"per":cfg["pilgrims_per_staff"],"off":official.run(),"mon":json.loads((ROOT/"web/monitor.json").read_text())}
-t=(ROOT/"web/template.html").read_text(encoding="utf-8")
+t=(ROOT/"tools/template.html").read_text(encoding="utf-8")
 (ROOT/"web/index.html").write_text(t.replace("__DATA__",json.dumps(data)),encoding="utf-8")
 print(data["val"],data["test"])

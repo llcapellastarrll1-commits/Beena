@@ -2,10 +2,10 @@ import sys, unittest
 from pathlib import Path
 import numpy as np, pandas as pd
 ML = Path(__file__).resolve().parents[1] / "ml_pipeline"
-sys.path.insert(0, str(ML))
+sys.path[:0] = [str(Path(__file__).parent), str(ML)]
+from client import TestClient
 import engine, features as F, forecast as V
 from api import app
-from fastapi.testclient import TestClient
 
 AT = "2025-03-15 22:00"
 
@@ -19,6 +19,15 @@ class EngineTests(unittest.TestCase):
             want = V.predict("occupancy", h, rows)
             got = [z["expected"] for z in engine.predict(f"occupancy_{h}", AT)["zones"]]
             np.testing.assert_allclose(got, want, atol=0.06)
+
+    def test_batch_features_use_the_past_only(self):
+        """خصائص الجدول الكامل تطابق حساباً لا يرى إلا الماضي."""
+        x, links = engine.store()
+        for at in (AT, "2026-03-14 22:00", "2026-07-10 05:30"):
+            t = pd.Timestamp(at)
+            past = F.features(F.clean(x[(x.ts <= t) & (x.ts > t - pd.Timedelta("8D"))])[0], links)
+            want = past[past.ts == t].sort_values("zone_id")[F.REL].to_numpy(float)
+            np.testing.assert_allclose(engine.at_time(at)[F.REL].to_numpy(float), want, atol=1e-9)
 
     def test_crowd_api(self):
         r = TestClient(app).get("/predict/crowd_30m", params={"at": AT}).json()

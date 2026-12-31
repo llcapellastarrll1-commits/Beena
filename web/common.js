@@ -9,6 +9,13 @@
       : `<a href="index.html#${k}">${v}</a>`).join('') + '</nav></div>';
   document.querySelector('header nav a.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
+  // المستخدم الحالي. يظهر الخروج فقط عند تفعيل الدخول
+  window.ME = fetch('/auth/me').then(r => { if (r.status === 401) location.replace('login.html'); return r.ok ? r.json() : null; }).catch(() => null);
+  ME.then(u => { if (!u || u.local) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'logout'; b.textContent = `خروج (${u.name})`;
+    b.onclick = () => fetch('/auth/logout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }).finally(() => location.replace('login.html'));
+    document.querySelector('header .wrap').append(b); });
+
   window.BOT_SVG = `<svg class="ag-bot" aria-hidden="true" viewBox="0 0 110 120">
     <rect x="28" y="70" width="48" height="40" rx="10" fill="#263C32"/><path d="M42 88l7 7 13-14" fill="none" stroke="#C5A878" stroke-width="4"/>
     <g class="head"><line x1="52" y1="18" x2="52" y2="8" stroke="#263C32" stroke-width="3"/><circle cx="52" cy="7" r="4" fill="#C5A878"/>

@@ -2,10 +2,10 @@
 import os, sys, unittest
 from pathlib import Path
 from unittest import mock
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ml_pipeline"))
+sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).resolve().parents[1] / "ml_pipeline")]
+from client import TestClient
 import agent
 from api import app
-from fastapi.testclient import TestClient
 
 AT = "2026-03-14T22:00"
 

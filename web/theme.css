@@ -93,3 +93,8 @@ main.wrap:has(#monitor.on){max-width:1480px}
 @media(max-width:700px){.twin .tw-stage{overflow-x:visible}.twin svg,#cc-twin svg{min-width:0;min-height:0}.twin .tw-labels text{font-size:46px}
  #staff th,#staff td{padding:6px 3px;font-size:.82rem}#byn-bot{width:46px;left:6px;bottom:6px}
  header nav{-webkit-mask-image:linear-gradient(to right,transparent,#000 36px);mask-image:linear-gradient(to right,transparent,#000 36px)}}
+
+header .logout{font:inherit;font-size:.85rem;padding:6px 12px;border:1px solid #B9CEC2;border-radius:4px 14px;background:#fff;color:#263C32;cursor:pointer;white-space:nowrap}
+.cc-alerts .ack{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px;padding-inline-start:16px;font-size:.85rem;color:#5C6B63}
+.cc-alerts .ack button{all:unset;cursor:pointer;padding:5px 12px;border:1px solid #B9CEC2;border-radius:4px 14px;background:#fff;color:#263C32}
+.cc-alerts .ack button:focus-visible{outline:2px solid #C5A878}

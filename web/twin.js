@@ -51,7 +51,7 @@
       const flag = z.anomalous == null ? 'غير متاح' : z.anomalous ? 'حركة غير معتادة تستحق الفحص' : 'لا توجد حركة غير معتادة';
       const rows = [['مستوى الازدحام الآن', now ? LV[now][0] : 'غير متاح'],
         ['الإشغال (محاكى)', z.occupancy != null ? num(z.occupancy) + ' شخص' : Math.round(z.ratio * 100) + '٪ من السعة'],
-        ['الطاقة الاستيعابية', num(z.capacity)], ['الداخلون خلال 30 دقيقة', num(z.inflow)], ['الخارجون خلال 30 دقيقة', num(z.outflow)],
+        ['الطاقة الاستيعابية', num(z.capacity)], ...(z.density != null ? [['الكثافة (مساحة افتراضية)', z.density + ' شخص/م²']] : []), ['الداخلون خلال 30 دقيقة', num(z.inflow)], ['الخارجون خلال 30 دقيقة', num(z.outflow)],
         ['الموظفون المتاحون', num(z.staff_available)], ['الموظفون المطلوبون', num(z.staff_required)], ['المقترح بعد 30 دقيقة (يحسب التنقل)', num(z.staff_proposed)],
         ['التوقع بعد 30 دقيقة', !next ? 'غير متاح' : LV[next][0] + (z.expected != null ? `، نحو ${num(z.expected)}` : '') + (z.confidence != null ? ` (ثقة ${Math.round(z.confidence * 100)}٪)` : '')],
         ['الحالة', flag]];

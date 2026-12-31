@@ -23,14 +23,16 @@ def only(rows, zone):
 
 @lru_cache(maxsize=1)
 def resources():
-    return pd.read_csv(engine.DATA / "resources.csv", parse_dates=["ts"])
+    r = pd.read_csv(engine.DATA / "resources.csv", parse_dates=["ts"]).sort_values(["ts", "zone_id"], ignore_index=True)
+    return r, r.ts.to_numpy()
 
 def at_resources(at):
-    r = resources()
-    r = r[r.ts == pd.Timestamp(at)].sort_values("zone_id")
-    if r.empty:
+    r, times = resources()
+    t = np.datetime64(pd.Timestamp(at))
+    part = r.iloc[np.searchsorted(times, t):np.searchsorted(times, t, side="right")]
+    if part.empty:
         raise ValueError("لا توجد بيانات موارد لهذا الوقت")
-    return r
+    return part
 
 def predict_crowd(at, zone_id=None):
     r = engine.predict("crowd_30m", at)
@@ -48,19 +50,24 @@ def forecast_occupancy(at, horizon="30m", zone_id=None):
 def forecast_arrivals(at, horizon="30m", zone_id=None):
     return _forecast("arrivals", at, horizon, zone_id)
 
-def detect_anomalies(at, zone_id=None):
-    at = pd.Timestamp(at)
-    engine.history(at)  # يتحقق من الوقت ووجود 7 أيام على الأقل
-    raw = engine.store()[0]
-    h = raw[(raw.ts <= at) & (raw.ts > at - pd.Timedelta("15D"))].sort_values(["zone_id", "ts"], ignore_index=True)
-    params = json.loads(anomaly.PARAMS.read_text())
-    value, flag, cap = anomaly.detect(h, params)
+@lru_cache(maxsize=1)
+def anomaly_table():
+    """نتيجة الكاشف لكل الأوقات. يقارن بالأسبوعين السابقين فقط."""
+    h = engine.store()[0].sort_values(["zone_id", "ts"], ignore_index=True)
+    value, flag, cap = anomaly.detect(h, json.loads(anomaly.PARAMS.read_text()))
     ratio = h.occupancy / h.effective_capacity
-    change = ratio - ratio.groupby(h.zone_id).shift(336)
-    found = [{"zone_id": h.zone_id[i], "score": round(float(value[i]), 2), "anomalous": bool(flag[i]),
-              "capacity_changed": bool(cap[i]), "ratio_change_vs_last_week": round(float(change[i]), 3)}
-             for i in h.index[h.ts == at]]
-    return {"input_time": str(at), "model_id": "anomaly-zone-v2", "zones": only(found, zone_id),
+    out = pd.DataFrame({"ts": h.ts, "zone_id": h.zone_id, "score": value, "flag": flag, "cap": cap,
+                        "change": ratio - ratio.groupby(h.zone_id).shift(336)}).sort_values(["ts", "zone_id"], ignore_index=True)
+    return out, out.ts.to_numpy()
+
+def detect_anomalies(at, zone_id=None):
+    engine.at_time(at)  # يتحقق من الوقت ووجود 7 أيام على الأقل
+    h, times = anomaly_table()
+    t = np.datetime64(pd.Timestamp(at))
+    found = [{"zone_id": r.zone_id, "score": round(float(r.score), 2), "anomalous": bool(r.flag), "capacity_changed": bool(r.cap),
+              "ratio_change_vs_last_week": round(float(r.change), 3)}
+             for r in h.iloc[np.searchsorted(times, t):np.searchsorted(times, t, side="right")].itertuples()]
+    return {"input_time": str(pd.Timestamp(at)), "model_id": "anomaly-zone-v2", "zones": only(found, zone_id),
             "warning": "محرك تجريبي: نحو 7 من كل 10 إنذارات كاذبة، راجع inspect_model_performance", "synthetic": True}
 
 def get_zone_capacity(at, zone_id=None):
@@ -110,7 +117,7 @@ def inspect_model_performance():
 AT = {"at": {"type": "string", "description": "وقت بصيغة 2026-03-14T22:00 على رأس نصف ساعة"}}
 ZONE = {"zone_id": {"type": "string", "enum": list(NAMES), "description": "؛ ".join(f"{k}={v}" for k, v in NAMES.items())}}
 HOR = {"horizon": {"type": "string", "enum": ["30m", "1h", "3h", "24h"]}}
-PCT = {"demand_change_pct": {"type": "number"}, "staff_change_pct": {"type": "number"}}
+PCT = {k: {"type": "number", "minimum": -90, "maximum": 200} for k in ("demand_change_pct", "staff_change_pct")}
 SPEC = [  # (الدالة، الوصف، الخصائص، المطلوب)
     (predict_crowd, "مستوى الازدحام بعد 30 دقيقة", {**AT, **ZONE}, ["at"]),
     (forecast_occupancy, "توقع الإشغال مع فترة 80%", {**AT, **HOR, **ZONE}, ["at"]),
@@ -134,6 +141,12 @@ def run_tool(name, args):
     bad = set(args) - set(spec["properties"]) | set(spec["required"]) - set(args)
     if bad:
         raise ValueError(f"مدخلات غير صحيحة: {sorted(bad)}")
+    for k, v in args.items():
+        p = spec["properties"][k]
+        if p["type"] == "string" and (not isinstance(v, str) or len(v) > 40 or v not in p.get("enum", [v])):
+            raise ValueError(f"قيمة غير مقبولة: {k}")
+        if p["type"] == "number" and (isinstance(v, bool) or not isinstance(v, (int, float)) or not p["minimum"] <= v <= p["maximum"]):
+            raise ValueError(f"{k} يجب أن يكون رقماً بين {p['minimum']} و{p['maximum']}")
     return FUNCS[name](**args)
 
 class LLMError(RuntimeError):

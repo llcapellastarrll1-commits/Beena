@@ -1,4 +1,4 @@
-"""يستخرج ثلاثة أيام من حزمة المحاكاة sim إلى web/monitor.json. التشغيل: python web/monitor.py ../sim"""
+"""يستخرج ثلاثة أيام من حزمة المحاكاة sim إلى web/monitor.json. التشغيل: python tools/build_monitor.py ../sim"""
 import sys,json,pandas as pd
 from pathlib import Path
 S=Path(sys.argv[1])/"data"; rd=lambda n:pd.read_csv(S/f"{n}.csv",parse_dates=["ts"])
@@ -19,5 +19,5 @@ for name,d in days:
             row.append([int(r.occupancy),int(r.effective_capacity),L.index(r.level)]+([L.index(q.model_a_next_level),int(q.recommended_staff),int(q.staff_available)] if q is not None else []))
         frames.append(row)
     out["days"].append({"name":name,"date":d,"f":frames})
-Path(__file__).with_name("monitor.json").write_text(json.dumps(out,separators=(",",":")))
+(Path(__file__).resolve().parents[1]/"web/monitor.json").write_text(json.dumps(out,separators=(",",":")))
 print([(n,d) for n,d in days])
