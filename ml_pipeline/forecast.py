@@ -8,7 +8,7 @@ import features as F
 RUNS = Path(__file__).parent / "runs/v3"
 CAL = ["slot_sin", "slot_cos", "weekday", "is_ramadan", "is_last_ten", "is_eid"]
 COLS = F.REL + ["arrivals_rel", "same_day_rel", "same_week_rel"] + [f"t_{c}" for c in CAL]
-BINS = [.2, .4, .65]  # شرائح الإشغال المتوقع لنطاق 80%
+QUANTILES = [.5, .8, .9, .96, .99]  # شرائح نطاق 80%: نسبة إلى المعتاد في كل منطقة، فتُعاير أوقات الذروة وحدها
 
 def frame(full, target, horizon):
     """يضيف خصائص الهدف. y نسبة إلى السعة الحالية."""
@@ -39,9 +39,12 @@ def predict(target, horizon, rows, model=None):
     return np.clip((rows[target].to_numpy() / rows.effective_capacity.to_numpy() + m.predict(rows[COLS])), 0, None) * rows.effective_capacity.to_numpy()
 
 def bounds(target, horizon, zones, pred, capacity):
-    """حدا نطاق 80%: خطأ نسبي حسب المنطقة وشريحة الإشغال المتوقع."""
-    q, b = read("intervals.json")[f"{target}_{horizon}"], np.digitize(np.asarray(pred) / capacity, BINS)
-    e = np.array([q[z][k] for z, k in zip(zones, b)])
+    """حدا نطاق 80%: خطأ نسبي حسب المنطقة وشريحة التوقع فيها."""
+    table, zones, ratio = read("intervals_v2.json")[f"{target}_{horizon}"], np.asarray(zones), np.asarray(pred) / capacity
+    e = np.empty((len(zones), 2))
+    for z in np.unique(zones):
+        m = zones == z
+        e[m] = np.array(table[z]["error"])[np.digitize(ratio[m], table[z]["edges"])]
     return np.clip(pred + e[:, 0] * capacity, 0, None), pred + e[:, 1] * capacity
 
 def crowd(rows):

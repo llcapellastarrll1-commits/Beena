@@ -1,0 +1,27 @@
+{
+ "thresholds": {
+  "capacity": 0.1,
+  "gate": 0.1,
+  "path": 0.18,
+  "surge": 1.7,
+  "noise": 2.5
+ },
+ "validation_2025": {
+  "clean": {
+   "precision": 0.932,
+   "recall": 0.884,
+   "f1": 0.907,
+   "false_positive_rate": 0.001,
+   "event_recall": 0.9,
+   "events": 60
+  },
+  "noisy": {
+   "precision": 0.805,
+   "recall": 0.81,
+   "f1": 0.808,
+   "false_positive_rate": 0.004,
+   "event_recall": 0.95,
+   "events": 60
+  }
+ }
+}

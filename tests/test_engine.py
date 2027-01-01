@@ -52,10 +52,21 @@ class AllocationTests(unittest.TestCase):
         self.assertGreater(eff[0], 3)
 
 class AnomalyTests(unittest.TestCase):
-    def test_serving_matches_batch(self):
-        import json, agent, anomaly
-        x = anomaly.prepared(str(engine.DATA))
-        flag = anomaly.detect(x, json.loads(anomaly.PARAMS.read_text()))[1]
-        want = dict(zip(x.zone_id[x.ts == pd.Timestamp(AT)], flag[(x.ts == pd.Timestamp(AT)).to_numpy()]))
-        got = {z["zone_id"]: z["anomalous"] for z in agent.detect_anomalies(AT)["zones"]}
-        self.assertEqual(got, {k: bool(v) for k, v in want.items()})
+    def test_serving_uses_the_past_only(self):
+        """نتيجة الخادم تطابق كشفاً لا يرى إلا ما قبل الوقت المطلوب."""
+        import agent, anomaly
+        x, moves = anomaly.prepared(str(engine.DATA)), anomaly.load_moves(engine.DATA)
+        for at in (AT, "2026-09-18 15:00", "2026-03-14 22:00"):
+            t = pd.Timestamp(at)
+            near = lambda d: d[(d.ts <= t) & (d.ts > t - pd.Timedelta("40D"))]
+            past = near(x).reset_index(drop=True)
+            d = anomaly.detect(past, near(moves), anomaly.params())
+            want = {z: bool(f) for z, f, ts in zip(past.zone_id, d.anomalous, past.ts) if ts == t}
+            got = {z["zone_id"]: z["anomalous"] for z in agent.detect_anomalies(at)["zones"]}
+            self.assertEqual(got, want)
+
+    def test_every_alert_has_a_reason(self):
+        import agent, anomaly
+        d = agent.anomaly_table()[0]
+        self.assertTrue((d.reason[d.anomalous] != "").all() and set(d.reason[d.anomalous]) <= set(anomaly.REASONS))
+        self.assertLess(d.anomalous.mean(), .05)

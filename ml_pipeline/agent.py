@@ -52,23 +52,23 @@ def forecast_arrivals(at, horizon="30m", zone_id=None):
 
 @lru_cache(maxsize=1)
 def anomaly_table():
-    """نتيجة الكاشف لكل الأوقات. يقارن بالأسبوعين السابقين فقط."""
+    """نتيجة الكاشف لكل الأوقات. كل مقارنة بالماضي فقط."""
     h = engine.store()[0].sort_values(["zone_id", "ts"], ignore_index=True)
-    value, flag, cap = anomaly.detect(h, json.loads(anomaly.PARAMS.read_text()))
     ratio = h.occupancy / h.effective_capacity
-    out = pd.DataFrame({"ts": h.ts, "zone_id": h.zone_id, "score": value, "flag": flag, "cap": cap,
-                        "change": ratio - ratio.groupby(h.zone_id).shift(336)}).sort_values(["ts", "zone_id"], ignore_index=True)
+    out = pd.concat([h[["ts", "zone_id"]], anomaly.detect(h, anomaly.load_moves(engine.DATA), anomaly.params())], axis=1)
+    out["change"] = ratio - ratio.groupby(h.zone_id).shift(336)
+    out = out.sort_values(["ts", "zone_id"], ignore_index=True)
     return out, out.ts.to_numpy()
 
 def detect_anomalies(at, zone_id=None):
     engine.at_time(at)  # يتحقق من الوقت ووجود 7 أيام على الأقل
     h, times = anomaly_table()
     t = np.datetime64(pd.Timestamp(at))
-    found = [{"zone_id": r.zone_id, "score": round(float(r.score), 2), "anomalous": bool(r.flag), "capacity_changed": bool(r.cap),
-              "ratio_change_vs_last_week": round(float(r.change), 3)}
+    found = [{"zone_id": r.zone_id, "score": round(float(r.score), 2), "anomalous": bool(r.anomalous),
+              "reason": anomaly.REASONS.get(r.reason), "ratio_change_vs_last_week": round(float(r.change), 3)}
              for r in h.iloc[np.searchsorted(times, t):np.searchsorted(times, t, side="right")].itertuples()]
-    return {"input_time": str(pd.Timestamp(at)), "model_id": "anomaly-zone-v2", "zones": only(found, zone_id),
-            "warning": "محرك تجريبي: نحو 7 من كل 10 إنذارات كاذبة، راجع inspect_model_performance", "synthetic": True}
+    return {"input_time": str(pd.Timestamp(at)), "model_id": "anomaly-zone-v3", "zones": only(found, zone_id),
+            "warning": "يكشف أربعة أنواع فقط: السعة والمسار والبوابة والطلب. أداؤه على بيانات حقيقية غير معروف", "synthetic": True}
 
 def get_zone_capacity(at, zone_id=None):
     r = at_resources(at)
@@ -111,7 +111,7 @@ def explain_prediction(at, zone_id):
 
 def inspect_model_performance():
     read = lambda n: json.loads((HERE / "runs" / n).read_text())
-    return {"test_2026_new_seeds": read("v3/test.json")["summary"], "anomaly_new_seeds_5001_5003": read("anomaly_check.json"),
+    return {"test_2026_new_seeds": read("v3/test.json")["summary"], "anomaly_new_seeds": read("anomaly_v3_test.json")["summary"],
             **read("v3/allocation.json"), "synthetic": True}
 
 AT = {"at": {"type": "string", "description": "وقت بصيغة 2026-03-14T22:00 على رأس نصف ساعة"}}
@@ -210,7 +210,7 @@ def unverified(answer, evidence):
     """أرقام في الجواب لا تظهر في نتائج الأدوات (فحص تقريبي للتنبيه)."""
     nums = lambda s: [float(n) for n in re.findall(r"\d+(?:\.\d+)?", s.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩٫", "0123456789.")).replace(",", ""))]
     seen = nums(evidence)
-    known = seen + [v * 100 for v in seen if v <= 1]
+    known = seen + [v * 100 for v in seen if v <= 2]   # النسب قد تتجاوز 1
     return [n for n in nums(answer) if n > 10 and not any(abs(n - k) <= 0.6 for k in known)]
 
 def ask(question, model=llm, max_turns=8):

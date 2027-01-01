@@ -16,18 +16,20 @@ def affected(event, zones):
         return list(zones)
     return [z for z in event.target.split(">") if z in zones]
 
-def labels(x, folder):
+def labels(x, folder, scenarios=None):
     ev = pd.read_csv(f"{folder}/events.csv", parse_dates=["start", "end"])
     ev = ev[ev.scenario != "staff_shortage"]
+    if scenarios:
+        ev = ev[ev.scenario.isin(scenarios)]
     zones, y = x.zone_id.unique(), np.zeros(len(x), bool)
     for e in ev.itertuples():
         y |= (x.zone_id.isin(affected(e, zones)) & (x.ts >= e.start) & (x.ts < e.end)).to_numpy()
     return y, ev
 
-def anomaly_metrics(x, s, threshold, folder, year):
+def anomaly_metrics(x, s, threshold, folder, year, scenarios=None):
     m = (x.ts.dt.year == year).to_numpy()
     part, flag = x[m], np.asarray(s)[m] > threshold
-    y, ev = labels(part, folder)
+    y, ev = labels(part, folder, scenarios)
     tp, fp = int((flag & y).sum()), int((flag & ~y).sum())
     p, r = tp / max(tp + fp, 1), tp / max(int(y.sum()), 1)
     hits, zones = [], part.zone_id.unique()

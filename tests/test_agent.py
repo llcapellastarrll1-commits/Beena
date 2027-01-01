@@ -39,7 +39,8 @@ class AgentTests(unittest.TestCase):
     def test_api_and_web(self):
         c = TestClient(app)
         with mock.patch.dict(os.environ, {"BEENA_LLM_API_KEY": ""}):
-            self.assertEqual(c.post("/agent/ask", json={"question": "ما الحالة؟"}).status_code, 503)
+            r = c.post("/agent/ask", json={"question": "ما حالة المطاف؟"}).json()
+            self.assertEqual((r["mode"], r["understood"]), ("rules", True))
         self.assertEqual(c.post("/tools/predict_crowd", json={"at": "2020-01-01"}).status_code, 422)
         self.assertEqual(c.get("/live.html").status_code, 200)
 

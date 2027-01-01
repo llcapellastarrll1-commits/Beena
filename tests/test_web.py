@@ -61,6 +61,16 @@ class WebTests(unittest.TestCase):
         p.wait_for_selector("text=تم الاستلام")
         p.reload(); p.wait_for_selector("text=تم الاستلام")
 
+    def test_agent_answers_without_a_key(self):
+        p = self.page(390)
+        p.goto(self.url + "/live.html")
+        p.locator("#eg button", has_text="ما حالة المطاف الآن؟").click()
+        p.wait_for_selector("#ans >> text=من السعة")
+        self.assertIn("دون نموذج لغوي", p.inner_text("#ans"))
+        p.fill("#q", "ما عاصمة فرنسا؟"); p.click("#ask")
+        p.wait_for_selector("#ans >> text=لم أفهم السؤال")
+        self.assertEqual(p.problems, [])
+
     def test_offline_falls_back(self):
         p = self.page()
         p.route("**/map/state*", lambda r: r.abort())

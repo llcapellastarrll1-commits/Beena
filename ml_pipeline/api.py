@@ -8,8 +8,9 @@ import numpy as np
 import pandas as pd
 from fastapi import Body, FastAPI, HTTPException, Query, Request, Response
 from fastapi.staticfiles import StaticFiles
-import agent, engine, security
+import agent, anomaly, engine, security
 import features as F
+import forecast as V
 import storage as S
 
 WEB = Path(__file__).resolve().parents[1] / "web"
@@ -75,6 +76,9 @@ def tool(name: str, args: dict = Body(default={})):
 @app.post("/agent/ask")
 def ask(request: Request, question: str = Body(..., embed=True, min_length=2, max_length=1000)):
     c = agent.config()
+    if not (c["key"] and c["model"]):   # دون مفتاح: إجابات بالقواعد من الأدوات نفسها
+        import rules
+        return rules.answer(question)
     if c["key"]:
         security.check_daily()
         S.audit(request.state.user["name"], "agent_ask", question)
@@ -125,7 +129,7 @@ def rows_at(table, t):
 def version():
     """يتغير مع النماذج أو البيانات، فتُحسب اللقطات من جديد."""
     data = engine.DATA / "flows.csv"
-    return hashlib.sha256(engine.REGISTRY.read_bytes() + Path(__file__).read_bytes() + f"{data.stat().st_size}{data.stat().st_mtime_ns}".encode()).hexdigest()[:16]
+    return hashlib.sha256(b"".join(p.read_bytes() for p in (engine.REGISTRY, Path(__file__), anomaly.PARAMS, V.RUNS / "intervals_v2.json")) + f"{data.stat().st_size}{data.stat().st_mtime_ns}".encode()).hexdigest()[:16]
 
 _lock = threading.Lock()
 
@@ -165,7 +169,7 @@ def build_state(at):
                     "density": round(cap[i]["occupancy"] / z.usable_area_m2, 2) if hasattr(z, "usable_area_m2") else None,
                     "inflow": int(f.external_in + f.transfer_in), "outflow": int(f.transfer_out + f.external_out),
                     "level_next": crowd[i]["level"], "confidence": crowd[i]["confidence"], "expected": occ[i]["expected"],
-                    "anomalous": odd[i]["anomalous"], "staff_available": res[i]["staff_available"],
+                    "anomalous": odd[i]["anomalous"], "anomaly_reason": odd[i]["reason"], "staff_available": res[i]["staff_available"],
                     "staff_required": res[i]["staff_required"], "staff_proposed": proposed[i]["proposed"]})
     return {"at": str(t), "synthetic": True, "zones": out, "level_bounds": F.LEVEL_BOUNDS,
             "links": links[["from_zone", "to_zone"]].values.tolist(),

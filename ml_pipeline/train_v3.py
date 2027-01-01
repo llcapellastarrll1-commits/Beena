@@ -96,17 +96,14 @@ def calibrate():
                 x = V.frame(W.world(n, 2025, **kw), target, name)
                 x = x[(x.ts.dt.year == 2025)].dropna(subset=V.COLS + ["y"])
                 p = V.predict(target, name, x) / x.effective_capacity
-                rows.append(pd.DataFrame({"z": x.zone_id, "b": np.digitize(p, V.BINS), "e": x.y - p}))
-            r, table = pd.concat(rows), {}
-            for z, g in r.groupby("z"):
-                table[z], last = [], None
-                for b in range(len(V.BINS) + 1):
-                    e = g.e[g.b == b]
-                    if len(e) >= 200 or last is None:
-                        last = [round(float(v), 5) for v in (e if len(e) >= 50 else g.e).quantile([.1, .9])]
-                    table[z].append(last)   # شريحة نادرة تأخذ نطاق الشريحة الأدنى منها
+                rows.append(pd.DataFrame({"z": x.zone_id, "p": p, "e": x.y - p}))
+            table = {}
+            for z, g in pd.concat(rows).groupby("z"):
+                edges = g.p.quantile(V.QUANTILES).to_numpy()
+                q = g.e.groupby(np.digitize(g.p, edges)).quantile([.1, .9]).unstack()
+                table[z] = {"edges": edges.round(6).tolist(), "error": q.round(5).to_numpy().tolist()}
             inter[f"{target}_{name}"] = table
-    (V.RUNS / "intervals.json").write_text(json.dumps(inter))
+    (V.RUNS / "intervals_v2.json").write_text(json.dumps(inter))
     print("calibrated")
 
 if __name__ == "__main__":

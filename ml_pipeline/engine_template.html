@@ -46,8 +46,8 @@ function draw(){
 }
 const o=D.ops.optimizer_test_2026, a=D.ops.anomaly_test_2026;
 $('#perf').innerHTML=box('اكتشاف الازدحام قبل أن يبدأ (المعادلة البسيطة '+Math.round(D.seeds.early_trend*100)+'٪)',Math.round(D.seeds.early*100)+'٪')+box('صحة الإنذار المبكر (المعادلة البسيطة '+Math.round(D.seeds.early_ok_trend*100)+'٪)',Math.round(D.seeds.early_ok*100)+'٪')+box('الطلب: خطأ الإشغال بعد ساعة',Math.round(D.seeds.mae1h)+' شخص')
- +box('الشذوذ: الأحداث الملتقطة',Math.round(a.recall*100)+'٪')+box('التوزيع: خفض العجز',Math.round((1-o.optimized_deficit/o.static_deficit)*100)+'٪');
-$('#limits').textContent=`الأرقام من اختبار على محاكاة ولا تمثل الواقع. محرك الشذوذ محدود: ${Math.round(a.precision*100)}٪ فقط من تنبيهاته توافق حدثاً مزروعاً. أرقام الحشود والطلب متوسط 5 نسخ محاكاة، والتوزيع يحسب زمن تنقل الموظفين.`;
+ +box('الحركة غير المعتادة: الأحداث الملتقطة (مع ضجيج)',Math.round(a.recall*100)+'٪')+box('التوزيع: خفض العجز',Math.round((1-o.optimized_deficit/o.static_deficit)*100)+'٪');
+$('#limits').textContent=`الأرقام من اختبار على محاكاة ولا تمثل الواقع. كاشف الحركة غير المعتادة: ${Math.round(a.precision*100)}٪ من تنبيهاته توافق حدثاً مزروعاً مع ضجيج في العد، ويكشف أربعة أنواع فقط. أرقام الحشود والطلب متوسط 5 نسخ محاكاة، والتوزيع يحسب زمن تنقل الموظفين.`;
 $('#day').onchange=$('#t').oninput=draw;
 $('#play').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('#play').textContent='▶ تشغيل'}else{timer=setInterval(()=>{$('#t').value=(+$('#t').value+1)%(+$('#t').max+1);draw()},900);$('#play').textContent='⏸ إيقاف'}};
 draw();

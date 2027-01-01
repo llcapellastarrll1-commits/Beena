@@ -48,7 +48,7 @@
     function details() {
       const z = state && state.zones.find(z => z.id === sel); if (!z) return;
       const now = level(z), next = z.level_next;
-      const flag = z.anomalous == null ? 'غير متاح' : z.anomalous ? 'حركة غير معتادة تستحق الفحص' : 'لا توجد حركة غير معتادة';
+      const flag = z.anomalous == null ? 'غير متاح' : z.anomalous ? 'حركة غير معتادة' + (z.anomaly_reason ? ': ' + z.anomaly_reason : '') : 'لا توجد حركة غير معتادة';
       const rows = [['مستوى الازدحام الآن', now ? LV[now][0] : 'غير متاح'],
         ['الإشغال (محاكى)', z.occupancy != null ? num(z.occupancy) + ' شخص' : Math.round(z.ratio * 100) + '٪ من السعة'],
         ['الطاقة الاستيعابية', num(z.capacity)], ...(z.density != null ? [['الكثافة (مساحة افتراضية)', z.density + ' شخص/م²']] : []), ['الداخلون خلال 30 دقيقة', num(z.inflow)], ['الخارجون خلال 30 دقيقة', num(z.outflow)],

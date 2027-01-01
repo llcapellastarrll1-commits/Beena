@@ -38,9 +38,9 @@ window.AgentUI = window.AgentUI || (() => {
       const tests = [['محرك الازدحام', 'predict_crowd'], ['كشف الحركة غير المعتادة', 'detect_anomalies'], ['محرك الموارد', 'optimize_resource_allocation']];
       const checks = await Promise.all(tests.map(([n, t]) => json('/tools/' + t, { at: s.now })
         .then(() => [n, 'ok', 'متصل']).catch(() => [n, 'bad', 'فشل الاختبار'])));
-      checks.push(['النموذج اللغوي', 'wait', s.llm_configured ? 'المفتاح مضبوط، لم يُختبر' : 'لا يوجد مفتاح']);
+      checks.push(['النموذج اللغوي', 'wait', s.llm_configured ? 'المفتاح مضبوط، لم يُختبر' : 'غير مستخدم (إجابات بالقواعد)']);
       info = { tools, checks };
-      if (state === 'idle') set(s.llm_configured ? 'ready' : 'idle', s.llm_configured ? '' : 'المحركات تعمل. المحادثة تحتاج مفتاح LLM.');
+      if (state === 'idle') set('ready', s.llm_configured ? '' : 'يجيب عن الأسئلة الشائعة من نتائج المحركات، دون نموذج لغوي.');
     } catch (e) {
       info = { tools: [], checks: [['خادم بَيِّنَة', 'bad', 'غير متصل']] };
       set('idle', 'الخادم غير متصل. العرض بصري فقط.');

@@ -16,7 +16,9 @@ x = x[x.ts.dt.year == 2026]
 proba, x["pred"] = V.crowd(x)
 x["conf"] = V.confidence(x.pred, proba.max(1))
 x = x.sort_values(["zone_id", "ts"])
-x["odd"] = anomaly.detect(x, json.loads(anomaly.PARAMS.read_text()))[1]
+odd = anomaly.prepared("data")
+odd = odd[["ts", "zone_id"]].assign(odd=anomaly.detect(odd, anomaly.load_moves("data"), anomaly.params()).anomalous)
+x = x.merge(odd, on=["ts", "zone_id"], how="left")
 x["day"] = x.ts.dt.strftime("%Y-%m-%d")
 ram = x[x.is_ramadan == 1].assign(bad=lambda d: d.pred >= 2).groupby("day").bad.sum().idxmax()
 calm = x[(x.is_ramadan == 0) & x.odd].groupby("day").size().idxmax()
@@ -36,10 +38,10 @@ for label, day in [("يوم في رمضان", ram), ("يوم فيه حركة غ�
 zones = pd.read_csv("data/spatial_zones.csv")[["zone_id", "x_m", "y_m", "width_m", "height_m"]].values.tolist()
 links = pd.read_csv("data/zone_links.csv").query("to_zone != 'OUT'")[["from_zone", "to_zone"]].values.tolist()
 read = lambda n: json.loads((ops.RUNS / n).read_text())
-check = [v["new"] for v in read("anomaly_check.json").values()]
+check = read("anomaly_v3_test.json")["summary"]
 alloc = read("v3/allocation.json")["allocation_2026_seed7101"]
-results = {"anomaly_test_2026": {"recall": float(np.mean([v["event_recall"] for v in check])),
-                                 "precision": float(np.mean([v["precision"] for v in check]))},
+results = {"anomaly_test_2026": {"recall": check["v3_noisy"]["event_recall"],
+                                 "precision": check["v3_noisy"]["precision"]},
            "optimizer_test_2026": {"static_deficit": alloc["static_deficit"],
                                    "optimized_deficit": alloc["optimized_effective_deficit"]}}
 base = read("v3/test.json")["summary"]["base"]

@@ -76,6 +76,10 @@ def events(rng,dates):
 # ASSUMPTION: path widths (m) and gate lanes; 80 persons/min/m, 5-minute substep
 WIDTH={"V-CN>V-MT":30,"V-CS>V-MT":30,"V-MT>V-SA":25,"V-SA>V-EW":15,"V-SA>V-ES":15}
 GATE_PM={"V-GN":1500,"V-GS":1400,"V-GE":1000}  # persons per minute
+def walk_speed(density):
+    """سرعة المشي م/ث من الكثافة: معادلة Weidmann 1993 (كما في journals.open.tudelft.nl/ejtir/article/download/4235/4136).
+    قيمة معروضة فقط: مدة البقاء في المحاكاة لا تُشتق منها (ASSUMPTION)."""
+    return max(1.34*(1-np.exp(-1.913*(1/max(density,.01)-1/5.4))),0.0)
 def simulate(seed):
     rng=np.random.default_rng(seed); t=calendar(); days=t.date.unique(); ev=events(rng,days)
     # daily arrivals: weekday/season shape, AR(1) noise, then scaled to official month totals
@@ -139,7 +143,7 @@ def simulate(seed):
         sc="+".join(sorted(set(tags))) or ("last_ten" if t.is_last_ten[k] else "ramadan" if t.is_ramadan[k] else "weekend" if t.is_weekend[k] else "normal")
         for i,z in enumerate(ids):
             sf=np.clip(1-.4*(N[i]/ceff[i]),.5,1)
-            rows.append((t.ts[k],z,N0[i],ein[i],tin[i],tout[i],eout[i],N[i],round(ceff[i]),round(N[i]/area[i],3),round(1.2*sf,2),round(stay[i]/sf,1),queue if z in ENTRY else 0,staff_mult,sc))
+            rows.append((t.ts[k],z,N0[i],ein[i],tin[i],tout[i],eout[i],N[i],round(ceff[i]),round(N[i]/area[i],3),round(walk_speed(N[i]/area[i]),2),round(stay[i]/sf,1),queue if z in ENTRY else 0,staff_mult,sc))
         for i,j in zip(*np.nonzero(flow)): moves.append((t.ts[k],ids[i],"OUT" if j==n else ids[j],flow[i,j]))
     c=pd.DataFrame(rows,columns="ts zone_id occupancy_start external_in transfer_in transfer_out external_out occupancy effective_capacity density_p_m2 speed_m_s dwell_min gate_queue_system staff_multiplier scenario".split())
     r=c.occupancy/c.effective_capacity
