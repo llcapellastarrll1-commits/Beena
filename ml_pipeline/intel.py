@@ -73,7 +73,7 @@ def allocate(required, available, travel, specialists=None, min_staff=MIN_STAFF)
     return (dst @ y).astype(int), dst @ (y * eff), moves
 
 def allocation():
-    """يعمل على دفعات ويحفظ تقدمه؛ أعيدي تشغيله حتى يكتمل."""
+    """يعمل على دفعات ويحفظ تقدمه؛ يُعاد تشغيله حتى يكتمل."""
     import time
     start, state = time.time(), HERE / "runs/v3/alloc_state.json"
     plan_file = HERE / "runs/v3/plan.npz"

@@ -22,7 +22,7 @@
       <button type="button" data-a="in" aria-label="تكبير">+</button><button type="button" data-a="out" aria-label="تصغير">−</button>
       <button type="button" data-a="reset">كل الخريطة</button><span class="tw-time"></span></div>
       <div class="tw-body"><div class="tw-stage"><svg role="group" aria-label="خريطة المناطق الافتراضية"></svg><div class="tw-tip" hidden></div></div>
-      <aside class="tw-info" aria-live="polite"><p>اختاري منطقة لعرض تفاصيلها.</p></aside></div>
+      <aside class="tw-info" aria-live="polite"><p>اضغط على منطقة لعرض تفاصيلها.</p></aside></div>
       <p class="tw-note">مخطط افتراضي، وليس خريطة حقيقية. النقاط حركة تمثيلية مبنية على بيانات محاكاة وليست تتبعاً لأشخاص. كل نقطة على الممرات ≈ 150 شخصاً.</p>
       <p class="tw-legend">${Object.values(LV).map(([n, c]) => `<span><i style="background:${c}"></i>${n}<small></small></span>`).join('')}<span><i class="odd"></i>حركة غير معتادة</span></p>`;
     const q = s => root.querySelector(s), svg = q('svg'), tip = q('.tw-tip'), info = q('.tw-info');
@@ -124,7 +124,7 @@
         return cache.get(at);
       } catch (e) {
         if (mine !== ticket) return;
-        if (fallback) render(fallback); else if (!state) info.innerHTML = '<p class="err">تعذر تحميل الخريطة. شغّلي الخادم بملف start.bat ثم حدّثي الصفحة.</p>';
+        if (fallback) render(fallback); else if (!state) info.innerHTML = '<p class="err">تعذر تحميل الخريطة. يلزم تشغيل الخادم ثم تحديث الصفحة.</p>';
         root.classList.add('offline');
       } finally { if (mine === ticket) root.classList.remove('loading'); }
     }

@@ -18,7 +18,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let NAMES={};
 async function api(path,body){
   let r; try{r=await fetch(path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{})}
-  catch(e){throw new Error('تعذر الاتصال بالمحرك. شغّلي الخادم وافتحي http://127.0.0.1:8000/live.html')}
+  catch(e){throw new Error('تعذر الاتصال بالمحرك. يلزم تشغيل الخادم ثم فتح http://127.0.0.1:8000/live.html')}
   const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(typeof d.detail==='string'?d.detail:'خطأ في الخادم ('+r.status+')'); return d;
 }
 async function busy(btn,target,work){btn.disabled=true;target.innerHTML='<p>جارٍ التنفيذ…</p>';

@@ -159,7 +159,7 @@ def post(url, headers, body):
             return json.load(r)
     except urllib.error.HTTPError as e:
         hint = {401: "المفتاح غير صحيح أو منتهي", 403: "المفتاح لا يملك الصلاحية", 404: "اسم النموذج أو العنوان غير صحيح",
-                429: "تجاوزت حد الطلبات أو الرصيد", 529: "الخدمة مزدحمة، أعيدي المحاولة"}.get(e.code, "")
+                429: "تجاوزت حد الطلبات أو الرصيد", 529: "الخدمة مزدحمة، يُرجى إعادة المحاولة"}.get(e.code, "")
         try:
             detail = json.load(e)["error"]["message"][:200]
         except Exception:

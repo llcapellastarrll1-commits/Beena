@@ -11,7 +11,7 @@ def main():
     c = agent.config()
     print("المزود:", c["provider"], "| النموذج:", c["model"], "| المفتاح:", "موجود" if c["key"] else "غير موجود")
     if not c["key"]:
-        sys.exit("اضبطي BEENA_LLM_API_KEY أولاً. راجعي SETUP_LLM.md")
+        sys.exit("المتغير BEENA_LLM_API_KEY غير مضبوط. التفاصيل في SETUP_LLM.md")
     try:
         r = agent.ask(QUESTION)
     except agent.LLMError as e:

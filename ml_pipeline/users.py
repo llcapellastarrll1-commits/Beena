@@ -8,7 +8,7 @@ import security, storage as S
 def main(args):
     if args[:1] == ["add"] and len(args) == 3:
         first = getpass.getpass("كلمة المرور (10 أحرف على الأقل): ")
-        if first != getpass.getpass("أعيدي كتابتها: "):
+        if first != getpass.getpass("تأكيد كلمة المرور: "):
             sys.exit("غير متطابقة")
         try:
             security.add_user(args[1], args[2], first)

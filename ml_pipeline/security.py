@@ -33,7 +33,7 @@ def login(name, password):
     name = name[:30]
     fails = S.rows("select count(*) n from audit where action='login_failed' and user=? and at>?", name, time.time() - LOCK_SECONDS)[0]["n"]
     if fails >= MAX_FAILS:
-        raise HTTPException(429, "محاولات كثيرة. أعيدي المحاولة بعد 15 دقيقة")
+        raise HTTPException(429, "محاولات كثيرة. يمكن إعادة المحاولة بعد 15 دقيقة")
     u = S.rows("select * from users where name=?", name)
     salt, want = (u[0]["salt"], u[0]["hash"]) if u else (b"0" * 16, b"0" * 64)   # الزمن نفسه لاسم غير موجود
     if not hmac.compare_digest(digest(password[:200], salt), want) or not u:
@@ -97,7 +97,7 @@ def install(app, web):
         request.state.user = user
         who = user["name"] if user else (request.client.host if request.client else "?")
         if limited(who, path):
-            error = (429, "طلبات كثيرة. انتظري قليلاً")
+            error = (429, "طلبات كثيرة. يُرجى الانتظار قليلاً")
         elif request.method not in ("GET", "HEAD", "POST"):
             error = (405, "غير مسموح")
         elif request.method == "POST" and not (request.headers.get("content-length") or "x").isdigit():
@@ -107,9 +107,9 @@ def install(app, web):
         elif request.method == "POST" and request.headers.get("origin") and request.headers["origin"].split("://")[-1] != request.headers.get("host"):
             error = (403, "مصدر الطلب غير مسموح")
         elif not user and not PUBLIC.match(path):
-            error = (401, "سجّلي الدخول أولاً")
+            error = (401, "يلزم تسجيل الدخول أولاً")
         elif user and ROLES[user["role"]] < ROLES[NEED.get(path, "viewer")]:
-            error = (403, "دورك لا يسمح بهذا الإجراء")
+            error = (403, "صلاحية الحساب لا تسمح بهذا الإجراء")
         if error and error[0] == 401 and page:
             response = RedirectResponse("/login.html", 303)
         elif error:
