@@ -1,104 +1,99 @@
-# بَيِّنَة (BEENA)
+# BEENA
 
-منصة تعليمية لتحليل الطلب على العمرة والازدحام وتقدير احتياج الموظفين.
+BEENA is a prototype that forecasts crowding half an hour before it happens, across 10 virtual zones inspired by the Grand Mosque in Makkah. It turns each forecast into a plan: where crowding will build up, why, and how many staff each zone needs.
 
-> **كل بيانات الحركة والازدحام هنا محاكاة.** المشروع ليس تابعاً لأي جهة رسمية، ولا يصلح لاتخاذ قرارات تشغيلية.
+Finding out about crowding after it starts leaves little time to act. The project therefore focuses on early warning, and compares its results with a simple formula to show what the model really adds.
 
-![الرئيسية](docs/home.png)
-![المراقبة](docs/monitor.png)
+> **All movement and crowding data here is simulated.** The project is not affiliated with any official entity and must not be used for operational decisions.
 
-## التشغيل
-يحتاج Python 3.13. من داخل مجلد المشروع:
+![Home](docs/home.png)
+![Monitoring](docs/monitor.png)
 
-```
-python3.13 -m pip install -r requirements.txt
-python3.13 make_data.py
-python3.13 -m uvicorn api:app --app-dir ml_pipeline
-```
+## What it does
+- **Crowding forecast:** the level of each zone 30 minutes ahead, with a confidence score.
+- **Volume forecast:** occupancy and arrivals from 30 minutes to 24 hours ahead, with an 80% range.
+- **Unusual movement:** alerts that state their reason.
+- **Staff allocation:** a suggested plan that accounts for walking time between zones.
+- **Arabic assistant:** answers common questions from the model results.
+- **Interactive map:** the current and forecast level of each zone.
 
-ثم يُفتح الموقع على http://127.0.0.1:8000
-الأمر الثاني يولّد البيانات (حوالي 3 دقائق، مرة واحدة). على Linux وmacOS يُستخدم `python` بدل `python3.13`.
+The interface is in Arabic.
 
-الاختبارات: `python3.13 -m unittest discover -s tests`
+## Built with
+Python, XGBoost, FastAPI, SQLite, SciPy, JavaScript, GitHub Actions
 
-## المكونات
-| المجلد | المحتوى |
+## Structure
+| Folder | Contents |
 |---|---|
-| `simulator/` | مولّد البيانات |
-| `ml_pipeline/` | التدريب والتقييم والمحركات والـAPI والوكيل |
-| `web/` | الواجهة |
-| `tests/` | الاختبارات (الواجهة تحتاج `pip install playwright` ثم `playwright install chromium`، وإلا تُتخطى) |
-| `tools/` | سكربتات بناء صفحات الموقع |
+| `simulator/` | Data generator |
+| `ml_pipeline/` | Training, evaluation, engines, assistant and API |
+| `web/` | Interface |
+| `tests/` | Tests |
+| `tools/` | Scripts that build the site pages |
 
-الوكيل يعمل دون مفتاح: يجيب عن الأسئلة الشائعة بالقواعد من نتائج المحركات، ويرفض ما لا يفهمه. لتشغيله بنموذج لغوي يلزم مفتاح API: [SETUP_LLM.md](SETUP_LLM.md). **ملف `.env` لا يُرفع إلى المستودع.**
+## Results
+The v3 model was trained on the year 2024 from 11 simulated worlds with different capacities and lengths of stay, and tuned on 2025. It was tested once, on 2026 from new worlds (seeds 7001-7005).
 
-## الأمان
-- **دون مستخدمين** يفتح الموقع على هذا الجهاز فقط. **بعد إضافة أول مستخدم** يصبح الدخول إلزامياً للجميع:
-  `python3.13 ml_pipeline/users.py add NAME admin` (الأدوار: `viewer` مشاهدة، `operator` استلام التنبيهات وسؤال الوكيل، `admin` سجل التدقيق).
-- كلمات المرور مخزنة ببصمة scrypt، ومحاولات الدخول والطلبات محدودة، وأسئلة الوكيل بحد يومي (`BEENA_ASK_PER_DAY`).
-- لم يخضع لاختبار اختراق مستقل. أي نشر عام يحتاج HTTPS.
-- خطة قاعدة البيانات: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md).
+The baseline is a **simple formula**: current occupancy plus its change over the last 30 minutes. It is much stronger than assuming nothing will change.
 
-## الفرق عن الأنظمة القائمة
-ترصد منصات وطنية مثل بصير وسواهر الحشود لحظياً، وتتوقع مواقع الازدحام. لا ينافسها هذا المشروع ولا يكرر الرصد، بل يقترح طبقة قرار مكمّلة تبدأ بعد وصول البيانات: تقدّر مستوى الازدحام بعد 30 دقيقة، وتحوّله إلى توزيع مقترح للموظفين يحسب زمن تنقلهم بين المناطق، وتشرح أسباب كل توقع بالعربية. القرار النهائي يبقى للمشغّل. لا نعرف ما إذا كانت هذه الوظائف موجودة في تلك المنصات دون إعلان، والتحقق من ذلك خطوة أولى مع الجهة المختصة.
-
-## النتائج
-النموذج v3 تدرّب على 2024 من 11 عالم محاكاة بسعات ومدد بقاء مختلفة، وضُبط على 2025. الاختبار مرة واحدة على 2026 من عوالم جديدة (بذور 7001-7005).
-
-خط الأساس هو **معادلة بسيطة**: الإشغال الآن + تغيره في آخر 30 دقيقة. وهو أقوى بكثير من افتراض بقاء الوضع كما هو.
-
-| السعة | يكتشف الازدحام قبل أن يبدأ | المعادلة | صحة الإنذار المبكر | المعادلة | Macro F1 | المعادلة |
+| Capacity | Crowding caught before it starts | Formula | Early warnings that were correct | Formula | Macro F1 | Formula |
 |---|---|---|---|---|---|---|
-| الأصلية | 85% (82–86) | 77% | 82% (81–85) | 65% | 0.955 | 0.912 |
-| أقل 20% | 80% (78–82) | 70% | 81% (77–84) | 56% | 0.954 | 0.897 |
-| أعلى 20% | 86% (79–92) | 84% | 79% (74–82) | 65% | 0.951 | 0.924 |
+| Original | 85% (82–86) | 77% | 82% (81–85) | 65% | 0.955 | 0.912 |
+| 20% lower | 80% (78–82) | 70% | 81% (77–84) | 56% | 0.954 | 0.897 |
+| 20% higher | 86% (79–92) | 84% | 79% (74–82) | 65% | 0.951 | 0.924 |
 
-الأرقام متوسط 5 نسخ، وبين القوسين أقل وأعلى نسخة. النسخة السابقة v2 كانت تكتشف مبكراً 10–13% فقط عند خفض السعة 20%.
+Figures are the average of 5 runs, with the lowest and highest run in brackets. The previous version, v2, caught only 10–13% early when capacity was cut by 20%.
 
-- اكتشاف كل حالات الازدحام العالي والحرج: النموذج 97.5%، المعادلة 96.8%، بقاء الوضع 88.3%. **الفرق هنا صغير**، وفائدة النموذج في الإنذار المبكر.
-- متوسط خطأ الإشغال: 29 شخصاً بعد 30 دقيقة (آخر قيمة 113)، و131 بعد 24 ساعة (آخر قيمة 187).
+- Catching all high and critical crowding: model 97.5%, formula 96.8%, no-change assumption 88.3%. **The gap here is small**; the model's value is in early warning.
+- Average occupancy error: 29 people at 30 minutes (last value: 113), and 131 at 24 hours (last value: 187).
 
-### حسب المنطقة (السعة الأصلية، مجموع النسخ الخمس)
-| المنطقة | حالات عالية/حرجة | المكتشف منها | الصحيح من الإنذارات |
+### By zone (original capacity, all five runs)
+| Zone | High/critical cases | Caught | Correct alerts |
 |---|---|---|---|
-| المطاف | 2656 | 99.7% | 98% |
-| المسعى | 2546 | 99% | 99% |
-| البوابة الشمالية | 790 | 90% | 82% |
-| البوابة الجنوبية | 192 | 81% | 74% |
-| المصلى | 21 | 90% | 90% |
-| البوابة الشرقية | 19 | 74% | 78% |
-| الممر الشمالي | 9 | 78% | 58% |
-| الممر الجنوبي | 8 | 88% | 78% |
-| المخرج الشمالي | 6 | 67% | 57% |
-| المخرج الجنوبي | 0 | - | - |
+| Mataf | 2656 | 99.7% | 98% |
+| Masaa | 2546 | 99% | 99% |
+| North gate | 790 | 90% | 82% |
+| South gate | 192 | 81% | 74% |
+| Prayer hall | 21 | 90% | 90% |
+| East gate | 19 | 74% | 78% |
+| North corridor | 9 | 78% | 58% |
+| South corridor | 8 | 88% | 78% |
+| North exit | 6 | 67% | 57% |
+| South exit | 0 | - | - |
 
-المناطق ذات أقل من 50 حالة لا تكفي للحكم على دقتها.
+Zones with fewer than 50 cases do not have enough data to judge accuracy.
 
-## المعايرة
-- **ثقة المستوى:** حين تقول 81% لإنذار عالٍ أو حرج يصح 87%.
-- **نطاق 80%:** يصيب 75–81% في أوقات الزحام (كان 65–77% على النسخ نفسها، وبعرض النطاق نفسه). الأضعف توقع 24 ساعة (75%).
+## Calibration
+- **Level confidence:** when it says 81% for a high or critical alert, it is right 87% of the time.
+- **80% range:** it holds 75–81% of the time during crowding (previously 65–77% on the same runs, with the same range width). The weakest is the 24-hour forecast (75%).
 
-## الحركة غير المعتادة وتوزيع الموظفين
-يفحص الكاشف أربعة أشياء فقط (السعة، المسار، البوابة، الطلب)، ويذكر سبب كل تنبيه. النتائج متوسط 5 نسخ جديدة (بذور 5201-5205):
+## Unusual movement and staff allocation
+The detector checks only four things (capacity, route, gate, demand) and gives the reason for each alert. Results are the average of 5 new runs (seeds 5201-5205):
 
-| البيانات | دقة التنبيه: السابق | الحالي | الأحداث الملتقطة: السابق | الحالي |
+| Data | Alert precision: previous | Current | Events caught: previous | Current |
 |---|---|---|---|---|
-| نظيفة | 28% | **90%** | 99% | 92% |
-| مع خطأ عدّ ±15% | 4% | **77%** | 100% | 94% |
-| مع خطأ عدّ ±25% (لم يُضبط عليه) | - | 46% | - | 92% |
+| Clean | 28% | **90%** | 99% | 92% |
+| With ±15% counting error | 4% | **77%** | 100% | 94% |
+| With ±25% counting error (not tuned for) | - | 46% | - | 92% |
 
-الرقم الأقرب للواقع هو 77% أو أقل، لأن المحاكي أنظف من أي عدّ حقيقي. الكاشف السابق كان يلتقط أحداثاً أكثر قليلاً لأنه ينبّه كثيراً.
+The figure closest to reality is 77% or lower, because the simulator is cleaner than any real count. The previous detector caught slightly more events because it raised so many alerts.
 
-توزيع الموظفين بمحرك واحد يحترم زمن التنقل: يقلل العجز نحو 17% على المحاكاة (26,021 إلى 21,664، بذرة 7101).
+Staff allocation uses one engine that respects walking time. It cuts the staff shortfall by about 17% in simulation (26,021 to 21,664, seed 7101).
 
-## حدود معروفة
-- التدريب والاختبار من المحاكي نفسه، فالأرقام لا تثبت شيئاً عن الواقع.
-- الحالات العالية والحرجة نادرة (0.7% من البيانات).
-- تنظيم الدخول وسعات المناطق افتراضات، وليست معايير ميدانية.
-- نطاق 80% لتوقعات 3 و24 ساعة ما زال أقل قليلاً من المعلن وقت الزحام.
-- السرعة المعروضة في المحاكاة من معادلة Weidmann، لكن مدة بقاء الناس لا تُشتق منها.
-- اختُبر النموذج على سعات مختلفة داخل مدى التدريب، وليس على مخطط أو سلوك حشود مختلف.
-- مساحات المناطق افتراضية، والكثافات عند الامتلاء (3 للمشي والسعي، 4 للطواف، 1.2 للصلاة) تحتاج اعتماد مختص. المراجع في simulator/generate.py.
-- كاشف الحركة غير المعتادة لا يعرف إلا أربعة أنواع، ودقته تنخفض إلى 46% إذا وصل خطأ العد إلى ±25%.
-- توزيع الموظفين يعتمد على قاعدة مفترضة (موظف لكل 250 شخصاً).
-- وضع القواعد يفهم صيغاً محددة من الأسئلة. ووضع النموذج اللغوي اختُبر بنموذج مزيف فقط.
+## Known limitations
+- Training and testing use the same simulator, so the figures prove nothing about the real world.
+- High and critical cases are rare (0.7% of the data).
+- Entry control and zone capacities are assumptions, not field standards.
+- The 80% range for 3-hour and 24-hour forecasts is still slightly below its stated level during crowding.
+- The displayed walking speed comes from the Weidmann equation, but length of stay is not derived from it.
+- The model was tested on different capacities within the training range, not on a different layout or crowd behaviour.
+- Zone areas are hypothetical, and the densities at full capacity (3 for walking and Sa'i, 4 for Tawaf, 1.2 for prayer, in people per m²) need specialist approval. References are in simulator/generate.py.
+- The unusual-movement detector knows only four types, and its precision falls to 46% when counting error reaches ±25%.
+- Staff allocation relies on an assumed rule (one staff member per 250 people).
+- Without a language model, the assistant understands only certain phrasings. The language model mode was tested only with a fake model.
+
+## Security
+- **With no users**, the site opens on the local machine only. **Once the first user is added**, everyone must sign in:
+  `python3.13 ml_pipeline/users.py add NAME admin` (roles: `viewer` views, `operator` acknowledges alerts and asks the assistant, `admin` sees the audit log).
+- Passwords are stored as scrypt hashes, sign-in attempts and requests are limited, and assistant questions have a daily limit (`BEENA_ASK_PER_DAY`).
+- It has had no independent penetration test. Any public deployment needs HTTPS.
